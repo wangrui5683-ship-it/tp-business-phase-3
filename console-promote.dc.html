@@ -1,0 +1,663 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Promote your business</title>
+
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0}
+a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
+
+.pv-stage{position:relative;height:420px}
+
+
+.pm-band{position:relative;box-sizing:border-box;padding:calc(var(--spacing) * 14) var(--spacing-7) 0}
+
+.pm-aura{position:absolute;z-index:0;top:0;left:0;right:0;height:620px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.72) 22%,rgba(0,0,0,.4) 46%,rgba(0,0,0,.14) 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.72) 22%,rgba(0,0,0,.4) 46%,rgba(0,0,0,.14) 72%,transparent 100%)}
+
+.pm-aura i{position:absolute;display:block;border-radius:50%;filter:blur(90px)}
+.pm-aura .a1{left:3%;top:-170px;width:340px;height:210px;background:color-mix(in srgb,var(--brand-mark) 3%,transparent)}
+.pm-aura .a2{left:33%;top:-90px;width:240px;height:160px;background:color-mix(in srgb,var(--info) 2.5%,transparent)}
+.pm-aura .a3{left:48%;top:-140px;width:380px;height:260px;background:color-mix(in srgb,var(--warning) 3%,transparent)}
+.pm-aura .a4{left:60%;top:0;width:340px;height:220px;background:color-mix(in srgb,var(--brand-mark) 3.2%,transparent)}
+.pm-aura .a5{right:-5%;top:-180px;width:660px;height:420px;background:color-mix(in srgb,var(--info) 4%,transparent)}
+.pm-aura .a6{right:12%;top:20px;width:360px;height:230px;background:color-mix(in srgb,var(--brand-mark) 3.6%,transparent)}
+.pm-in{box-sizing:border-box;width:100%;max-width:1200px;margin:0 auto}
+.pv-me .st{animation:pvStar 2.8s ease-in-out infinite}
+@keyframes pvStar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.14) rotate(8deg)}}
+@media (prefers-reduced-motion: reduce){.pv-me .st{animation:none}}
+.pv-ly{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;transition:opacity .28s ease}
+.pv-q{display:flex;align-items:center;gap:8px;flex:none;height:42px;padding:0 14px;border-radius:var(--radius-10);background:var(--background);box-shadow:var(--shadow-sm),0 0 0 1px color-mix(in srgb, var(--border) 55%, var(--background));font-size:13px;font-weight:500;color:var(--muted-foreground)}
+.pv-card{position:relative;display:flex;gap:12px;flex:none;padding:14px 16px;border-radius:var(--radius-10);background:var(--background);box-shadow:var(--shadow-sm),0 0 0 1px color-mix(in srgb, var(--border) 55%, var(--background))}
+.pv-card.on{box-shadow:var(--shadow-lg),0 0 0 1px color-mix(in srgb, var(--border) 55%, var(--background))}
+.pv-card .ic{flex:none;width:30px;height:30px}
+.pv-bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+
+
+.pv-ver{display:inline-flex;flex:none;align-self:flex-start;align-items:center;gap:4px;height:22px;margin-bottom:2px;padding:0 8px 0 6px;border-radius:6px;background:#eaf1ff;color:#005ee9;font-family:var(--font-sans);font-size:12px;font-weight:600;line-height:1;white-space:nowrap}
+.pv-nm{font-size:15px;font-weight:700;line-height:1.25;color:var(--hero-card-value);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-sub{font-size:11.5px;font-weight:500;color:var(--hero-card-caption)}
+.pv-dist{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--hero-card-value);white-space:nowrap}
+.pv-dist i{flex:none;width:2.5px;height:2.5px;border-radius:50%;background:currentColor}
+.pv-open{font-weight:700;color:var(--parking-many)}
+.pv-rate{display:flex;align-items:center;gap:4px;font-family:"Reddit Sans",var(--font-sans);font-size:11.5px;font-weight:500;color:var(--hero-card-caption)}
+.pv-rate img{width:13px;height:13px}
+.pv-ban{position:relative;display:block;margin-top:6px;border-radius:var(--radius-10);overflow:hidden}
+.pv-ban img{display:block;width:100%;height:auto}
+
+.pv-tile{position:absolute;inset:0;box-sizing:border-box;border:5px solid var(--background);border-radius:var(--radius-10);box-shadow:var(--shadow-lg),0 0 0 1px color-mix(in srgb, var(--border) 55%, var(--background));overflow:hidden}
+.pv-map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.pv-pin{position:absolute;z-index:2;width:30px;height:auto;transform:translate(-50%,-100%)}
+.pv-me{position:absolute;z-index:5;width:46px;transform:translate(-50%,-100%)}
+.pv-me img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px var(--hero-card-shadow))}
+.pv-me .st{position:absolute;right:-7px;top:-5px;width:24px;height:24px;filter:none}
+.pv-pop{position:absolute;z-index:6;left:12px;right:12px;box-shadow:var(--shadow-lg)}
+
+.pv-app{flex:1;min-height:0;box-sizing:border-box;padding:16px 14px 0;border-radius:var(--radius-10);background:#fff;box-shadow:var(--shadow-lg),0 0 0 1px color-mix(in srgb, var(--border) 55%, var(--background));overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;color:#141a42}
+.pv-app .pv-ver{margin-bottom:6px}
+.pv-app .nm{margin:0 0 5px;font-size:19px;font-weight:700;line-height:24px}
+.pv-app .ln{display:flex;align-items:center;gap:5px;margin-bottom:5px;font-size:12px;font-weight:500;color:#6e7286}
+.pv-app .ln i{width:2px;height:2px;border-radius:50%;background:#6e7286}
+.pv-app .ln img{width:13px;height:13px}
+.pv-app .hw{display:flex;gap:7px;margin-top:8px;font-family:"Reddit Sans",Inter,sans-serif;font-size:15px;white-space:nowrap}
+.pv-app .hw i{align-self:stretch;width:.5px;background:#e1e3e8}
+.pv-app .gap{height:7px;margin:14px -14px 16px;background:#f2f4f8}
+.pv-app .h{margin:0 0 10px;font-size:16px;font-weight:700;line-height:20px}
+.pv-app .row{display:flex;gap:14px;justify-content:space-between;padding:11px 0;border-bottom:.5px solid #e1e3e8;font-size:13px;line-height:18px}
+.pv-app .row span:first-child{flex:none;font-weight:500}
+.pv-app .row span:last-child{color:#6e7286;text-align:right}
+
+.pc-tbl{width:100%;border-collapse:separate;border-spacing:0}
+.pc-tbl th,.pc-tbl td{padding:var(--spacing-4) var(--spacing-5);text-align:left;vertical-align:middle}
+.pc-tbl thead th{padding-top:0;padding-bottom:var(--spacing-2);vertical-align:top}
+.pc-tbl thead th:first-child{vertical-align:top;padding-top:var(--spacing-6)}
+.pc-tbl td{text-align:center}
+.pc-plan{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-1);text-align:center}
+.pc-act{display:block;width:100%;max-width:240px;min-height:42px;margin-top:var(--spacing-4)}
+.pc-g th{padding-bottom:var(--spacing-3);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.pc-z th,.pc-z td{background:var(--canvas)}
+
+.pc-card{
+  --pc-card-inset:var(--spacing-8);
+  --pc-plus-tint:#CEEFDF;
+  box-sizing:border-box;
+  padding:var(--pc-card-inset);
+  border-radius:var(--radius-xl);
+  background:var(--card);
+  box-shadow:var(--shadow-sm);
+}
+.pc-tbl thead th.pc-hd{padding:var(--spacing-6) var(--spacing-5);border:0;background:transparent}
+.pc-hd-plus{position:relative}
+.pc-hd-plus::before{
+  content:"";
+  position:absolute;
+  inset:calc(-1 * var(--pc-card-inset)) calc(-1 * var(--pc-card-inset)) 0 0;
+  border-start-end-radius:var(--radius-xl);
+  background:linear-gradient(to bottom,var(--pc-plus-tint),var(--card));
+  pointer-events:none;
+}
+.pc-hd-plus .pc-plan{position:relative}
+.pc-hd-plus .pc-plan-name{color:var(--brand)}
+.pc-z th{border-radius:var(--radius-lg) 0 0 var(--radius-lg)}
+.pc-z td:last-child{border-radius:0 var(--radius-lg) var(--radius-lg) 0}
+.pc-ck{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:var(--background)}
+.pc-no{display:inline-block;width:14px;height:1.5px;border-radius:1px;background:var(--disabled-foreground);vertical-align:middle}
+
+.pm-tbl{width:100%;border-collapse:collapse}
+.pm-tbl th,.pm-tbl td{padding:calc(var(--spacing) * 3.5) var(--spacing-4);text-align:left;vertical-align:middle}
+.pm-tbl tbody tr{border-top:1px solid var(--divider)}
+.pm-location-check{display:inline-flex;vertical-align:middle;width:var(--spacing-4);height:var(--spacing-4);padding:0;border:0;border-radius:var(--radius-xs);background:transparent;cursor:pointer}
+.pm-location-check>span{pointer-events:none}
+.pm-location-check:disabled{--background:var(--disabled);--input:var(--border);--shadow-xs:none;cursor:not-allowed}
+.pm-sub{color:var(--muted-foreground)}
+.pm-link{padding:0;border:0;background:transparent;font-family:var(--font-sans);font-weight:500;color:var(--brand);cursor:pointer}
+.pm-link:hover{color:var(--brand-hover)}
+</style>
+</helmet>
+<div style="container: page / inline-size; display: flex; flex-wrap: wrap; min-height: 100vh; background: var(--canvas); font-family: var(--font-sans); color: var(--foreground)">
+<dc-import name="AppSidebar" phase2="{{sidebarPhase2}}" phase3="{{sidebarPhase3}}" multi="{{multi}}" active="promotions" hint-size="260px,900px"></dc-import>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="SiteHeader" title="Promote your business" hint-size="100%,56px"></dc-import>
+
+<main style="box-sizing: border-box; width: 100%; padding: {{mainPad}}; background: {{mainBg}}">
+
+<div style="box-sizing: border-box; width: 100%; max-width: {{wrapMax}}; margin: 0 auto">
+
+
+<sc-if value="{{pg.landing}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column">
+
+
+<div class="pm-band">
+
+<div class="pm-aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i><i class="a6"></i></div>
+<div class="pm-in" style="position: relative; z-index: 1">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--spacing-6)">
+<header style="display: flex; flex-direction: column; align-items: flex-start; flex: 1 1 560px; min-width: 0; max-width: 760px">
+<sc-if value="{{L.isUpgrade}}" hint-placeholder-val="{{ true }}"><dc-import name="Badge" variant="plus" label="Plus" hint-size="72px,28px"></dc-import></sc-if>
+<sc-if value="{{L.isCompare}}" hint-placeholder-val="{{ false }}"><span class="text-sm" style="font-weight: 600; color: var(--brand)">Compare plans</span></sc-if>
+<h1 class="text-display" style="margin: var(--spacing-4) 0 0; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance">Get found by more drivers near you.</h1>
+<p class="text-base" style="margin: var(--spacing-3) 0 0; color: var(--muted-foreground); text-wrap: pretty">{{L.para}}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-3) var(--spacing-4); margin-top: var(--spacing-6)">
+<sc-if value="{{L.onPlus}}" hint-placeholder-val="{{ false }}"><dc-import name="Badge" variant="active" label="ABC Truck Repair is on Plus" hint-size="200px,20px"></dc-import></sc-if>
+<sc-if value="{{L.hasCta}}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="default" size="lg" label="{{L.cta}}" href="{{L.ctaHref}}" state="{{L.ctaState}}" hint-size="220px,42px"></dc-import></sc-if>
+<sc-if value="{{L.hasBack}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="outline" size="lg" label="Back to Promote your business" href="{{L.backHref}}" hint-size="250px,42px"></dc-import></sc-if>
+</div>
+</header>
+<div style="flex: none">
+<dc-import name="Tabs" variant="segmented" pill="{{ true }}" items="Basic listing, With Plus" active="{{tierIdx}}" on-select="{{pickTier}}" hint-size="230px,40px"></dc-import>
+</div>
+</div>
+
+
+<section aria-label="How your listing shows up in the Trucker Path app" style="display: flex; flex-direction: column; gap: var(--spacing-5); margin-top: var(--spacing-9)">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-5)">
+
+
+<article class="pv-art" style="position: relative; display: flex; flex-direction: column; box-sizing: border-box; padding: var(--spacing-7) var(--spacing-7) var(--spacing-8); border-radius: var(--radius-xl); background: var(--card); box-shadow: 0 40px 80px -32px color-mix(in srgb, var(--foreground) 9%, transparent), 0 12px 32px -12px color-mix(in srgb, var(--foreground) 4%, transparent), 0 0 0 1px color-mix(in srgb, var(--border) 55%, transparent); overflow: hidden">
+<h2 class="text-heading" style="margin: 0; font-weight: 700; letter-spacing: -0.02em">In search</h2>
+<p class="text-sm" style="min-height: 42px; margin: var(--spacing-2) 0 var(--spacing-6); color: var(--muted-foreground); text-wrap: pretty">{{sc.search}}</p>
+<div class="pv-stage" role="img" aria-label="{{aria.search}}">
+<div class="pv-ly" aria-hidden="true" style="opacity: {{op.free}}">
+<div class="pv-q"><dc-import name="Icon" icon="search" size="15" hint-size="15px,15px"></dc-import>truck repair near me</div>
+<div class="pv-card"><img class="ic" src="./assets/892cba2076b8d28ed30fa65dcaa78ce8.svg" alt=""><div class="pv-bd"><span class="pv-nm">Valley Truck &amp; Trailer</span><span class="pv-sub">Hours &amp; Amenities</span><span class="pv-dist">8 mi<i></i>I-80, Exit 126<i></i>Joliet, IL</span><span class="pv-rate"><img src="./assets/d9e18269120506324caf5dd70a5d34b1.svg" alt="">Reviews</span></div></div>
+<div class="pv-card"><img class="ic" src="./assets/892cba2076b8d28ed30fa65dcaa78ce8.svg" alt=""><div class="pv-bd"><span class="pv-nm">Route 6 Truck Service</span><span class="pv-sub">Hours &amp; Amenities</span><span class="pv-dist">14 mi<i></i>I-80, Exit 130<i></i>Joliet, IL</span><span class="pv-rate"><img src="./assets/d9e18269120506324caf5dd70a5d34b1.svg" alt="">Reviews</span></div></div>
+<div class="pv-card"><img class="ic" src="./assets/892cba2076b8d28ed30fa65dcaa78ce8.svg" alt=""><div class="pv-bd"><span class="pv-nm">ABC Truck Repair</span><span class="pv-sub">Hours &amp; Amenities</span><span class="pv-dist">20 mi<i></i>I-80, Exit 132A<i></i>Joliet, IL</span><span class="pv-rate"><img src="./assets/d9e18269120506324caf5dd70a5d34b1.svg" alt="">Reviews</span></div></div>
+</div>
+<div class="pv-ly" aria-hidden="true" style="opacity: {{op.plus}}">
+<div class="pv-q"><dc-import name="Icon" icon="search" size="15" hint-size="15px,15px"></dc-import>truck repair near me</div>
+<div class="pv-card on"><img class="ic" src="./assets/892cba2076b8d28ed30fa65dcaa78ce8.svg" alt=""><div class="pv-bd"><span class="pv-ver"><svg viewBox="0 0 12 12" width="13" height="13" fill="none"><path d="M6 1l4 1.6v3c0 2.4-1.7 4.2-4 4.9C3.7 9.8 2 8 2 5.6v-3L6 1z" fill="currentColor"></path><path d="M4.3 6l1.2 1.2 2.3-2.4" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span><span class="pv-nm">ABC Truck Repair</span><span class="pv-sub">Hours &amp; Amenities</span><span class="pv-dist">20 mi<i></i>I-80, Exit 132A<i></i>Joliet, IL</span><span class="pv-rate"><img src="./assets/d9e18269120506324caf5dd70a5d34b1.svg" alt="">Reviews</span><span class="pv-ban"><img src="./assets/7629aa0dae71e4a542e599828d3a0217.webp" alt=""></span></div></div>
+<div class="pv-card"><img class="ic" src="./assets/892cba2076b8d28ed30fa65dcaa78ce8.svg" alt=""><div class="pv-bd"><span class="pv-nm">Valley Truck &amp; Trailer</span><span class="pv-sub">Hours &amp; Amenities</span><span class="pv-dist">8 mi<i></i>I-80, Exit 126<i></i>Joliet, IL</span><span class="pv-rate"><img src="./assets/d9e18269120506324caf5dd70a5d34b1.svg" alt="">Reviews</span></div></div>
+</div>
+</div>
+</article>
+
+
+<article class="pv-art" style="position: relative; display: flex; flex-direction: column; box-sizing: border-box; padding: var(--spacing-7) var(--spacing-7) var(--spacing-8); border-radius: var(--radius-xl); background: var(--card); box-shadow: 0 40px 80px -32px color-mix(in srgb, var(--foreground) 9%, transparent), 0 12px 32px -12px color-mix(in srgb, var(--foreground) 4%, transparent), 0 0 0 1px color-mix(in srgb, var(--border) 55%, transparent); overflow: hidden">
+<h2 class="text-heading" style="margin: 0; font-weight: 700; letter-spacing: -0.02em">On the map</h2>
+<p class="text-sm" style="min-height: 42px; margin: var(--spacing-2) 0 var(--spacing-6); color: var(--muted-foreground); text-wrap: pretty">{{sc.map}}</p>
+<div class="pv-stage" role="img" aria-label="{{aria.map}}">
+<div class="pv-tile">
+<img class="pv-map" src="./assets/1d8093733130640afa86d1b0272e7356.jpg" alt="">
+<img class="pv-pin" src="./assets/9093b82669e2526dd7be96b38688fe5c.svg" alt="" style="left: 15%; top: 84px"><img class="pv-pin" src="./assets/82d1213cff13bab80a22060b35b23f0b.svg" alt="" style="left: 86%; top: 72px"><img class="pv-pin" src="./assets/82d1213cff13bab80a22060b35b23f0b.svg" alt="" style="left: 88%; top: 286px"><img class="pv-pin" src="./assets/9093b82669e2526dd7be96b38688fe5c.svg" alt="" style="left: 13%; top: 330px"><img class="pv-pin" src="./assets/9093b82669e2526dd7be96b38688fe5c.svg" alt="" style="left: 70%; top: 384px">
+<div class="pv-ly" aria-hidden="true" style="padding: 0; opacity: {{op.free}}">
+
+<img class="pv-pin" src="./assets/f883370a394fee1c13c378e392c74b95.svg" alt="" style="left: 50%; top: 300px; z-index: 1">
+<img class="pv-pin" src="./assets/82d1213cff13bab80a22060b35b23f0b.svg" alt="" style="left: calc(50% - 17px); top: 301px; z-index: 6"><img class="pv-pin" src="./assets/9093b82669e2526dd7be96b38688fe5c.svg" alt="" style="left: calc(50% + 17px); top: 300px; z-index: 6">
+<div class="pv-card pv-pop" style="bottom: 158px"><img class="ic" src="./assets/892cba2076b8d28ed30fa65dcaa78ce8.svg" alt=""><div class="pv-bd"><span class="pv-nm">ABC Truck Repair</span><span class="pv-dist"><b class="pv-open">Open</b><i></i>Closes 10 PM</span><span class="pv-dist">0.8 mi<i></i>I-80, Exit 132A<i></i>Joliet, IL</span></div></div>
+</div>
+<div class="pv-ly" aria-hidden="true" style="padding: 0; opacity: {{op.plus}}">
+<img class="pv-pin" src="./assets/82d1213cff13bab80a22060b35b23f0b.svg" alt="" style="left: calc(50% - 24px); top: 307px; z-index: 3"><img class="pv-pin" src="./assets/9093b82669e2526dd7be96b38688fe5c.svg" alt="" style="left: calc(50% + 25px); top: 305px; z-index: 3">
+<span class="pv-me" style="left: 50%; top: 300px"><img src="./assets/f883370a394fee1c13c378e392c74b95.svg" alt=""><img class="st" src="./assets/4e58e9eea4325c1b6caa170a5ccbac4d.svg" alt=""></span>
+<div class="pv-card pv-pop" style="bottom: 180px"><img class="ic" src="./assets/892cba2076b8d28ed30fa65dcaa78ce8.svg" alt=""><div class="pv-bd"><span style="display: flex; align-items: center; gap: 8px; min-width: 0"><span class="pv-nm">ABC Truck Repair</span><span class="pv-ver" style="margin: 0"><svg viewBox="0 0 12 12" width="13" height="13" fill="none"><path d="M6 1l4 1.6v3c0 2.4-1.7 4.2-4 4.9C3.7 9.8 2 8 2 5.6v-3L6 1z" fill="currentColor"></path><path d="M4.3 6l1.2 1.2 2.3-2.4" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span></span><span class="pv-dist"><b class="pv-open">Open</b><i></i>Closes 10 PM</span><span class="pv-dist">0.8 mi<i></i>I-80, Exit 132A<i></i>Joliet, IL</span></div></div>
+</div>
+</div>
+</div>
+</article>
+
+
+<article class="pv-art" style="position: relative; display: flex; flex-direction: column; box-sizing: border-box; padding: var(--spacing-7) var(--spacing-7) var(--spacing-8); border-radius: var(--radius-xl); background: var(--card); box-shadow: 0 40px 80px -32px color-mix(in srgb, var(--foreground) 9%, transparent), 0 12px 32px -12px color-mix(in srgb, var(--foreground) 4%, transparent), 0 0 0 1px color-mix(in srgb, var(--border) 55%, transparent); overflow: hidden">
+<h2 class="text-heading" style="margin: 0; font-weight: 700; letter-spacing: -0.02em">On your listing page</h2>
+<p class="text-sm" style="min-height: 42px; margin: var(--spacing-2) 0 var(--spacing-6); color: var(--muted-foreground); text-wrap: pretty">{{sc.page}}</p>
+<div class="pv-stage" role="img" aria-label="{{aria.page}}">
+<div class="pv-ly" aria-hidden="true" style="opacity: {{op.free}}">
+<div class="pv-app">
+<p class="nm">ABC Truck Repair</p>
+<div class="ln"><b style="color: #54ac35">Open</b><i></i><span>Closes 10 PM</span></div>
+<div class="ln"><img src="./assets/d9e18269120506324caf5dd70a5d34b1.svg" alt=""><b style="color: #e33e33">4.3</b><span>(86)</span></div>
+<div class="hw"><b>20 mi</b><i></i><b>I-80, Exit 132A</b></div>
+<div class="gap"></div>
+<p class="h">General Info</p>
+<div class="row"><span>Address</span><span>1450 W Jefferson St, Joliet, IL 60435</span></div>
+<div class="row"><span>Phone</span><span style="color: #005ee9">(888) 555-0147</span></div>
+
+<div class="row"><span>Website</span><span style="color: #005ee9">abctruckrepair.com</span></div>
+<p class="h" style="margin-top: 16px">Hours</p>
+<div class="row"><span>Wednesday</span><span>6:00 AM - 10:00 PM</span></div>
+</div>
+</div>
+<div class="pv-ly" aria-hidden="true" style="opacity: {{op.plus}}">
+<div class="pv-app">
+<span class="pv-ver"><svg viewBox="0 0 12 12" width="13" height="13" fill="none"><path d="M6 1l4 1.6v3c0 2.4-1.7 4.2-4 4.9C3.7 9.8 2 8 2 5.6v-3L6 1z" fill="currentColor"></path><path d="M4.3 6l1.2 1.2 2.3-2.4" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
+<p class="nm">ABC Truck Repair</p>
+<div class="ln"><b style="color: #54ac35">Open</b><i></i><span>Closes 10 PM</span></div>
+<div class="ln"><img src="./assets/d9e18269120506324caf5dd70a5d34b1.svg" alt=""><b style="color: #e33e33">4.3</b><span>(86)</span></div>
+<div class="hw"><b>20 mi</b><i></i><b>I-80, Exit 132A</b></div>
+<div class="gap"></div>
+<p class="h">From the Business</p>
+<span class="pv-ban" style="margin: 0 0 4px"><img src="./assets/7629aa0dae71e4a542e599828d3a0217.webp" alt=""></span>
+<div class="row"><span>Language</span><span>English, Spanish</span></div>
+<div class="row"><span>Payment</span><span>EFS, Comdata, cards, fleet checks</span></div>
+</div>
+</div>
+</div>
+</article>
+</div>
+
+<p class="text-xs" style="margin: 0; text-align: left; color: var(--muted-foreground)">Illustration. Your actual position depends on distance and what drivers search for.</p>
+</section>
+</div>
+</div>
+
+
+<section id="pm-compare" style="box-sizing: border-box; padding: calc(var(--spacing) * 12) var(--spacing-7) calc(var(--spacing) * 12)">
+<div class="pm-in" style="display: flex; flex-direction: column">
+
+<div class="pc-card">
+<table class="pc-tbl">
+<thead>
+<tr>
+<th scope="col" style="width: 44%; padding-left: 0"><h2 class="text-display" style="margin: 0; font-weight: 700; letter-spacing: -0.025em; color: var(--foreground)">Compare<br>plans</h2></th>
+<th scope="col" class="pc-hd pc-hd-basic" style="width: 28%"><span class="pc-plan"><span class="text-base" style="font-weight: 600">Basic</span><span class="text-title-lg" style="font-family: var(--font-num); font-weight: 700; letter-spacing: -0.02em">$0</span><span class="text-sm" style="font-weight: 400; color: var(--muted-foreground)">Get listed</span><span class="pc-act"><sc-if value="{{T.basicCurrent}}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="outline" size="lg" state="disabled" full-width="{{ true }}" label="Current plan" hint-size="100%,42px"></dc-import></sc-if></span></span></th>
+<th scope="col" class="pc-hd pc-hd-plus" style="width: 28%"><span class="pc-plan"><span class="text-base pc-plan-name" style="font-weight: 600">Plus</span><span style="display: inline-flex; align-items: baseline; gap: var(--spacing-1)"><span class="text-title-lg" style="font-family: var(--font-num); font-weight: 700; letter-spacing: -0.02em">$49</span><span class="text-sm" style="font-weight: 500; color: var(--muted-foreground)">/ mo + tax</span></span><span class="text-sm" style="font-weight: 400; color: var(--muted-foreground)">Get found</span><span class="pc-act"><sc-if value="{{T.plusCurrent}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="outline" size="lg" state="disabled" full-width="{{ true }}" label="Current plan" hint-size="100%,42px"></dc-import></sc-if><sc-if value="{{T.hasCta}}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="default" size="lg" full-width="{{ true }}" label="{{T.cta}}" href="{{L.ctaHref}}" state="{{L.ctaState}}" hint-size="100%,42px"></dc-import></sc-if></span></span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="18">
+<sc-if value="{{r.group}}" hint-placeholder-val="{{ false }}">
+<tr class="pc-g"><th scope="colgroup" colspan="3" class="text-xs" style="padding-top: {{r.padTop}}">{{r.t}}</th></tr>
+</sc-if>
+<sc-if value="{{r.row}}" hint-placeholder-val="{{ true }}">
+<tr class="{{r.cls}}">
+<th scope="row"><span style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><span class="text-sm" style="font-weight: 500; color: var(--foreground)">{{r.t}}</span><sc-if value="{{r.hasNote}}" hint-placeholder-val="{{ false }}"><dc-import name="InfoTip" icon="circle-help" size="16" variant="compact" title="" text="{{r.note}}" aria-label="{{r.tipLabel}}" hint-size="16px,16px"></dc-import></sc-if></span></th>
+<td><sc-if value="{{r.b.yes}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Included" class="pc-ck" style="background: var(--foreground)"><dc-import name="Icon" icon="check" size="13" stroke-width="{{ 2.6 }}" hint-size="13px,13px"></dc-import></span></sc-if><sc-if value="{{r.b.no}}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="Not included" class="pc-no"></span></sc-if><sc-if value="{{r.b.txt}}" hint-placeholder-val="{{ false }}"><span class="text-sm" style="color: var(--muted-foreground)">{{r.b.v}}</span></sc-if></td>
+<td><sc-if value="{{r.p.yes}}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="Included" class="pc-ck" style="background: var(--brand)"><dc-import name="Icon" icon="check" size="13" stroke-width="{{ 2.6 }}" hint-size="13px,13px"></dc-import></span></sc-if><sc-if value="{{r.p.txt}}" hint-placeholder-val="{{ false }}"><span class="text-sm" style="font-weight: 600; color: var(--foreground)">{{r.p.v}}</span></sc-if></td>
+</tr>
+</sc-if>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p class="text-label" style="margin: var(--spacing-5) 0 0; color: var(--muted-foreground)">{{T.fine}}</p>
+</div>
+</section>
+
+</div>
+</sc-if>
+
+
+<sc-if value="{{pg.member}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-5)">
+<div style="margin-bottom: var(--spacing-2)">
+<dc-import name="PageHeader" title="Promote your business" description="Your plan and everything included with it." hint-size="100%,64px"></dc-import>
+</div>
+
+<sc-if value="{{M.pastdue}}" hint-placeholder-val="{{ false }}">
+
+<div role="alert" style="display: flex; align-items: center; gap: var(--spacing-3); box-sizing: border-box; padding: calc(var(--spacing) * 3.5) var(--spacing-4); border: 1px solid var(--destructive-border); border-radius: var(--radius-lg); background: var(--destructive-muted)">
+<span style="display: inline-flex; flex: none; align-self: flex-start; margin-top: 1px; color: var(--destructive)"><dc-import name="Icon" icon="info" size="18" hint-size="18px,18px"></dc-import></span>
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: 1; min-width: 0"><b class="text-sm" style="font-weight: 600; color: var(--foreground)">We couldn’t charge your Visa •••• 4242.</b><span class="text-sm" style="color: var(--muted-foreground)">Plus stays on for now. We retry the payment every day. Update your card before Sep 29, 2026 or Sierra Pass Travel Center moves to Basic.</span></div>
+<dc-import name="Button" variant="outline" size="sm" label="Update Card" href="console-billing-modal-card-pastdue.dc.html" hint-size="110px,32px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{M.canceled}}" hint-placeholder-val="{{ false }}">
+
+<div role="status" style="display: flex; align-items: center; gap: var(--spacing-3); box-sizing: border-box; padding: calc(var(--spacing) * 3.5) var(--spacing-4); border: 1px solid var(--warning-callout-border); border-radius: var(--radius-lg); background: var(--warning-callout)">
+<span style="display: inline-flex; flex: none; align-self: flex-start; margin-top: 1px; color: var(--warning-icon)"><dc-import name="Icon" icon="info" size="18" hint-size="18px,18px"></dc-import></span>
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: 1; min-width: 0"><b class="text-sm" style="font-weight: 600; color: var(--foreground)">Your Plus membership ends on Oct 20, 2026.</b><span class="text-sm" style="color: var(--muted-foreground)">You won’t be charged again. After that, your listing stays live as a Basic listing.</span></div>
+</div>
+</sc-if>
+<sc-if value="{{M.welcome}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; gap: calc(var(--spacing) * 3.5); box-sizing: border-box; padding: var(--spacing-4) var(--spacing-5); border: 1px solid var(--success-banner-border); border-radius: var(--radius-lg); background: var(--success-banner)">
+<span style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: var(--radius-full); background: var(--brand-vivid); color: var(--brand-foreground)"><dc-import name="Icon" icon="check" size="18" stroke-width="{{ 2.4 }}" hint-size="18px,18px"></dc-import></span>
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: 1; min-width: 0"><span class="text-md" style="font-weight: 600">You’re on the Plus plan. Your 7-day free trial starts once your claim is verified.</span><span class="text-sm" style="color: var(--muted-foreground)">Nothing is charged until your trial ends, and we’ll remind you before then. Meanwhile, finish the to-dos below so your listing is ready.</span></div>
+<span style="flex: none"><dc-import name="Button" variant="ghost" size="icon-sm" icon="x" label="Dismiss" on-press="{{dismissWelcome}}" hint-size="32px,32px"></dc-import></span>
+</div>
+</sc-if>
+
+
+<section style="display: flex; flex-direction: column; gap: var(--spacing-5); box-sizing: border-box; padding: var(--spacing-6) var(--spacing-7); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-4)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-3)"><h2 class="text-xl" style="margin: 0; font-weight: 700; letter-spacing: -0.02em">Plus</h2><sc-if value="{{M.pillOrange}}" hint-placeholder-val="{{ false }}"><span class="text-xs" style="display: inline-flex; align-items: center; box-sizing: border-box; height: 24px; padding: 0 var(--spacing-2); border-radius: var(--radius-sm); background: var(--status-pending); color: var(--status-pending-foreground); font-weight: 500; white-space: nowrap">{{M.pill}}</span></sc-if><sc-if value="{{M.pillOther}}" hint-placeholder-val="{{ true }}"><dc-import name="Badge" variant="{{M.pillVariant}}" label="{{M.pill}}" hint-size="160px,20px"></dc-import></sc-if></div>
+<p class="text-sm" style="margin: 0; color: var(--muted-foreground)">Sierra Pass Travel Center · {{M.line}}</p>
+</div>
+<dc-import name="Button" variant="outline" size="lg" label="Manage Billing" href="{{M.billHref}}" hint-size="140px,42px"></dc-import>
+</div>
+</section>
+
+
+<section style="box-sizing: border-box; padding: var(--spacing-6) var(--spacing-7); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm)">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-4)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); min-width: 0">
+<h2 class="text-lg" style="margin: 0; font-weight: 600">Your Plus benefits</h2>
+<p class="text-sm" style="margin: 0; color: var(--muted-foreground)">{{M.sub}}</p>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-2); flex: none">
+<span class="text-sm" style="font-variant-numeric: tabular-nums; font-weight: 500; color: var(--muted-foreground); white-space: nowrap">{{M.progCount}}</span>
+<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{M.pctNum}}" aria-label="Benefits ready" style="width: 160px; height: 6px; overflow: hidden; border-radius: var(--radius-full); background: var(--muted)"><div style="width: {{M.pct}}; height: 100%; border-radius: var(--radius-full); background: var(--brand)"></div></div>
+</div>
+</div>
+<ul style="display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none">
+<sc-for list="{{benefits}}" as="b" hint-placeholder-count="16">
+<sc-if value="{{b.head}}" hint-placeholder-val="{{ false }}">
+<li class="text-xs" style="padding: var(--spacing-6) 0 var(--spacing-2); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--subtle-foreground)">{{b.t}}</li>
+</sc-if>
+<sc-if value="{{b.item}}" hint-placeholder-val="{{ true }}">
+<li style="display: flex; align-items: center; gap: var(--spacing-4); min-height: 44px; padding: calc(var(--spacing) * 3.5) 0; border-top: 1px solid var(--divider)">
+<sc-if value="{{b.s.ok}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Ready" style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; border-radius: var(--radius-full); background: var(--brand); color: var(--brand-foreground)"><dc-import name="Icon" icon="check" size="12" stroke-width="{{ 2.4 }}" hint-size="12px,12px"></dc-import></span></sc-if>
+<sc-if value="{{b.s.todo}}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="To do" style="box-sizing: border-box; flex: none; width: 20px; height: 20px; border: 1.5px solid var(--input); border-radius: var(--radius-full)"></span></sc-if>
+<sc-if value="{{b.s.wait}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Starts after verification" style="display: inline-flex; flex: none; color: var(--warning-icon)"><dc-import name="Icon" icon="clock" size="20" hint-size="20px,20px"></dc-import></span></sc-if>
+<span style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; color: var(--muted-foreground)"><dc-import name="Icon" icon="{{b.icon}}" size="20" hint-size="20px,20px"></dc-import></span>
+<span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: 1; min-width: 0"><b class="text-sm" style="font-weight: 600">{{b.t}}</b><span class="text-label" style="color: var(--muted-foreground)">{{b.d}}</span></span>
+<span style="display: flex; align-items: center; gap: var(--spacing-3); flex: none">
+<sc-if value="{{b.a.cta}}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="link" size="sm" label="{{b.cta}}" trailing-icon="arrow-right" href="{{b.href}}" hint-size="150px,20px"></dc-import></sc-if>
+
+<sc-if value="{{b.a.edit}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="link" size="sm" label="Edit" trailing-icon="arrow-right" href="{{b.href}}" hint-size="60px,20px"></dc-import></sc-if>
+<sc-if value="{{b.a.link}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="link" size="sm" label="View Report" trailing-icon="arrow-right" href="console-insights-proto.dc.html" hint-size="120px,20px"></dc-import></sc-if>
+
+</span>
+</li>
+</sc-if>
+</sc-for>
+</ul>
+</section>
+</div>
+</sc-if>
+
+
+<sc-if value="{{pg.group}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-5)">
+<div style="margin-bottom: var(--spacing-2)">
+<dc-import name="PageHeader" title="Promote your business" description="Plans are per location. Each Plus location is billed monthly on its own date." action="{{G.hdrAction}}" action-label="Compare Plans" action-variant="outline" action-href="console-promote-group-compare.dc.html" hint-size="100%,64px"></dc-import>
+</div>
+
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: center; gap: var(--spacing-6); box-sizing: border-box; padding: var(--spacing-6) var(--spacing-7); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm)">
+<sc-for list="{{G.kpis}}" as="k" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); min-width: 0"><span class="text-label" style="color: var(--muted-foreground)">{{k.label}}</span><span style="display: flex; align-items: baseline; gap: var(--spacing-2)"><b class="{{k.cls}}" style="font-family: var(--font-num); font-weight: 600; letter-spacing: -0.01em">{{k.v}}</b><span class="text-sm" style="color: var(--muted-foreground)">{{k.unit}}</span></span><span class="text-label" style="color: var(--muted-foreground)">{{k.note}}</span></div>
+</sc-for>
+<sc-if value="{{G.hasBilling}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="outline" size="lg" label="Manage Billing" href="console-billing-group-mixed.dc.html" hint-size="140px,42px"></dc-import></sc-if>
+<sc-if value="{{G.noBilling}}" hint-placeholder-val="{{ true }}"><span></span></sc-if>
+</section>
+
+<section style="box-sizing: border-box; padding: var(--spacing-6) var(--spacing-7); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm)">
+<h2 class="text-lg" style="margin: 0; font-weight: 600">Your locations</h2>
+<p class="text-sm" style="margin: var(--spacing-1) 0 var(--spacing-5); color: var(--muted-foreground)">{{G.sub}}</p>
+
+<sc-if value="{{G.hasElig}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-4); box-sizing: border-box; margin-bottom: var(--spacing-4); padding: var(--spacing-4) var(--spacing-5); border: 1px solid {{G.barBorder}}; border-radius: var(--radius-lg); background: {{G.barBg}}">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); min-width: 0"><b class="text-sm" style="font-weight: 600">{{G.barTitle}}</b><span class="text-label" style="color: var(--muted-foreground)">{{G.barSub}}</span></div>
+<div style="display: flex; align-items: center; gap: var(--spacing-5)">
+<sc-if value="{{G.hasSel}}" hint-placeholder-val="{{ false }}"><button type="button" class="pm-link text-sm" onClick="{{clearSel}}">Clear</button></sc-if>
+<sc-if value="{{G.noSel}}" hint-placeholder-val="{{ true }}"><button type="button" class="pm-link text-sm" onClick="{{selectAll}}">Select all Basic locations</button></sc-if>
+<dc-import name="Button" variant="default" size="lg" state="{{G.upState}}" label="{{G.upLabel}}" hint-size="170px,42px"></dc-import>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{G.noElig}}" hint-placeholder-val="{{ false }}">
+<div style="margin-bottom: var(--spacing-4)">
+<dc-import name="Alert" variant="note" icon="check" title="All your approved locations are on Plus." message="1 location is in claim review. You can upgrade it once the claim is approved. 1 location wasn’t approved. Contact support to update the claim." hint-size="100%,72px"></dc-import>
+</div>
+</sc-if>
+
+<table class="pm-tbl">
+<thead>
+<tr class="text-xs" style="color: var(--muted-foreground)">
+<sc-if value="{{G.hasElig}}" hint-placeholder-val="{{ true }}"><th scope="col" style="width: 44px; padding-right: 0"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Select</span></th></sc-if>
+<th scope="col" style="font-weight: 500">Location</th><th scope="col" style="font-weight: 500">Plan</th><th scope="col" style="font-weight: 500">Status</th><th scope="col" style="width: 110px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Action</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{G.rows}}" as="l" hint-placeholder-count="10">
+<tr class="text-sm" style="background: {{l.bg}}">
+<sc-if value="{{G.hasElig}}" hint-placeholder-val="{{ true }}">
+<td style="padding-right: 0">
+<sc-if value="{{l.basic}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="pm-location-check" role="checkbox" aria-checked="{{l.aria}}" aria-label="{{l.checkLabel}}" title="{{l.checkHint}}" disabled="{{l.blocked}}" onClick="{{l.toggle}}">
+<span aria-hidden="true"><dc-import name="Checkbox" variant="default" label="" checked="{{l.sel}}" hint-size="16px,16px"></dc-import></span>
+</button>
+</sc-if>
+</td>
+</sc-if>
+<td><span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)"><b style="font-weight: 600">{{l.name}}</b><span class="text-label pm-sub">{{l.city}}</span></span></td>
+<td><dc-import name="Badge" variant="{{l.tagVariant}}" label="{{l.tag}}" hint-size="60px,20px"></dc-import></td>
+<td class="text-label pm-sub">{{l.status}}</td>
+<td style="text-align: right"><sc-if value="{{l.paid}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="link" size="sm" label="Manage" trailing-icon="chevron-right" href="console-promote-member-active.dc.html" hint-size="80px,20px"></dc-import></sc-if></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</section>
+</div>
+</sc-if>
+
+</div>
+</main>
+</div>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+
+<div style="position: fixed; z-index: 70; left: 50%; bottom: var(--spacing-6); transform: translateX(-50%); pointer-events: none"><dc-import name="Toast" variant="dark" message="{{toast}}" hint-size="320px,40px"></dc-import></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phase2":{"editor":"boolean","default":true},"state":{"editor":"enum","options":["basic","basic-free","basic-all","basic-ended","basic-used","basic-unverified","basic-staff","compare-mine","member-pending","member-trial","member-trial-canceled","member-active","member-pastdue","member-canceled","group","group-selected","group-mixed","group-none","group-compare"],"default":"basic"},"welcome":{"editor":"boolean","default":false},"toast":{"editor":"text","default":""},"$preview":{"width":1920,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+
+
+
+
+    const st = this.props.state ?? 'basic';
+    const S = this.state || {};
+    const pg = {};
+    const kind = st.indexOf('member') === 0 ? 'member' : (st.indexOf('group') === 0 && st !== 'group-compare') ? 'group' : 'landing';
+    pg[kind] = true;
+
+    const NAME = 'ABC Truck Repair';
+    const FINE = '$0 today. Your 7-day free trial starts once your claim is verified, then $49/month + tax. Cancel anytime.';
+    const STAY = 'Your listing stays live on Trucker Path whichever plan you pick.';
+
+
+    const tier = S.tier ?? (st === 'basic-free' ? 'free' : 'plus');
+    const plus = tier === 'plus';
+
+    const all = true;
+    const mine = st === 'compare-mine', grp = st === 'group-compare';
+    const ended = st === 'basic-ended';
+
+
+    const unverified = st === 'basic-unverified', staff = st === 'basic-staff';
+    const used = st === 'basic-used' || unverified;
+    const ctaOff = unverified || staff;
+
+    const L = {
+      isUpgrade: !mine && !grp, isCompare: mine || grp,
+      sub: grp ? 'Plus is per location, so you choose which stops to upgrade. Here’s how your stops would show up in the Trucker Path app.'
+        : used ? 'Plus is per location, so you choose which stops to upgrade. Here’s how this location would show up in the Trucker Path app.'
+        : 'See how your location shows up in the Trucker Path app with Plus.',
+      onPlus: mine,
+      hasCta: !mine,
+      cta: grp ? 'Choose Locations' : ended ? 'Upgrade to Plus' : used ? 'Upgrade This Location' : 'Start My Free 7-Day Trial',
+
+      ctaHref: ctaOff ? undefined : grp ? 'console-promote-group.dc.html' : (ended || used) ? 'console-checkout-upgrade.dc.html' : 'console-checkout.dc.html',
+      ctaState: ctaOff ? 'disabled' : 'default',
+      hasBack: mine || grp,
+      backHref: grp ? 'console-promote-group.dc.html' : 'console-promote-member-active.dc.html',
+      hasFine: !mine,
+      fine: unverified ? 'Verify your claim to upgrade this location.'
+        : staff ? 'Only the owner of this location can upgrade it.'
+        : ended ? 'Your free trial has ended. Plus is $49/month + tax, starting today. Cancel anytime.'
+        : used ? 'Your account’s free trial is already used on another location. Plus for this location is $49/month + tax. Cancel anytime.'
+        : FINE,
+    };
+
+    const sc = plus ? {
+      search: 'You rank above Basic listings, with a Verified badge and your promo banner.',
+      map: 'Your pin shows on top of Basic pins, so it isn’t hidden under other stops.',
+      page: 'A complete listing: promo banner, description, extra contacts, languages and payments.',
+    } : {
+      search: 'Your stop is listed in search, at the standard position.',
+      map: 'Your pin is on the map, at the standard position.',
+      page: 'Basic listing details, without a description or extra contacts.',
+    };
+
+    const MATRIX = [
+      ['Listing', [
+        ['Listed on the map and in search', 1, 1], ['Verified badge', 0, 1, 'On your listing and your map pin'], ['Business description', 0, 1],
+        ['Extra contacts', 0, 1, 'Second phone, night phone, email'], ['Languages spoken', 0, 1], ['Payment methods accepted', 0, 1],
+        ['Promo banner with a button', 0, 1, 'On your list result, pin card and detail page'], ['Store video', 0, 1, 'One short video on your listing']]],
+      ['Getting found', [
+        ['Pin position on the map', 'Standard', 'On top of Basic pins', 'Your pin isn’t hidden under other stops'], ['Position in search results', 'Standard', 'Higher'],
+        ['Reach', 'Standard', '50% farther', 'How far away drivers can find you'], ['Suggested on nearby stops', 0, 1, 'Under “Truckers also like” on other stops’ pages']]],
+      ['Insights', [
+        ['Performance report', 0, 1, 'How drivers find, view and contact you'], ['Local market insights', 0, 1, 'How you compare with similar stops nearby']]],
+    ];
+    const KEY = ['Verified badge', 'Business description', 'Promo banner with a button', 'Store video', 'Pin position on the map', 'Position in search results', 'Reach', 'Performance report'];
+    const cell = (v) => ({ yes: v === 1, no: v === 0, txt: typeof v === 'string', v: typeof v === 'string' ? v : '' });
+    const rows = []; let total = 0;
+    MATRIX.forEach(([g, list]) => {
+      total += list.length;
+      const show = all ? list : list.filter((r) => KEY.indexOf(r[0]) > -1);
+      if (!show.length) return;
+
+      rows.push({ group: true, t: g, padTop: rows.length ? 'calc(var(--spacing) * 14)' : 'var(--spacing-2)' });
+      show.forEach((r, i) => rows.push({ row: true, cls: i % 2 === 0 ? 'pc-z' : '', t: r[0], b: cell(r[1]), p: cell(r[2]), note: r[3] || '', hasNote: !!r[3], tipLabel: 'More about ' + r[0] }));
+    });
+    L.para = L.sub + (L.hasFine ? ' ' + L.fine : '');
+    const T = {
+      basicCurrent: !mine && !grp, plusCurrent: mine, hasCta: !mine,
+      cta: grp ? 'Choose Locations' : (ended || used) ? 'Upgrade' : 'Start Free Trial',
+      more: all ? 'Show key benefits only' : 'See all ' + total + ' benefits', expanded: all ? 'true' : 'false',
+      fine: mine ? STAY : L.fine + ' ' + STAY,
+    };
+
+
+    const ms = st.replace('member-', '');
+    const pend = ms === 'pending';
+    const doneAll = ms === 'active' || ms === 'pastdue' || ms === 'canceled';
+    const welcome = pend && (this.props.welcome === true || new URLSearchParams(location.search).get('welcome') === 'true') && !S.noWelcome;
+    const PILL = { pending: ['pending', 'Trial starts after claim verification'], trial: ['active', 'Free trial · 5 days left'], 'trial-canceled': ['neutral', 'Trial canceled'], active: ['active', 'Active'], pastdue: ['rejected', 'Payment failed'], canceled: ['neutral', 'Canceled · ends Oct 20, 2026'] }[ms] || ['active', 'Active'];
+    const LINE = { pending: '7 days free, then $49/month + tax', trial: 'Free until Sep 29, 2026, then $49/month + tax.', 'trial-canceled': 'Plus stays on until Sep 29, 2026, then moves to Basic. You won’t be charged.', active: '$49/month + tax · renews Oct 20, 2026', pastdue: '$49/month + tax · payment due', canceled: 'Plus benefits end Oct 20, 2026' }[ms] || '';
+    const edit = 'console-listing-info-starter.dc.html';
+    const PERKS = [
+      { k: 'desc', icon: 'file-text', t: 'Business description', d: 'Tell drivers what makes your stop worth it: parking, food, services and hours.', cta: 'Add Description', done: 'Added · shown on your detail page' },
+      { k: 'phone', icon: 'phone', t: 'Additional phone numbers', d: 'Add a secondary phone and a night phone so drivers can reach you around the clock.', cta: 'Add Phone Numbers', done: 'Secondary and Night phone added' },
+      { k: 'email', icon: 'mail', t: 'Business email', d: 'Give drivers and dispatchers an email to contact you.', cta: 'Add Email', done: 'maria@sierrapass.com' },
+      { k: 'lang', icon: 'message-circle', t: 'Languages spoken', d: 'Let drivers know which languages your staff speak.', cta: 'Add Languages', done: 'English, Spanish' },
+      { k: 'pay', icon: 'credit-card', t: 'Payment methods accepted', d: 'Show the cards and fuel cards you take, like Comdata, EFS and WEX.', cta: 'Add Payment Methods', done: '5 payment methods added' },
+      { k: 'badge', icon: 'shield-check', t: 'Verified badge', d: 'A verified badge shows on your listing and map pin.', auto: true },
+      { k: 'layer', icon: 'layers', t: 'Pin on top of Basic pins', d: 'Your pin isn’t hidden under other stops on the map.', auto: true },
+      { k: 'search', icon: 'search', t: 'Higher in search results', d: 'You show up above Basic listings when drivers search.', auto: true },
+      { k: 'alsolike', icon: 'star', t: 'Suggested on nearby stops', d: 'You’re shown first under “Truckers also like” on other stops’ pages.', auto: true },
+      { k: 'report', icon: 'chart-column', t: 'Performance report', d: 'See how drivers find, view and contact you.', auto: true, link: true },
+      { k: 'banner', icon: 'megaphone', t: 'Promo banner with a button', d: 'Show an offer with a button on your search result, pin card and detail page.', cta: 'Set Up Banner', done: '“Save 35¢/gal on diesel this week” · Call button', href: 'console-listing-photos.dc.html' },
+      { k: 'video', icon: 'video', t: 'Store video', d: 'Add a short video so drivers can see your stop before they pull in. One video per location.', cta: 'Add Video', done: 'Video live on your listing', href: 'console-listing-photos.dc.html' },
+      { k: 'radius', icon: 'map-pin', t: 'Reach drivers 50% farther away', d: 'Drivers farther from your stop can find you in search.', auto: true },
+      { k: 'market', icon: 'eye', t: 'Local market insights', d: 'See how you compare with stops nearby.', auto: true },
+    ];
+    const need = PERKS.filter((b) => !b.auto && !doneAll);
+    const have = PERKS.filter((b) => (b.auto ? !pend : doneAll));
+    const wait = pend ? PERKS.filter((b) => b.auto) : [];
+    const item = (b, g) => {
+      const ok = g === 'have', isDone = ok && !b.auto;
+      return { item: true, icon: b.icon, t: b.t, d: isDone ? b.done : b.d, cta: b.cta || '', href: b.href || edit,
+        s: { ok, todo: g === 'need', wait: g === 'wait' },
+        a: { cta: g === 'need', ready: ok && !b.link && !(need.length === 0 && !pend) , edit: isDone, link: ok && !!b.link, wait: g === 'wait' } };
+    };
+    const benefits = [];
+    if (need.length) { benefits.push({ head: true, t: 'To do · ' + need.length }); need.forEach((b) => benefits.push(item(b, 'need'))); }
+    if (have.length) { benefits.push({ head: true, t: 'Ready' }); have.forEach((b) => benefits.push(item(b, 'have'))); }
+    if (wait.length) { benefits.push({ head: true, t: 'Starts after claim verification' }); wait.forEach((b) => benefits.push(item(b, 'wait'))); }
+    const left = need.length, ready = have.length, pctNum = Math.round(ready / PERKS.length * 100);
+    const M = {
+      pastdue: ms === 'pastdue', canceled: ms === 'canceled', welcome,
+      pillVariant: PILL[0], pill: PILL[1], line: LINE,
+
+      pillOrange: PILL[0] === 'pending', pillOther: PILL[0] !== 'pending',
+
+      billHref: ms === 'active' ? 'console-billing.dc.html' : 'console-billing-' + ms + '.dc.html',
+      progTitle: left ? 'Finish setting up your benefits' : 'All benefits are set up',
+      progCount: ready + ' / ' + PERKS.length + ' ready', pct: pctNum + '%', pctNum,
+
+      sub: pend ? (left ? left + ' to set up · the rest start after verification' : 'The rest start after verification') : left ? left + ' to set up' : 'All set',
+    };
+
+
+    const LOCS = [['Sierra Pass Travel Center', 'Lodi, CA'], ['Kettleman Plaza', 'Kettleman City, CA'], ['Fresno Truck Stop', 'Fresno, CA'], ['Sierra Pass · Bakersfield', 'Bakersfield, CA'], ['Sierra Pass · Reno', 'Reno, NV'], ['Sierra Pass · Las Vegas', 'Las Vegas, NV'], ['Sierra Pass · Phoenix', 'Phoenix, AZ'], ['Sierra Pass · Flagstaff', 'Flagstaff, AZ'], ['Sierra Pass · El Paso', 'El Paso, TX'], ['Sierra Pass · Dallas', 'Dallas, TX']];
+    const NEXT = ['Oct 20, 2026', 'Oct 3, 2026', 'Oct 8, 2026', 'Oct 12, 2026', 'Oct 15, 2026', 'Oct 18, 2026', 'Oct 21, 2026', 'Oct 23, 2026'];
+    const preset = st === 'group-mixed' ? ['starter', 'trial', 'pastdue', 'canceled'] : st === 'group-none' ? ['starter', 'starter', 'starter', 'starter', 'starter', 'starter', 'starter', 'starter'] : [];
+    const sel = S.sel ?? (st === 'group-selected' ? { 0: true, 1: true } : {});
+    const locs = LOCS.map(([name, city], ix) => ({ ix, name, city, pl: preset[ix] || 'free', rv: ix === 8 ? 'pending' : ix === 9 ? 'rejected' : 'approved' }));
+    const paid = (l) => l.pl !== 'free';
+    const plusL = locs.filter((l) => ['starter', 'pastdue', 'canceled'].indexOf(l.pl) > -1), trialL = locs.filter((l) => l.pl === 'trial')[0];
+    const free = locs.filter((l) => !paid(l)), elig = free.filter((l) => l.rv === 'approved');
+    const picked = elig.filter((l) => sel[l.ix]), n = picked.length;
+    const trialUsed = plusL.length > 0 || !!trialL, useTrial = !trialUsed && n > 0;
+    const price = ((useTrial ? n - 1 : n) * 49).toFixed(2);
+    const TAG = { free: ['neutral', 'Basic'], trial: ['info', 'Trial'], starter: ['tag', 'Plus'], pastdue: ['rejected', 'Payment failed'], canceled: ['neutral', 'Canceled'] };
+    const status = (l) => !paid(l) && l.rv === 'pending' ? 'Claim in review · upgrade once approved' : !paid(l) && l.rv === 'rejected' ? 'Claim not approved · contact support'
+      : { free: '—', trial: 'Free trial · 5 days left', starter: 'Renews ' + NEXT[l.ix], pastdue: 'Payment failed', canceled: 'Ends ' + NEXT[l.ix] }[l.pl];
+    const setSel = (x) => this.setState({ sel: x });
+    const G = {
+      hdrAction: elig.length ? 'button' : 'none',
+      kpis: [
+        { label: 'Locations on Plus', v: String(plusL.length + (trialL ? 1 : 0)), unit: 'of ' + locs.length, note: '', cls: 'text-title-lg' },
+        plusL.length ? { label: 'Monthly total', v: '$' + plusL.length * 49, unit: '/ mo + tax', note: plusL.length + ' × $49 · each location is billed on its own date', cls: 'text-title-lg' }
+          : { label: 'Monthly total', v: 'Nothing billed yet', unit: '', note: '$49/month + tax per Plus location', cls: 'text-lg' },
+        { label: 'Free trial', v: trialL ? 'On ' + trialL.name : trialUsed ? 'Used' : 'Available', unit: '', note: trialL ? '5 days left, then $49/mo' : trialUsed ? 'One free trial per account' : '7 days free on one location', cls: 'text-lg' },
+      ],
+      hasBilling: plusL.length > 0 || !!trialL, noBilling: !(plusL.length > 0 || !!trialL),
+      sub: elig.length ? 'Plus is per location. Select the locations you want to upgrade.' : free.length ? 'Plus is per location. Basic locations can be upgraded once their claim is approved.' : 'All your locations are on Plus.',
+      hasElig: elig.length > 0, noElig: !elig.length && free.length > 0,
+      hasSel: n > 0, noSel: n === 0,
+      barBorder: n ? 'color-mix(in srgb, var(--brand) 28%, var(--background))' : 'var(--border)', barBg: n ? 'var(--brand-muted)' : 'var(--canvas)',
+      barTitle: n ? n + ' location' + (n > 1 ? 's' : '') + ' selected' : 'Select locations to upgrade',
+      barSub: n ? (useTrial ? (n === 1 ? '7-day free trial, then $49/mo + tax. Due today: $0.' : '1 location starts with a 7-day free trial. Due today: $' + price + ' + tax. Each location then renews monthly on its own date.') : 'Due today: $' + price + ' + tax. Each location renews monthly from today.')
+        : '$49/month + tax per location' + (trialUsed ? '' : ' · your first location gets a 7-day free trial'),
+      upState: n ? 'default' : 'disabled', upLabel: n ? 'Upgrade ' + n + ' Location' + (n > 1 ? 's' : '') : 'Upgrade',
+
+      rows: locs.slice().sort((a, b) => (paid(a) ? 1 : 0) - (paid(b) ? 1 : 0)).map((l) => {
+        const basic = !paid(l), blocked = basic && l.rv !== 'approved';
+        const on2 = !!sel[l.ix] && basic && !blocked;
+        return { name: l.name, city: l.city, tagVariant: TAG[l.pl][0], tag: TAG[l.pl][1], status: status(l), paid: paid(l),
+          basic, blocked, sel: on2, aria: on2 ? 'true' : 'false',
+          checkLabel: blocked ? l.name + ' can’t be upgraded until its claim is approved' : 'Select ' + l.name,
+          checkHint: blocked ? 'Available once this location’s claim is approved' : undefined,
+          bg: on2 ? 'color-mix(in srgb, var(--brand) 5%, var(--card))' : 'transparent',
+          toggle: () => { const x = Object.assign({}, sel); x[l.ix] = !x[l.ix]; setSel(x); } };
+      }),
+    };
+
+    const toast = this.props.toast ?? '';
+    return {
+      sidebarPhase2: this.props.phase2 !== false && this.props.phase2 !== 'false',
+      sidebarPhase3: this.props.phase2 === false || this.props.phase2 === 'false',
+      hasToast: toast !== '', toast,
+      pg, multi: kind === 'group' || grp,
+      L, T, rows, sc, tierIdx: plus ? 1 : 0,
+
+
+
+
+      mainBg: 'transparent',
+      mainPad: kind === 'landing' ? '0' : 'var(--spacing-8) var(--spacing-7) calc(var(--spacing) * 20)', wrapMax: kind === 'landing' ? 'none' : '1200px',
+      op: { free: plus ? 0 : 1, plus: plus ? 1 : 0 },
+      aria: {
+        search: plus ? 'Search results with Plus: ABC Truck Repair is first, with a Verified badge and its promo banner.' : 'Search results on Basic: ABC Truck Repair is listed below two other stops.',
+        map: plus ? 'Map with Plus: your pin is on top of the other pins with a gold star, and its card shows a Verified badge.' : 'Map on Basic: your pin sits partly behind two other pins.',
+        page: plus ? 'Listing page with Plus: Verified badge, promo banner, languages and payments.' : 'Listing page on Basic: address, phone, website and hours.',
+      },
+      pickTier: (i) => this.setState({ tier: i === 1 ? 'plus' : 'free' }),
+      toggleAll: () => this.setState({ all: !all }),
+      M, benefits, dismissWelcome: () => this.setState({ noWelcome: true }),
+      G, clearSel: () => setSel({}), selectAll: () => { const x = {}; elig.forEach((l) => { x[l.ix] = true; }); setSel(x); },
+    };
+  }
+}
+</script>
+</body>
+</html>

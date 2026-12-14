@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="faxscan">
+<g id="Vector">
+<path d="M13 12C13.5523 12 14 12.4477 14 13V29C14 29.5523 13.5523 30 13 30H8C7.44772 30 7 29.5523 7 29V13C7 12.4477 7.44772 12 8 12H13ZM8.5 28.5H12.5V13.5H8.5V28.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="#141A42"></path>
+<path d="M19 30H16V28H19V30Z" fill="#141A42"></path>
+<path d="M24 30H21V28H24V30Z" fill="#141A42"></path>
+<path d="M29 30H26V28H29V30Z" fill="#141A42"></path>
+<path d="M19 26H16V24H19V26Z" fill="#141A42"></path>
+<path d="M24 26H21V24H24V26Z" fill="#141A42"></path>
+<path d="M29 26H26V24H29V26Z" fill="#141A42"></path>
+<path d="M19 22H16V20H19V22Z" fill="#141A42"></path>
+<path d="M24 22H21V20H24V22Z" fill="#141A42"></path>
+<path d="M29 22H26V20H29V22Z" fill="#141A42"></path>
+<path d="M28 12C28.5523 12 29 12.4477 29 13V17C29 17.5523 28.5523 18 28 18H17C16.4477 18 16 17.5523 16 17V13C16 12.4477 16.4477 12 17 12H28ZM17.5 16.5H27.5V13.5H17.5V16.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="#141A42"></path>
+<path d="M27 4.5C27.5523 4.5 28 4.94772 28 5.5V9H31C31.5523 9 32 9.44772 32 10V32C32 32.5523 31.5523 33 31 33H5C4.44772 33 4 32.5523 4 32V10C4 9.44772 4.44772 9 5 9H9V5.5C9 4.94772 9.44772 4.5 10 4.5H27ZM5.5 31.5H30.5V10.5H5.5V31.5ZM10.5 9H26.5V6H10.5V9Z" fill-rule="evenodd" clip-rule="evenodd" fill="#141A42"></path>
+</g>
+</g>
+</svg>

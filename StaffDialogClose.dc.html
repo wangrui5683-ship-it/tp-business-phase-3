@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><title>Staff dialog close button</title>
+<script src="_runtime/react.js"></script><script src="_runtime/react-dom.js"></script><script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head><body>
+<x-dc>
+<helmet><style>
+.staff-dialog-close {
+  box-sizing: border-box; display: inline-flex; flex: none; align-self: flex-start;
+  align-items: center; justify-content: center; width: var(--spacing-9); height: var(--spacing-9);
+  margin: calc(-1 * var(--spacing-2)) calc(-1 * var(--spacing-2)) 0 0;
+  padding: 0; border: 0; border-radius: var(--radius-md); background: transparent;
+  color: var(--muted-foreground); cursor: pointer;
+}
+.staff-dialog-close.is-floating {
+  position: absolute; margin: 0;
+  top: calc(var(--spacing-4) - var(--dialog-edge, 0px));
+  right: calc(var(--spacing-4) - var(--dialog-edge, 0px));
+}
+.staff-dialog-close:hover { background: var(--accent); }
+.staff-dialog-close:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+</style></helmet>
+<button type="button" class="{{closeClass}}" aria-label="Close" onClick="{{onClose}}"><dc-import name="Icon" icon="x" size="22" hint-size="22px,22px"></dc-import></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onClose":{"editor":null},"focusOnMount":{"editor":null},"floating":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    if (this.props.focusOnMount) document.querySelector('.staff-dialog-close')?.focus({preventScroll:true});
+  }
+  renderVals() {
+    return {
+      closeClass: this.props.floating ? 'staff-dialog-close is-floating' : 'staff-dialog-close',
+      onClose: this.props.onClose,
+    };
+  }
+}
+</script></body></html>

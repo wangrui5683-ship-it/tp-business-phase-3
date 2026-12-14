@@ -1,0 +1,303 @@
+<!doctype html>
+<meta charset="utf-8">
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Phase 3 · Owner reviews staff request (popup)</title>
+<script src="_runtime/react.js"></script>
+<script src="_runtime/react-dom.js"></script>
+<script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="p3-staff-access.css?revision=20261211-request-gradient">
+</head>
+<body style="margin: 0">
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+.or-root{position:relative;width:100%;min-height:100vh;height:100vh;overflow:hidden;font-family:var(--font-sans);color:var(--foreground)}
+.or-bg{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.or-scrim{position:absolute;inset:0;background:var(--overlay);display:flex;align-items:center;justify-content:center;padding:var(--spacing-6);box-sizing:border-box;z-index:10}
+.or-permission-icon { display: inline-flex; flex: 0 0 16px; height: 16px; margin-top: 1px; color: var(--subtle-foreground); }
+.or-permission-icon.is-granted { color: var(--brand); }
+.or-permission-icon svg { display: block; }
+.or-act{display:flex;align-items:center;justify-content:flex-end;gap:var(--spacing-2);padding-top:var(--spacing-5)}
+.or-bar{position:absolute;z-index:9;left:50%;bottom:var(--spacing-6);transform:translateX(-50%);display:flex;align-items:center;gap:var(--spacing-3);padding:var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-4);border-radius:var(--radius-full);background:var(--inverse);color:var(--inverse-foreground);box-shadow:var(--shadow-2xl)}
+
+.or-root { container: owner / inline-size; }
+.or-root .or-scrim { background: color-mix(in srgb, var(--inverse) 27%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.or-dlg {
+  position: relative; box-sizing: border-box; width: 550px; max-width: 100%;
+  max-height: calc(100dvh - 48px); overflow: auto; overscroll-behavior: contain;
+  padding: var(--spacing-7); border-radius: var(--radius-3xl);
+  border: 1px solid var(--hero-card-edge); background: var(--background);
+  box-shadow: inset 0 1px var(--background), var(--shadow-2xl);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .or-dlg {
+    background: linear-gradient(145deg, color-mix(in srgb, var(--background) 93%, transparent), color-mix(in srgb, var(--background) 86%, transparent));
+    -webkit-backdrop-filter: blur(28px) saturate(1.18); backdrop-filter: blur(28px) saturate(1.18);
+  }
+}
+.or-head { position: relative; }
+.or-subtitle { margin: var(--spacing-2) 0 0; font-size: var(--text-sm); line-height: 1.5; color: var(--muted-foreground); }
+.or-review {
+  --gutter: var(--spacing-6);
+  --review-copy-size: var(--text-label);
+  display: flex; flex-direction: column; overflow: hidden; padding: 0;
+  border-radius: var(--radius-2xl); box-shadow: var(--shadow-lg);
+}
+.or-dlg.or-review { --dialog-edge: 1px; border-width: var(--dialog-edge); background: var(--background); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.or-scrim:has(.or-review) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.or-review-scroll {
+  overflow-y: auto; min-height: 0; overscroll-behavior: contain;
+  background: var(--staff-request-gradient);
+  background-attachment: local;
+}
+.or-review-head { padding: var(--spacing-6) var(--gutter) var(--spacing-8); }
+.or-review-head .or-heading { margin: 0; padding-right: var(--spacing-8); line-height: 1.16; font-weight: 600; letter-spacing: -.035em; }
+.or-review-head .or-subtitle { font-size: var(--review-copy-size); font-weight: 400; margin: var(--spacing-1) 0 0; line-height: 1.45; }
+.or-permissions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--spacing-6); padding: var(--spacing-8) var(--gutter); }
+.or-permissions h3 { margin: 0; font-size: var(--text-base); font-weight: 600; line-height: 22px; }
+.or-permissions ul { display: grid; gap: var(--spacing-4); margin: var(--spacing-4) 0 0; padding: 0; list-style: none; }
+.or-permissions li { display: flex; align-items: flex-start; gap: var(--spacing-2); font-size: var(--review-copy-size); font-weight: 500; line-height: 18px; }
+.or-act { margin-top: var(--spacing-5); gap: var(--spacing-3); }
+.or-review-footer { flex: none; background: var(--background); }
+.or-review-footer .or-act { margin: 0; padding: var(--spacing-4) var(--gutter); border: 0; }
+.or-root .or-scrim:has(.or-decision) {
+  padding: var(--spacing-8) var(--spacing-5); background: var(--overlay);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.or-dlg.or-decision {
+  display: flex; flex-direction: column; gap: var(--spacing-5); width: 440px;
+  max-height: calc(100dvh - 2 * var(--spacing-8)); padding: var(--spacing-6); border: 0;
+  border-radius: var(--radius-2xl); background: var(--background); box-shadow: var(--shadow-2xl);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.or-decision-head { display: flex; align-items: flex-start; gap: var(--spacing-3); }
+.or-decision-copy { display: grid; flex: 1; min-width: 0; gap: var(--spacing-1); }
+.or-decision-copy h2 { margin: 0; font-weight: 600; }
+.or-decision-copy p { margin: 0; color: var(--muted-foreground); }
+.or-decision-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--spacing-2); }
+.or-decline-action {
+  --primary: var(--destructive);
+  --primary-foreground: var(--destructive-foreground);
+  --primary-hover: color-mix(in srgb, var(--destructive) 88%, var(--foreground));
+}
+.or-decision.or-outcome {
+  width: 480px; padding: var(--spacing-8); align-items: center; gap: var(--spacing-6); text-align: center;
+}
+.or-outcome-art { display: block; flex: none; width: 88px; height: 88px; }
+.or-outcome-copy { display: grid; gap: var(--spacing-2); }
+.or-outcome-copy h2 { margin: 0; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.or-outcome-copy p { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--muted-foreground); text-wrap: pretty; }
+.or-outcome-actions { display: grid; justify-items: center; gap: var(--spacing-4); }
+.or-outcome-primary { width: 192px; max-width: 100%; }
+@container owner (width < 30rem) {
+  .or-root .or-scrim { padding: var(--spacing-3); }
+  .or-dlg { padding: var(--spacing-5); max-height: calc(100dvh - 24px); }
+  .or-review { --gutter: var(--spacing-4); padding: 0; }
+  .or-permissions { gap: var(--spacing-4); }
+
+}
+</style>
+</helmet>
+<div class="or-root">
+<sc-if value="{{showBackground}}" hint-placeholder-val="{{ true }}"><iframe class="or-bg" src="{{bgSrc}}" title="{{bgTitle}}"></iframe></sc-if>
+
+<sc-if value="{{showBar}}" hint-placeholder-val="{{ false }}">
+<div class="or-bar text-sm" role="status"><span>{{barText}}</span><dc-import name="Button" variant="outline" size="sm" label="Review" href="#" on-press="{{reopen}}" hint-size="72px,32px"></dc-import></div>
+</sc-if>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+<div class="or-scrim" onClick="{{scrimClick}}">
+<sc-if value="{{isReview}}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-modal="true" aria-labelledby="or-title" aria-describedby="or-description" tabindex="-1" class="or-dlg or-review" onClick="{{stop}}">
+<div class="or-review-scroll">
+<header class="or-head or-review-head">
+<div><h2 id="or-title" class="or-heading text-xl">Staff access request</h2>
+<p class="or-subtitle" id="or-description">{{desc}}</p></div>
+<dc-import name="StaffDialogClose" on-close="{{close}}" floating="{{ true }}" hint-size="36px,36px"></dc-import>
+</header>
+<dc-import name="StaffApplicantCard" applicant="{{r}}" hint-size="100%,218px"></dc-import>
+
+<section class="or-permissions" aria-label="Permissions">
+<div><h3>Staff permissions</h3>
+<ul>
+<li><span class="or-permission-icon is-granted" aria-hidden="true"><dc-import name="Icon" icon="circle-check" size="16" hint-size="16px,16px"></dc-import></span><span>Edit the listing （fields follow the location's plan）</span></li>
+<li><span class="or-permission-icon is-granted" aria-hidden="true"><dc-import name="Icon" icon="circle-check" size="16" hint-size="16px,16px"></dc-import></span><span>Update parking status</span></li>
+<li><span class="or-permission-icon is-granted" aria-hidden="true"><dc-import name="Icon" icon="circle-check" size="16" hint-size="16px,16px"></dc-import></span><span>Reply to reviews</span></li>
+<li><span class="or-permission-icon is-granted" aria-hidden="true"><dc-import name="Icon" icon="circle-check" size="16" hint-size="16px,16px"></dc-import></span><span>See Home and Insights</span></li>
+</ul>
+</div>
+<div><h3>Owner-only permissions</h3>
+<ul>
+<li><span class="or-permission-icon" aria-hidden="true"><dc-import name="Icon" icon="lock" size="16" hint-size="16px,16px"></dc-import></span><span>Change plans and billing</span></li>
+<li><span class="or-permission-icon" aria-hidden="true"><dc-import name="Icon" icon="lock" size="16" hint-size="16px,16px"></dc-import></span><span>Run promotions</span></li>
+<li><span class="or-permission-icon" aria-hidden="true"><dc-import name="Icon" icon="lock" size="16" hint-size="16px,16px"></dc-import></span><span>Set up selling and payouts</span></li>
+<li><span class="or-permission-icon" aria-hidden="true"><dc-import name="Icon" icon="lock" size="16" hint-size="16px,16px"></dc-import></span><span>Approve or remove staff</span></li>
+</ul>
+</div>
+</section>
+
+</div>
+<footer class="or-review-footer">
+<dc-import name="Separator" label="" hint-size="100%,1px"></dc-import>
+<div class="or-act">
+<dc-import name="Button" variant="outline" size="lg" text-size="label" label="Decline" href="#" on-press="{{openDecline}}" hint-size="78px,42px"></dc-import>
+<dc-import name="Button" size="lg" text-size="label" label="Approve Access" href="#" on-press="{{approve}}" hint-size="152px,42px"></dc-import>
+</div>
+</footer>
+</div>
+</sc-if>
+<sc-if value="{{isDecline}}" hint-placeholder-val="{{ false }}">
+<div class="or-dlg or-decision or-reject" role="alertdialog" aria-modal="true" aria-labelledby="or-reject-title" aria-describedby="or-reject-description" onClick="{{stop}}">
+<header class="or-decision-head">
+<div class="or-decision-copy">
+<h2 id="or-reject-title" class="text-lg">Decline {{r.first}}’s request?</h2>
+<p id="or-reject-description" class="text-sm">{{r.first}} gets an email that you declined. They can send a new request after 7 days.</p>
+</div>
+<dc-import name="StaffDialogClose" on-close="{{backToReview}}" hint-size="36px,36px"></dc-import>
+</header>
+<dc-import name="Textarea" label="Reason (optional)" helper="Only Trucker Path sees this. {{r.first}} won’t." placeholder="e.g. I don’t know this person" value="{{reason}}" max-length="300" on-change="{{setReason}}" hint-size="100%,106px"></dc-import>
+<div class="or-decision-actions">
+<dc-import name="Button" variant="outline" label="Cancel" href="#" on-press="{{backToReview}}" hint-size="72px,36px"></dc-import>
+<div class="or-decline-action"><dc-import name="Button" label="Decline Request" href="#" on-press="{{decline}}" hint-size="136px,36px"></dc-import></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isOutcome}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-labelledby="or-out-title" aria-describedby="or-out-description" class="or-dlg or-decision or-outcome" onClick="{{stop}}">
+<dc-import name="StaffDialogClose" on-close="{{close}}" floating="{{ true }}" hint-size="36px,36px"></dc-import>
+<img class="or-outcome-art" src="{{outArt}}" width="88" height="88" alt="">
+<header class="or-outcome-copy">
+<h2 id="or-out-title" class="text-xl">{{title}}</h2>
+<p id="or-out-description">{{outText}}</p>
+</header>
+<div class="or-outcome-actions">
+<div class="or-outcome-primary">
+<dc-import name="Button" size="lg" full-width="true" label="{{primaryLabel}}" href="#" on-press="{{primaryAction}}" hint-size="100%,42px"></dc-import>
+</div>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="link" tone="muted" label="Done" href="#" on-press="{{close}}" hint-size="auto,24px"></dc-import></sc-if>
+<sc-if value="{{teamLink}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="link" tone="muted" label="View Team" href="{{teamHref}}" hint-size="auto,24px"></dc-import></sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"requests":{"editor":"enum","options":["one","two"],"default":"two"},"step":{"editor":"enum","options":["review","decline","approved","declined","closed"],"default":"review"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+
+
+
+  dismiss() {
+    if (typeof this.props.onClose === 'function') this.props.onClose();
+    else this.setState({ open: false });
+  }
+  componentDidMount() {
+    if (this.props.flow || new URLSearchParams(location.search).has('flow')) {
+      const req = JSON.parse(localStorage.getItem('p3flow') || 'null');
+      if (req?.status === 'pending' && ['owner','pending-owner'].includes(req.accountRole)) {
+        localStorage.setItem('p3flow', JSON.stringify({...req,status:'closed'}));
+        window.dispatchEvent(new Event('p3flow'));
+      }
+    }
+    if (this.props.embedded) document.querySelector('.or-review')?.focus({ preventScroll: true });
+    this._key = (e) => {
+      const dialog = document.querySelector('.or-dlg');
+      if (!dialog) return;
+      if (e.key === 'Escape') {
+        if (dialog.classList.contains('or-reject')) {
+          this.setState({step: 'review', reason: ''}, () => document.querySelector('.or-review-footer a')?.focus());
+        } else this.dismiss();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const controls = Array.from(dialog.querySelectorAll('a[href], textarea, summary, button')).filter(el => el.getClientRects().length);
+      if (!controls.length) return;
+      const first = controls[0], last = controls[controls.length - 1], active = document.activeElement;
+      if (!dialog.contains(active) || (e.shiftKey ? active === first : active === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
+    window.addEventListener('keydown', this._key);
+  }
+  componentWillUnmount() { if (this._key) window.removeEventListener('keydown', this._key); }
+  renderVals() {
+    const REQ = [
+      { first: 'Maria', name: 'Maria Lopez', initials: 'ML', role: 'General manager', email: 'maria.lopez@sierrapass.com', phone: '(209) 555-0186', location: 'Sierra Pass Travel Center · Lodi, CA', sent: 'Dec 2, 2026 · 9:14 AM', note: 'I run the day shift and keep the parking status up to date.' },
+      { first: 'Dev', name: 'Dev Patel', initials: 'DP', role: 'Store manager', email: 'dev.patel@gmail.com', phone: '(209) 555-0199', location: 'Sierra Pass · Bakersfield, CA', sent: 'Dec 1, 2026 · 11:02 AM', note: '' },
+    ];
+    const st = this.state || {};
+
+    let FL = null; try { if (this.props.flow || new URLSearchParams(location.search).has('flow')) FL = JSON.parse(localStorage.getItem('p3flow') || 'null') || { status: 'none' }; } catch (_) {}
+    if (FL?.locationName) REQ[0].location = FL.locationName;
+    if (FL && FL.role) Object.assign(REQ[0], { role: FL.role, phone: FL.phone || REQ[0].phone, note: FL.note || '' });
+    const requestCount = new URLSearchParams(location.search).get('requests') ?? this.props.requests;
+    const reqs = FL || requestCount === 'one' ? REQ.slice(0, 1) : REQ;
+    const save = (v) => { if (typeof this.props.onDecision === 'function') this.props.onDecision(idx, v, r); if (!FL) return; try { localStorage.setItem('p3flow', JSON.stringify(Object.assign({}, FL, { status: v, decided: Date.now() }))); window.dispatchEvent(new Event('p3flow')); } catch (_) {} };
+    let q = 0; try { q = Math.max(0, Math.min(reqs.length - 1, parseInt(new URLSearchParams(location.search).get('req') || '1', 10) - 1)); } catch (_) {}
+    const idx = st.idx ?? this.props.requestIndex ?? q;
+    let step0 = this.props.step ?? 'review'; try { const qs = new URLSearchParams(location.search).get('step'); if (qs) step0 = qs; } catch (_) {}
+    const ownershipConflict = () => {
+      if (!FL) return false;
+      const live = JSON.parse(localStorage.getItem('p3flow') || '{}');
+      return live.status === 'closed' || ['owner','pending-owner'].includes(live.accountRole);
+    };
+    const step = ownershipConflict() ? 'closed' : st.step ?? step0;
+    const isOutcome = ['approved', 'declined', 'closed'].includes(step);
+    const done = {...this.props.decisions, ...st.done};
+    if (isOutcome) done[idx] = step;
+    const open = st.open ?? (FL ? FL.status === 'pending' || step === 'closed' : true);
+    const r = reqs[idx];
+    const pendingLeft = reqs.filter((_, i) => !done[i]).length;
+    const nextIdx = reqs.findIndex((_, i) => i !== idx && !done[i]);
+    const hasNext = nextIdx >= 0;
+    const approved = step === 'approved';
+    const reviewNext = () => this.setState({idx: nextIdx, step: 'review', done, reason: ''});
+    const titles = { review: 'Staff access request', decline: 'Staff access request', approved: `${r.first} now has staff access`, declined: 'Request declined', closed: 'Request closed' };
+    const descs = {
+      review: `Review access to ${r.location.split(' · ')[0]}.`,
+      decline: `${r.name} wants to help manage ${r.location.split(' · ')[0]}.`,
+      approved: '', declined: '',
+    };
+
+    let onTeam = false; try { onTeam = new URLSearchParams(location.search).get('bg') === 'team'; } catch (_) {}
+    const teamHref = 'p3-team.dc.html?revision=20261211-team-cell-padding14' + (FL ? '&flow' : '');
+    return {
+      showBackground: !this.props.embedded,
+      bgSrc: onTeam ? teamHref : 'console-home-merge.dc.html', bgTitle: onTeam ? 'Team' : 'Home',
+      teamLink: !this.props.embedded && !onTeam && approved && !hasNext, teamHref,
+      open,
+      showBar: !open && pendingLeft > 0 && !(FL && FL.status !== 'pending'),
+      barText: pendingLeft === 1 ? '1 staff request is waiting' : `${pendingLeft} staff requests are waiting`,
+      reopen: (e) => { e.preventDefault(); this.setState({ open: true, done, idx: hasNext && done[idx] ? nextIdx : idx, step: done[idx] ? 'review' : step }); },
+      title: titles[step], desc: descs[step],
+      r,
+      isReview: step === 'review', isDecline: step === 'decline', isOutcome,
+      reason: st.reason || '',
+      setReason: (v) => this.setState({ reason: v }),
+      openDecline: () => this.setState({ step: 'decline', reason: '' }, () => document.querySelector('.or-reject textarea')?.focus()),
+      backToReview: () => this.setState({ step: 'review', reason: '' }, () => document.querySelector('.or-review-footer .or-act a')?.focus()),
+      approve: () => { if (ownershipConflict()) { save('closed'); this.setState({step:'closed', done:{...done, [idx]:'closed'}}); return; } save('approved'); this.setState({ open: true, step: 'approved', reason: '', done: Object.assign({}, done, { [idx]: 'approved' }) }); },
+      decline: () => { save('declined'); this.setState({ open: true, step: 'declined', done: Object.assign({}, done, { [idx]: 'declined' }), reason: '' }); },
+      hasNext, primaryLabel: hasNext ? 'Next' : 'Done',
+      primaryAction: hasNext ? reviewNext : () => this.dismiss(),
+      outArt: approved ? './assets/1ba397bf5fda6dbe406d6f275effbf91.svg' : './assets/f73d098efb63b402ef92469263a1c374.svg',
+      outText: step === 'closed' ? r.first + ' now has an ownership claim or owns a location. This account can no longer receive staff access.' : approved
+        ? `${r.first} can now work on ${r.location.split(' · ')[0]} with staff access. We emailed ${r.first}.`
+        : `We let ${r.first} know. ${r.location.split(' · ')[0]} stays as it is.`,
+      close: () => this.dismiss(),
+      scrimClick: () => this.dismiss(),
+      stop: (e) => { if (e.target.closest('a[href="#"]')) e.preventDefault(); e.stopPropagation(); },
+    };
+  }
+}
+</script>
+</body>
+</html>

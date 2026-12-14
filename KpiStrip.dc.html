@@ -1,0 +1,212 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>KpiStrip</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>body{margin:0}
+
+
+.kpi-tile{position:relative;transition:background-color .15s}
+.kpi-tile[href]:hover,.kpi-tile[href]:focus-visible{background:var(--accent);outline:none}
+.kpi-tile[data-rule="true"]::before{content:"";position:absolute;left:0;top:var(--spacing-4);bottom:var(--spacing-4);width:1px;background:var(--divider)}
+.kpi-tile[href]:hover::before,.kpi-tile[href]:hover + .kpi-tile::before,.kpi-tile[href]:focus-visible::before{opacity:0}
+.kpi-go{opacity:0;transition:opacity .15s}
+.kpi-tile[href]:hover .kpi-go,.kpi-tile[href]:focus-visible .kpi-go{opacity:1}
+
+.kpi-tab{position:relative;transition:background-color .15s;outline:none}
+
+.kpi-tab{background:var(--canvas)}
+.kpi-tab:hover{background:var(--accent)}
+.kpi-tab[aria-selected="true"],.kpi-tab[aria-selected="true"]:hover{background:var(--brand-muted)}
+.kpi-tab:focus-visible{box-shadow:inset 0 0 0 2px var(--ring)}
+
+.kpi-tabs[data-attached="true"] .kpi-tab[aria-selected="true"]::after{content:"";position:absolute;left:calc(50% - 6px);bottom:-5px;width:12px;height:12px;border-radius:var(--radius-xs);background:var(--accent);transform:rotate(45deg)}
+.kpi-tabs[data-attached="true"] .kpi-tab[aria-selected="true"]::after{background:var(--brand-muted)}
+
+
+.kpi-tab-go{position:absolute;top:var(--spacing-4);right:var(--spacing-5);display:inline-flex;align-items:center;min-height:20px;font-weight:500;color:var(--brand);text-decoration:none;opacity:0;transition:opacity .15s}
+.kpi-tab-go:hover{text-decoration:underline;text-underline-offset:3px}
+.kpi-tab:hover .kpi-tab-go,.kpi-tab:focus-visible .kpi-tab-go{opacity:1}
+
+.kpi-tab-link{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.kpi-tab-link:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--ring)}
+.kpi-tab .kpi-tab-tip{position:relative;z-index:2;display:inline-flex}
+.kpi-tab-go{z-index:2}
+
+
+.kpi-vtab{position:relative;transition:background-color .15s;outline:none}
+
+.kpi-pop{position:absolute;left:calc(100% + var(--spacing-4));z-index:20;box-sizing:border-box;width:272px;padding:var(--spacing-3) var(--spacing-4);border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);box-shadow:0 8px 24px color-mix(in srgb,var(--foreground) 12%,transparent);cursor:default;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility .15s}
+.kpi-vtab:hover .kpi-pop,.kpi-vtab:focus-visible .kpi-pop{opacity:1;visibility:visible}
+.kpi-vtab[aria-selected="false"]:hover{background:var(--accent)!important}
+.kpi-vtab:focus-visible{box-shadow:inset 0 0 0 2px var(--ring)}
+.kpi-tab-lock{position:absolute;bottom:var(--spacing-4);right:var(--spacing-5);display:inline-flex;align-items:center;min-height:20px;color:var(--subtle-foreground);transition:opacity .15s}
+</style>
+</helmet>
+<sc-if value="{{horizontal}}" hint-placeholder-val="{{ true }}">
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); box-sizing: border-box; width: 100%; padding: var(--spacing-1); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm); font-family: var(--font-sans); color: var(--card-foreground)">
+<sc-for list="{{items}}" as="k" hint-placeholder-count="4">
+<a href="{{k.href}}" class="kpi-tile" data-rule="{{k.ruleAttr}}" style="display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; padding: var(--spacing-4) var(--spacing-5); border-radius: var(--radius-md); color: inherit; text-decoration: none; cursor: {{k.cursor}}">
+<div class="text-xs" style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); min-height: 20px; font-weight: 500; color: var(--foreground)">
+<sc-if value="{{k.hasIcon}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex"><dc-import name="Icon" icon="{{k.icon}}" size="16" hint-size="16px,16px"></dc-import></span></sc-if>
+<span>{{k.label}}</span><sc-if value="{{k.hasNote}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 400; color: var(--subtle-foreground)">{{k.note}}</span></sc-if>
+<sc-if value="{{k.hasTip}}" hint-placeholder-val="{{ false }}"><dc-import name="InfoTip" title="{{k.tipTitle}}" text="{{k.tipText}}" sections="{{k.tipSections}}" note="{{k.tipNote}}" align="{{k.tipAlign}}" size="16" hint-size="16px,16px"></dc-import></sc-if>
+<sc-if value="{{k.hasGo}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="kpi-go" style="display: inline-flex; margin-left: auto; color: var(--brand)"><dc-import name="Icon" icon="arrow-up-right" size="16" hint-size="16px,16px"></dc-import></span></sc-if>
+</div>
+<sc-if value="{{big}}" hint-placeholder-val="{{ true }}">
+<div class="text-3xl" style="margin: var(--spacing-4) 0 var(--spacing-1); font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: {{k.valueColor}}">{{k.value}}<sc-if value="{{k.hasUnit}}" hint-placeholder-val="{{ false }}"><span class="text-base" style="margin-left: var(--spacing-1); font-weight: 500; color: var(--muted-foreground)">{{k.unit}}</span></sc-if></div>
+</sc-if>
+<sc-if value="{{small}}" hint-placeholder-val="{{ false }}">
+<div class="text-2xl" style="margin: var(--spacing-3) 0 var(--spacing-1); font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: {{k.valueColor}}">{{k.value}}<sc-if value="{{k.hasUnit}}" hint-placeholder-val="{{ false }}"><span class="text-base" style="margin-left: var(--spacing-1); font-weight: 500; color: var(--muted-foreground)">{{k.unit}}</span></sc-if></div>
+</sc-if>
+<div class="text-xs" style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); color: var(--muted-foreground)">
+<sc-if value="{{k.hasDelta}}" hint-placeholder-val="{{ true }}"><dc-import name="Badge" variant="{{k.deltaVariant}}" label="{{k.delta}}" hint-size="40px,18px"></dc-import></sc-if>
+<span>{{k.sub}}</span><sc-if value="{{k.hasPill}}" hint-placeholder-val="{{ false }}"><dc-import name="Badge" variant="positive" label="{{k.pill}}" hint-size="52px,20px"></dc-import></sc-if><sc-if value="{{k.hasTail}}" hint-placeholder-val="{{ false }}"><span>{{k.tail}}</span></sc-if>
+</div>
+</a>
+</sc-for>
+</section>
+</sc-if>
+<sc-if value="{{tabs}}" hint-placeholder-val="{{ false }}">
+<div role="tablist" class="kpi-tabs" data-attached="{{attachedAttr}}" style="display: grid; grid-template-columns: repeat({{count}}, minmax(0, 1fr)); gap: var(--spacing-2); box-sizing: border-box; width: 100%; padding: {{tabsPad}}; font-family: var(--font-sans); color: var(--foreground)">
+<sc-for list="{{items}}" as="k" hint-placeholder-count="3">
+<div role="tab" tabindex="0" aria-selected="{{k.ariaSelected}}" data-rule="{{k.ruleAttr}}" onClick="{{k.pick}}" class="kpi-tab" style="display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; margin-bottom: {{k.tabMb}}; padding: var(--spacing-4) var(--spacing-5) {{k.tabPb}}; border-radius: {{k.tabRadius}}; cursor: pointer">
+<div class="text-xs" style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); min-height: 20px; padding-right: calc(var(--spacing) * 24); font-weight: 500; color: var(--foreground)">
+<span>{{k.label}}</span><sc-if value="{{k.hasNote}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 400; color: var(--subtle-foreground)">{{k.note}}</span></sc-if>
+<sc-if value="{{k.hasTip}}" hint-placeholder-val="{{ false }}"><span class="kpi-tab-tip"><dc-import name="InfoTip" title="{{k.tipTitle}}" text="{{k.tipText}}" sections="{{k.tipSections}}" note="{{k.tipNote}}" align="{{k.tipAlign}}" size="16" hint-size="16px,16px"></dc-import></span></sc-if>
+</div>
+<sc-if value="{{k.hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{k.link}}" class="kpi-tab-link" aria-label="{{k.label}}" onClick="{{k.stop}}"></a></sc-if>
+<sc-if value="{{k.locked}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Locked" class="kpi-tab-lock {{k.lockClass}}"><dc-import name="Icon" icon="lock" size="16" hint-size="16px,16px"></dc-import></span></sc-if>
+<sc-if value="{{k.hasGo}}" hint-placeholder-val="{{ false }}"><a href="{{k.href}}" class="kpi-tab-go text-sm" onClick="{{k.stop}}">View Details</a></sc-if>
+<sc-if value="{{k.hasArrow}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="kpi-tab-arrow" style="position: absolute; top: var(--spacing-4); right: var(--spacing-5); display: inline-flex; color: var(--brand)"><dc-import name="Icon" icon="arrow-up-right" size="16" hint-size="16px,16px"></dc-import></span></sc-if>
+<span style="display: flex; align-items: baseline; flex-wrap: wrap; column-gap: calc(var(--spacing) * 2.5); margin: var(--spacing-4) 0 var(--spacing-1)">
+<span class="text-4xl" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.02em; color: {{k.tabValue}}">{{k.value}}<sc-if value="{{k.hasUnit}}" hint-placeholder-val="{{ false }}"><span class="text-base" style="margin-left: var(--spacing-1); font-weight: 500; color: var(--muted-foreground)">{{k.unit}}</span></sc-if></span>
+<sc-if value="{{k.hasDelta}}" hint-placeholder-val="{{ true }}"><span class="text-sm" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: {{k.deltaColor}}">{{k.arrow}} {{k.deltaAbs}}</span></sc-if>
+</span>
+<span class="text-xs" style="color: var(--muted-foreground)">{{k.sub}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{vertical}}" hint-placeholder-val="{{ false }}">
+<div role="tablist" aria-orientation="vertical" style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); box-sizing: border-box; width: 100%; height: 100%; padding: var(--spacing-3); font-family: var(--font-sans); color: var(--foreground)">
+<sc-for list="{{items}}" as="k" hint-placeholder-count="3">
+<sc-if value="{{k.hasRule}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: block; flex: none; height: 1px; margin: 0 var(--spacing-3); background: {{k.ruleColor}}"></span></sc-if>
+<div role="tab" tabindex="0" aria-selected="{{k.ariaSelected}}" onClick="{{k.pick}}" class="kpi-vtab" style="display: flex; flex: 1 1 0; flex-direction: column; justify-content: center; padding: calc(var(--spacing) * 4.5) var(--spacing-4); border-radius: var(--radius-md); background: {{k.bg}}; cursor: pointer">
+<span class="text-xs" style="font-weight: {{k.labelWeight}}; color: {{k.labelColor}}">{{k.label}}</span>
+<span class="text-2xl" style="margin: calc(var(--spacing) * 0.5) 0 1px; font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.01em; color: {{k.valueColor}}">{{k.value}}</span>
+<span class="text-xs" style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); color: var(--subtle-foreground)"><sc-if value="{{k.hasDelta}}" hint-placeholder-val="{{ true }}"><dc-import name="Badge" variant="{{k.deltaVariant}}" label="{{k.delta}}" hint-size="40px,18px"></dc-import></sc-if><span>{{k.sub}}</span></span>
+<sc-if value="{{k.hasHover}}" hint-placeholder-val="{{ false }}">
+<div role="tooltip" class="kpi-pop" style="top: {{k.popTop}}; bottom: {{k.popBottom}}; transform: {{k.popShift}}">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)"><b class="text-sm" style="font-weight: 600; color: var(--foreground); white-space: nowrap">{{k.hv.title}}</b><span class="text-xs" style="color: var(--muted-foreground)">{{k.hv.period}}</span></div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); margin-top: var(--spacing-3)">
+<sc-for list="{{k.hv.rows}}" as="r" hint-placeholder-count="3">
+<div class="text-sm" style="display: flex; align-items: center; gap: var(--spacing-3); color: var(--foreground)"><span aria-hidden="true" style="flex: none; width: 12px; height: 3px; border-radius: var(--radius-full); background: {{r.color}}"></span><span style="flex: 1; min-width: 0">{{r.label}}</span><b style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600">{{r.value}}</b></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); margin-top: var(--spacing-3); padding-top: var(--spacing-3); border-top: 1px solid var(--divider)">
+<div class="text-sm" style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacing-3)"><span style="color: var(--muted-foreground)">Total</span><b style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--foreground)">{{k.hv.total}}</b></div>
+<div class="text-xs" style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacing-3); color: var(--muted-foreground)"><span>Prior period</span><span style="font-family: var(--font-num); font-variant-numeric: tabular-nums">{{k.hv.prior}} <b style="margin-left: var(--spacing-1); font-weight: 600; color: {{k.hv.deltaColor}}">{{k.hv.delta}}</b></span></div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"orientation":{"editor":"enum","options":["horizontal","vertical","tabs"],"default":"horizontal"},"onSelect":{"editor":null},"attached":{"editor":"boolean","default":false},"size":{"editor":"enum","options":["home","compact"],"default":"home"},"active":{"editor":"int","min":0,"max":5,"default":0},"items":{"editor":null,"default":null},"$preview":{"width":1132,"height":128}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fallback = [
+      { icon: 'search', label: 'Location Views', value: '12,480', delta: '+12%', sub: 'vs prior period' },
+      { icon: 'eye', label: 'Detail Views', value: '1,860', delta: '+8%', sub: 'vs prior period' },
+      { icon: 'navigation', label: 'Driver Actions', value: '282', sub: 'Navigation & call clicks' },
+      { icon: 'star', label: 'Driver reviews', value: '4.3', sub: '86 reviews' },
+    ];
+    const list = Array.isArray(this.props.items) ? this.props.items : fallback;
+    const big = (this.props.size ?? 'home') === 'home';
+
+    const vertical = (this.props.orientation ?? 'horizontal') === 'vertical';
+
+    const tabs = (this.props.orientation ?? 'horizontal') === 'tabs';
+    const active = Number((this.state || {}).active ?? (this.props.active ?? 0));
+
+    const attached = this.props.attached === true || this.props.attached === 'true';
+    return {
+      big,
+      small: !big,
+      horizontal: !vertical && !tabs,
+      vertical,
+      tabs, count: list.length, attachedAttr: attached ? 'true' : 'false', tabsPad: attached ? 'var(--spacing-3) var(--spacing-3) var(--spacing-4)' : 'var(--spacing-1)',
+      items: list.map((k, i) => ({
+        icon: k.icon || 'chart-column',
+        hasIcon: !!k.icon,
+        label: k.label,
+        value: k.value,
+        sub: k.sub || '',
+        delta: k.delta || '',
+        hasDelta: !!k.delta,
+        deltaVariant: String(k.delta || '').startsWith('−') || String(k.delta || '').startsWith('-') ? 'negative' : 'positive',
+        padLeft: i === 0 ? '0' : 'calc(var(--spacing) * 5.5)',
+        rule: i === 0 ? '0' : '1px solid var(--divider)',
+        note: k.note || '', hasNote: !!k.note,
+        unit: k.unit || '', hasUnit: !!k.unit,
+        pill: k.pill || '', hasPill: !!k.pill,
+        tail: k.tail || '', hasTail: !!k.tail,
+
+
+        hasTip: !!k.tip,
+        tipTitle: (k.tip && k.tip.title) || k.label,
+        tipText: typeof k.tip === 'string' ? k.tip : (k.tip && k.tip.text) || '',
+        tipSections: (k.tip && k.tip.sections) || [],
+        tipNote: (k.tip && k.tip.note) || '',
+        tipAlign: (k.tip && k.tip.align) || (i >= 2 ? 'end' : 'start'),
+                hasGo: !!k.go,
+
+        hasArrow: !!k.goArrow,
+
+        link: k.link || undefined, hasLink: !!k.link,
+
+        locked: !!k.locked, lockClass: k.go ? 'has-go' : '',
+
+        href: typeof k.go === 'string' ? k.go : undefined,
+        cursor: k.go ? 'pointer' : 'default',
+        valueColor: k.empty ? 'var(--disabled-foreground)' : 'var(--foreground)',
+
+        hasHover: !!k.hover, hv: Object.assign({ title: '', period: '', rows: [], total: '', prior: '', delta: '' }, k.hover || {}, {
+          deltaColor: String((k.hover || {}).delta || '').startsWith('−') || String((k.hover || {}).delta || '').startsWith('-') ? 'var(--destructive)' : 'var(--success)' }),
+        popTop: i === 0 ? '0' : i === list.length - 1 ? 'auto' : '50%', popBottom: i === list.length - 1 && i > 0 ? '0' : 'auto',
+        popShift: i > 0 && i < list.length - 1 ? 'translateY(-50%)' : 'none',
+        hasRule: i > 0,
+        ruleAttr: i > 0 ? 'true' : 'false',
+        ruleColor: i === active || i - 1 === active ? 'transparent' : 'var(--divider)',
+        bg: i === active ? 'var(--brand-muted)' : 'transparent',
+        labelWeight: i === active ? 600 : 500,
+        labelColor: i === active ? 'var(--status-active-foreground)' : 'var(--muted-foreground)',
+        ariaSelected: i === active ? 'true' : 'false',
+
+        stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+        tabRadius: 'var(--radius-md)', tabMb: '0', tabPb: 'var(--spacing-4)',
+        tabValue: k.empty ? 'var(--disabled-foreground)' : 'var(--foreground)',
+        arrow: String(k.delta || '').startsWith('−') || String(k.delta || '').startsWith('-') ? '↓' : '↑',
+        deltaAbs: String(k.delta || '').replace(/^[+−-]/, ''),
+        deltaColor: String(k.delta || '').startsWith('−') || String(k.delta || '').startsWith('-') ? 'var(--destructive)' : 'var(--success)',
+        pick: () => { this.setState({ active: i }); if (typeof this.props.onSelect === 'function') this.props.onSelect(i); },
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

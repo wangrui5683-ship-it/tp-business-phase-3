@@ -1,0 +1,899 @@
+<!doctype html>
+<meta charset="utf-8">
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Team</title>
+<script src="_runtime/react.js"></script>
+<script src="_runtime/react-dom.js"></script>
+<script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="p3-staff-access.css?revision=20261211-layer-gradient">
+</head>
+<body style="margin: 0">
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0}
+.tm-card{box-sizing:border-box;padding:calc(var(--spacing) * 5.5) var(--spacing-6);border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--shadow-sm)}
+.tm-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--spacing-4);flex-wrap:wrap;margin-bottom:var(--spacing-7)}
+.tm-sections{display:flex;flex-direction:column;gap:var(--spacing-5)}
+.tm-owner{--team-section-gap:var(--spacing-9)}
+.tm-owner .tm-page-head{margin-bottom:var(--team-section-gap)}
+.tm-owner .tm-sections{gap:var(--team-section-gap)}
+.tm-page-head h1{margin:0;font-weight:700;letter-spacing:-.022em}
+.tm-main{box-sizing:border-box;width:100%;max-width:1660px;margin:0 auto;padding:var(--spacing-8) var(--spacing-7) calc(var(--spacing) * 24)}
+.tm-owner .tm-main{width:calc(100% - 2 * var(--spacing-6));max-width:1200px;padding-inline:0}
+.tm-owner .tm-page-head>div:first-child{flex:1 1 340px}
+.tm-requests{container-type:inline-size;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--staff-request-gradient);box-shadow:var(--shadow-status-card)}
+.tm-section-title{padding:var(--spacing-3) var(--spacing-5)}
+.tm-section-title h2{margin:0;color:var(--foreground);font-size:16px;line-height:24px;font-weight:600}
+.tm-request-grid{border-radius:var(--radius-xl);background:var(--card);padding-inline:var(--spacing-5);box-shadow:0 -1px 4px -2px color-mix(in srgb,var(--foreground) 9%,transparent);clip-path:inset(-5px 0 0)}
+.tm-req{display:grid;grid-template-columns:32px minmax(0,1.3fr) minmax(130px,1fr) auto;grid-template-areas:"identity identity date action";align-items:center;gap:var(--spacing-3);padding-block:var(--spacing-4)}
+.tm-req+.tm-req{border-top:1px solid var(--divider)}
+.tm-request-date{display:flex;flex-direction:column;line-height:20px;min-width:0}
+.tm-request-identity{grid-area:identity;min-width:0}
+.tm-req strong{font-weight:500}
+.tm-request-date{grid-area:date}
+.tm-review-layer{position:fixed;inset:0;z-index:40}
+html:has(.tm-owner){scrollbar-gutter:stable}
+html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
+.tm-review{grid-area:action;justify-self:end}
+@container(max-width:660px){
+  .tm-req{grid-template-columns:32px minmax(0,1fr) auto;grid-template-areas:"identity identity action" ". date action";row-gap:var(--spacing-1)}
+}
+.tm-members{min-width:0}
+.tm-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--spacing-3);margin:0 0 var(--spacing-1)}
+.tm-total strong{font-weight:700;color:var(--foreground)}
+.tm-badge-cell .text-xs{line-height:normal}
+.tm-name-line{display:flex;align-items:baseline;gap:var(--spacing-1)}
+.tm-you{color:var(--brand)}
+.tm-total{margin-left:auto;color:var(--muted-foreground);white-space:nowrap}
+.tm-status-filter{width:156px;max-width:100%}
+.tm-table-scroll{overflow-x:auto}
+.tm-tbl{width:100%;border-collapse:collapse}
+.tm-tbl th,.tm-tbl td{padding:calc(var(--spacing) * 3.5) var(--spacing-2);text-align:left;vertical-align:middle;border-bottom:1px solid var(--border)}
+.tm-tbl th{font-size:var(--text-xs);font-weight:600;letter-spacing:.045em;color:var(--muted-foreground);white-space:nowrap}
+.tm-tbl td{font-size:var(--text-sm);font-weight:500;line-height:20px}
+.tm-tbl th:last-child,.tm-tbl td:last-child{text-align:right}
+.tm-tbl .tm-location-col{text-align:center}.tm-location-value{display:flex;align-items:center;justify-content:center}.tm-missing{color:var(--subtle-foreground)}
+.tm-tbl td[colspan]{text-align:center}
+.tm-person{display:flex;align-items:center;gap:var(--spacing-3);min-width:0}
+.tm-email,.tm-request-date .tm-sub{font-size:14px;line-height:20px;font-weight:400}
+.tm-pending-avatar{display:inline-grid;place-items:center;color:var(--soft-foreground);font-weight:600;box-sizing:border-box;flex:0 0 32px;width:32px;height:32px;border:1px dashed var(--placeholder-foreground);border-radius:50%;background:var(--background)}
+.tm-person b{font-weight:500}
+.tm-sub{color:var(--muted-foreground)}
+.tm-action-menu{position:fixed;z-index:35;width:176px;box-sizing:border-box;display:grid;padding:var(--spacing-1);border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--popover);box-shadow:var(--shadow-lg)}
+.tm-action-menu .tm-ghost{height:var(--spacing-9);font-weight:500;text-align:left;justify-content:flex-start;gap:var(--spacing-2)}
+.tm-action-menu button:not(.danger) svg{color:var(--muted-foreground)}
+.tm-more{justify-content:center;width:32px;padding:0!important}
+.tm-dots{display:flex;gap:3px;align-items:center}
+.tm-dots i{width:3px;height:3px;border-radius:50%;background:currentColor}
+.tm-ghost{white-space:nowrap;display:inline-flex;align-items:center;gap:var(--spacing-1);height:32px;padding:0 var(--spacing-3);border:0;border-radius:var(--radius-md);background:transparent;color:var(--foreground);font:inherit;font-weight:500;cursor:pointer}
+.tm-ghost[aria-expanded="true"],.tm-ghost:hover{background:var(--accent)}
+.tm-ghost.danger{color:var(--destructive)}
+.tm-ghost.danger:hover{background:var(--destructive-muted)}
+.tm-ghost:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.tm-search{width:280px;max-width:100%}
+.tm-empty{padding:var(--spacing-8) 0;text-align:center;color:var(--muted-foreground)}
+.tm-scrim{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:var(--spacing-6);box-sizing:border-box;background:var(--overlay)}
+.tm-dlg{max-height:calc(100dvh - var(--spacing-6) * 2);overflow-y:auto;display:flex;flex-direction:column;gap:var(--spacing-5);box-sizing:border-box;width:520px;max-width:100%;padding:var(--spacing-6);border-radius:var(--radius-2xl);background:var(--background);box-shadow:var(--shadow-2xl)}
+.tm-dlg-head{display:flex;align-items:flex-start;gap:var(--spacing-3)}
+.tm-dlg-act{display:flex;justify-content:flex-end;gap:var(--spacing-2)}
+.tm-header-actions{display:flex;gap:var(--spacing-2);flex-wrap:wrap}
+.tm-scrim.tm-history-layer{padding:0;justify-content:flex-end;align-items:stretch;overflow:hidden}
+.tm-history{--edge:var(--spacing-6);display:flex;flex-direction:column;width:min(100%,520px);container:history / inline-size;box-sizing:border-box;background:var(--background);color:var(--foreground);font-family:var(--font-sans);box-shadow:var(--shadow-2xl)}
+.tm-history-head{padding:var(--edge) var(--edge) 0;display:grid;gap:var(--spacing-3)}
+.tm-history-head h2{margin:0;flex:1;font-weight:600}
+.tm-history-head h2:focus{outline:none}
+.tm-history-head .tm-dlg-head{margin-bottom:var(--spacing-1)}
+.tm-history-list{margin:0;padding:0 var(--edge);flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none}
+.tm-history-item{padding-block:var(--spacing-6)}
+.tm-history-item+.tm-history-item{border-top:1px solid var(--divider)}
+.tm-history-list:empty{display:none}
+.tm-history-empty{display:flex;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.tm-history-empty-body{width:100%;padding:0 var(--edge) var(--spacing-4);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+.tm-history-empty-body::before{content:"";flex:0 1 var(--spacing-7);min-height:var(--spacing-1)}
+.tm-history-empty-body>*{flex:none}
+.tm-history-empty h3{margin:var(--spacing-7) 0 var(--spacing-1);font-weight:600}
+.tm-history-empty p{margin:0;max-width:calc(var(--spacing)*74);color:var(--muted-foreground)}
+.tm-history-reset{margin-top:var(--spacing-6)}
+
+.tm-history-art{position:relative;width:100%;padding:var(--spacing-3) 0 calc(var(--spacing)*.5)}
+.tm-history-art::before{content:"";position:absolute;inset:calc(-1 * var(--spacing-7)) 0 calc(-1 * var(--spacing-4));background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:var(--spacing-16) var(--spacing-16);background-position:center;mask-image:radial-gradient(closest-side,#000 40%,transparent 100%)}
+.tm-history-mini{display:block;position:relative;width:calc(var(--spacing)*47);max-width:100%;margin:auto;box-sizing:border-box;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);box-shadow:0 0 0 var(--spacing-1) var(--canvas),0 calc(var(--spacing)*1.5) var(--spacing-4) color-mix(in srgb,var(--foreground) 6%,transparent)}
+@media(max-width:480px){
+  .tm-history{--edge:var(--spacing-4)}
+  .tm-history-head [role=tablist]{gap:var(--spacing-4)!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  .tm-history{animation:tm-history-in .22s ease-out}
+  @keyframes tm-history-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+}
+.tm-dlg.tm-locations-dialog{width:548px;gap:0;padding:0;overflow:hidden;border-radius:var(--radius-xl)}
+.tm-locations-head{display:flex;align-items:flex-start;gap:var(--spacing-3);padding:var(--spacing-6);border-bottom:1px solid var(--border);background:var(--background)}
+.tm-location-heading{flex:1;min-width:0;overflow-wrap:anywhere}
+.tm-locations-dialog .slp-list:has(.slp-managed){max-height:min(calc(var(--spacing) * 116),max(calc(var(--spacing) * 32),100dvh - 260px))}
+.tm-location-heading h2,.tm-location-heading p{margin:0}
+.tm-location-heading h2{font-weight:600;text-wrap:balance}
+.tm-assign-more{display:flex;justify-content:flex-start}
+@media(max-width:480px){.tm-locations-head{padding-left:var(--spacing-4)}.tm-locations-dialog .tm-assignment-body{padding-inline:var(--spacing-4)}}
+.tm-dlg.tm-invite-dialog{width:640px;gap:0;padding:0;overflow:hidden}
+.tm-invite-head{flex:none;padding:var(--spacing-6)}
+.tm-invite-body{min-height:0;overflow-y:auto;padding:var(--spacing-6);border-block:1px solid var(--border)}
+.tm-invite-module{display:grid;gap:var(--spacing-4)}
+.tm-invite-module+.tm-invite-module{margin-top:var(--spacing-6);padding-top:var(--spacing-6);border-top:1px solid var(--border)}
+.tm-invite-module-header{display:grid;gap:var(--spacing-1)}
+.tm-invite-module-header h3,.tm-invite-module-header p{margin:0}
+.tm-invite-module-header h3{font-weight:600}
+.tm-invite-module-header h3 span{font-size:var(--text-sm);font-weight:400;color:var(--muted-foreground)}
+.tm-invite-fields{display:grid;gap:var(--spacing-4)}
+.tm-invite-fields-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--spacing-4)}
+.tm-location-field{display:grid;gap:var(--spacing-2)}
+.tm-location-field p{margin:0}
+@media(max-width:480px){.tm-invite-fields-row{grid-template-columns:1fr}}
+.tm-assignment-body{--slp-leading-gap:var(--spacing-3);min-height:0;overflow-y:auto;padding:var(--spacing-6);display:grid;gap:var(--spacing-3)}
+.tm-assignment-footer{flex:none;padding:var(--spacing-4) var(--spacing-6);border-top:1px solid var(--border)}
+.tm-invite-actions{flex:none;padding:var(--spacing-6)}
+.tm-destructive-action{--primary:var(--destructive);--primary-foreground:var(--destructive-foreground);--primary-hover:color-mix(in srgb,var(--destructive) 88%,var(--foreground))}
+.tm-locked{display:inline-flex;align-items:center;gap:var(--spacing-2);height:36px;padding:0 var(--spacing-4);border-radius:var(--radius-md);background:var(--disabled);color:var(--disabled-foreground);font-weight:600;cursor:not-allowed}
+.tm-dl{display:grid;grid-template-columns:140px 1fr;gap:var(--spacing-3) var(--spacing-4);margin:0}
+.tm-dl dt{color:var(--muted-foreground)}.tm-dl dd{margin:0}
+</style>
+</helmet>
+<div class="{{pageClass}}" style="display: flex; flex-wrap: wrap; min-height: 100vh; background: {{pageBackground}}; font-family: var(--font-sans); color: var(--foreground)">
+<dc-import name="AppSidebar" phase3="{{ true }}" active="none" hint-size="260px,900px"></dc-import>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="SiteHeader" title="Team" staff="{{isStaff}}" hint-size="100%,56px"></dc-import>
+
+<main class="tm-main">
+
+<div class="tm-page-head">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1)">
+<h1 class="text-title" style="margin: 0; font-weight: 700; letter-spacing: -0.022em">Team</h1>
+<p class="text-sm" style="margin: 0; color: var(--muted-foreground)">{{intro}}</p>
+</div>
+<div class="tm-header-actions">
+<sc-if value="{{isOwner}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{showHistory}}" hint-placeholder-val="{{ false }}">
+<dc-import name="Button" variant="outline" icon="clock" label="Approval History" href="#" on-press="{{openHistory}}" hint-size="164px,36px"></dc-import>
+</sc-if>
+<dc-import name="Button" icon="plus" label="Invite Staff" href="#" on-press="{{openInvite}}" hint-size="130px,36px"></dc-import>
+</sc-if>
+<sc-if value="{{isStaff}}" hint-placeholder-val="{{ false }}">
+<span class="tm-locked text-sm" title="Only the owner can invite or remove staff"><dc-import name="Icon" icon="lock" size="16" hint-size="16px,16px"></dc-import>Invite Staff</span>
+</sc-if>
+</div>
+</div>
+
+<div class="tm-sections">
+
+
+<sc-if value="{{hasRequests}}" hint-placeholder-val="{{ true }}">
+<section class="tm-requests" aria-labelledby="tm-req-title">
+<div class="tm-section-title">
+<h2 id="tm-req-title">Staff requests · {{reqCount}}</h2>
+</div>
+<div class="tm-request-grid">
+<sc-for list="{{requests}}" as="q" hint-placeholder-count="2">
+<div class="tm-req text-sm">
+<div class="tm-request-identity"><dc-import name="StaffRequestPerson" applicant="{{q}}" hint-size="100%,40px"></dc-import></div>
+<div class="tm-request-date">
+<strong>{{q.location}}</strong>
+<span class="tm-sub">Sent {{q.sent}}</span>
+</div>
+<div class="tm-review"><dc-import name="Button" variant="outline" label="Review" href="#" on-press="{{q.review}}" hint-size="80px,36px"></dc-import></div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isOwner}}" hint-placeholder-val="{{ true }}">
+<section class="tm-members" aria-label="Members">
+<div class="tm-toolbar text-sm">
+<div class="tm-search"><dc-import name="Input" label="" type="text" icon="search" placeholder="Search by name or email" value="{{q}}" clearable="{{ true }}" required="{{ false }}" on-change="{{onSearch}}" hint-size="280px,36px"></dc-import></div>
+<div class="tm-status-filter"><dc-import name="Select" label="" value="{{statusLabel}}" display-value="{{statusDisplay}}" options="All statuses, Active, Invite Sent, Invite Expired" required="{{ false }}" on-change="{{onStatus}}" hint-size="128px,36px"></dc-import></div>
+<span class="tm-total"><strong>{{ownerCount}}</strong> owner · <strong>{{staffCount}}</strong> {{staffCountLabel}}</span>
+</div>
+<div class="tm-table-scroll">
+<table class="tm-tbl text-sm">
+<thead><tr><th scope="col">NAME</th><th scope="col">JOB TITLE</th><th scope="col">STATUS</th><th scope="col" class="tm-location-col">LOCATIONS</th><th scope="col">ACTION</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="m" hint-placeholder-count="4">
+<tr>
+<td><div class="tm-person"><sc-if value="{{m.invited}}"><span class="tm-pending-avatar text-xs" aria-hidden="true">{{m.initials}}</span></sc-if><sc-if value="{{m.showAvatar}}"><dc-import name="Avatar" size="xs" initials="{{m.initials}}" tone="{{m.tone}}" hint-size="32px,32px"></dc-import></sc-if><div style="display: flex; flex-direction: column; min-width: 0"><span class="tm-name-line"><b>{{m.name}}</b><sc-if value="{{m.you}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true">·</span><span class="tm-you">You</span></sc-if></span><span class="tm-sub tm-email">{{m.email}}</span></div></div></td>
+<td style="white-space: nowrap"><sc-if value="{{m.title}}">{{m.title}}</sc-if><sc-if value="{{m.noTitle}}"><span class="tm-missing">--</span></sc-if></td>
+<td class="tm-badge-cell"><dc-import name="Badge" variant="{{m.statusVariant}}" label="{{m.status}}" hint-size="80px,20px"></dc-import></td>
+<td class="tm-location-col"><div class="tm-location-value"><sc-if value="{{m.locationCount}}"><dc-import name="Button" variant="link" label="{{m.locationCount}}" href="#" on-press="{{m.openLocations}}" hint-size="24px,32px"></dc-import></sc-if><sc-if value="{{m.canAssign}}"><dc-import name="Button" variant="link" label="Assign" href="#" on-press="{{m.assignLocations}}" hint-size="54px,32px"></dc-import></sc-if><sc-if value="{{m.noCount}}"><span class="tm-missing">--</span></sc-if></div></td>
+<td>
+<sc-if value="{{m.you}}"><span class="tm-missing">--</span></sc-if>
+<sc-if value="{{m.canAct}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="tm-ghost tm-more" data-menu-key="{{m.id}}" aria-label="{{m.moreLabel}}" aria-expanded="{{m.expanded}}" onClick="{{m.toggleMenu}}"><span class="tm-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<sc-if value="{{m.menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="tm-action-menu" style="left: {{menuX}}; top: {{menuY}}">
+<sc-if value="{{m.manage}}"><button type="button" class="tm-ghost" onClick="{{m.openLocations}}"><dc-import name="Icon" icon="map-pin" size="16"></dc-import>View Locations</button></sc-if>
+<sc-if value="{{m.singleInvite}}" hint-placeholder-val="{{ false }}"><button type="button" class="tm-ghost" onClick="{{m.resend}}"><dc-import name="Icon" icon="mail" size="16" hint-size="16px,16px"></dc-import>{{m.resendLabel}}</button></sc-if>
+<button type="button" class="tm-ghost danger" onClick="{{m.remove}}"><dc-import name="Icon" icon="{{m.removeIcon}}" size="16" stroke-width="1.8" hint-size="16px,16px"></dc-import>{{m.removeText}}</button>
+</div>
+</sc-if>
+</sc-if>
+</td>
+</tr>
+</sc-for>
+<sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><tr><td colspan="5"><div class="tm-empty">No matching members.</div></td></tr></sc-if>
+</tbody>
+</table>
+</div>
+</section>
+</sc-if>
+
+
+<sc-if value="{{staffIn}}" hint-placeholder-val="{{ false }}">
+<section class="tm-card" aria-labelledby="tm-you-title">
+<h2 id="tm-you-title" class="text-base" style="margin: 0 0 var(--spacing-4); font-weight: 600">Your access</h2>
+<dl class="tm-dl text-sm">
+<dt>Location</dt><dd>Sierra Pass Travel Center · Lodi, CA</dd>
+<dt>Access</dt><dd><dc-import name="Badge" variant="neutral" label="Staff" hint-size="44px,20px"></dc-import></dd>
+<dt>Job title</dt><dd>{{staffTitle}}</dd>
+<dt>Owner</dt><dd>Maria Garcia · maria@sierrapass.com</dd>
+<dt>Added</dt><dd>Dec 2, 2026</dd>
+</dl>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-4); margin-top: var(--spacing-5); padding-top: var(--spacing-5); border-top: 1px solid var(--border)" class="text-sm">
+<div><b style="font-weight: 600">You can</b><p class="tm-sub" style="margin: var(--spacing-1) 0 0">Edit the listing, update parking status, reply to reviews, and see Home and Insights.</p></div>
+<div><b style="font-weight: 600">Only the owner can</b><p class="tm-sub" style="margin: var(--spacing-1) 0 0">Change plans and billing, run promotions, set up selling and payouts, and approve or remove staff.</p></div>
+</div>
+<div style="display: flex; justify-content: flex-end; margin-top: var(--spacing-5)">
+<button type="button" class="tm-ghost danger text-sm" onClick="{{openLeave}}"><dc-import name="Icon" icon="log-out" size="16" hint-size="16px,16px"></dc-import>Leave Location</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{staffLeft}}" hint-placeholder-val="{{ false }}">
+<section class="tm-card" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3); padding: var(--spacing-9) var(--spacing-6); text-align: center">
+<h2 class="text-lg" style="margin: 0; font-weight: 600">{{goneTitle}}</h2>
+<p class="text-sm tm-sub" style="margin: 0; max-width: 420px">{{goneText}}</p>
+<dc-import name="Button" variant="outline" icon="search" label="Find Another Business" href="p1-find-business.dc.html" hint-size="200px,36px"></dc-import>
+</section>
+</sc-if>
+
+</div>
+</main>
+</div>
+</div>
+
+
+<sc-if value="{{dlgHistory}}" hint-placeholder-val="{{ false }}">
+<div class="tm-scrim tm-history-layer" onClick="{{closeDlg}}">
+<aside class="tm-history" role="dialog" aria-modal="true" aria-labelledby="tm-history-title" onClick="{{stop}}">
+<header class="tm-history-head">
+<div class="tm-dlg-head">
+<h2 id="tm-history-title" class="text-xl" tabindex="-1">Approval history</h2>
+<dc-import name="StaffDialogClose" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+</div>
+<sc-if value="{{hasHistory}}" hint-placeholder-val="{{ true }}">
+<dc-import name="Input" label="" type="text" icon="search" placeholder="Search by name, email or location" controlled="{{ true }}" value="{{historyQuery}}" clearable="{{ true }}" required="{{ false }}" on-change="{{searchHistory}}" hint-size="100%,36px"></dc-import>
+<dc-import name="Tabs" variant="underline" items="{{historyTabs}}" controlled="{{ true }}" active="{{historyTab}}" on-select="{{filterHistory}}" hint-size="100%,40px"></dc-import>
+</sc-if>
+</header>
+<ul class="tm-history-list text-sm" aria-label="Reviewed staff requests">
+<sc-for list="{{historyRows}}" as="item" hint-placeholder-count="5">
+<li class="tm-history-item">
+<dc-import name="StaffApplicantCard" applicant="{{item}}" hint-size="100%,218px"></dc-import>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{historyEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="tm-history-empty">
+<div class="tm-history-empty-body">
+<div class="tm-history-art" aria-hidden="true">
+<svg class="tm-history-mini" viewBox="0 0 186 122" fill="none">
+<g style="fill:var(--muted)">
+<rect x="12" y="10" width="24" height="24" rx="6"></rect>
+<rect x="48" y="13" width="50" height="6" rx="3"></rect>
+<rect x="48" y="25" width="92" height="6" rx="3"></rect>
+<circle cx="24" cy="65" r="11"></circle>
+<rect x="48" y="57" width="60" height="6" rx="3"></rect>
+<rect x="48" y="68" width="84" height="6" rx="3"></rect>
+<circle cx="24" cy="98" r="11"></circle>
+<rect x="48" y="90" width="46" height="6" rx="3"></rect>
+<rect x="48" y="101" width="72" height="6" rx="3"></rect>
+</g>
+<path d="M12 44H174" style="stroke:var(--divider)" stroke-dasharray="3 3"></path>
+<g style="stroke:var(--subtle-foreground)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 21a6 6 0 1 1 1.5 5M17.7 18v3.4H21M24 18.5V22l2.5 1.5"></path>
+</g>
+<g style="display:{{reviewArt}}">
+<circle cx="161" cy="65" r="10" style="fill:var(--brand-muted)"></circle>
+<path d="m157 65 3 3 5-6" style="stroke:var(--brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="161" cy="98" r="10" style="fill:var(--muted)"></circle>
+<path d="m158 95 6 6m0-6-6 6" style="stroke:var(--subtle-foreground)" stroke-width="1.6" stroke-linecap="round"></path>
+</g>
+<g style="display:{{searchArt}}">
+<path d="m152 87 15 15" style="stroke:var(--brand)" stroke-width="4" stroke-linecap="round"></path>
+<circle cx="140" cy="75" r="20" style="fill:var(--card);stroke:var(--brand-muted)" stroke-width="5"></circle>
+<circle cx="140" cy="75" r="18" style="stroke:var(--brand)" stroke-width="2"></circle>
+<path d="M129 74a11 11 0 0 1 10-10" style="stroke:var(--border)" stroke-width="2.5" stroke-linecap="round"></path>
+</g>
+</svg>
+</div>
+<div role="status"><h3 class="text-base">{{emptyTitle}}</h3><p class="text-sm">{{emptyHint}}</p></div>
+<sc-if value="{{hasHistory}}"><div class="tm-history-reset"><dc-import name="Button" label="{{resetText}}" href="#" on-press="{{resetHistory}}" hint-size="128px,36px"></dc-import></div></sc-if>
+</div>
+</div>
+</sc-if>
+</aside>
+</div>
+</sc-if>
+
+
+<sc-if value="{{dlgInvite}}" hint-placeholder-val="{{ false }}">
+<div class="tm-scrim" onClick="{{closeDlg}}">
+<div role="dialog" aria-modal="true" aria-labelledby="tm-inv-title" class="tm-dlg tm-invite-dialog" onClick="{{stop}}">
+<div class="tm-dlg-head tm-invite-head">
+<div style="flex: 1; display: flex; flex-direction: column; gap: var(--spacing-1)">
+<h2 id="tm-inv-title" class="text-xl" style="margin: 0; font-weight: 600">Invite staff</h2>
+<p class="text-sm tm-sub" style="margin: 0">Invite someone to your team. The invitation link works for 7 days.</p>
+</div>
+<dc-import name="StaffDialogClose" focus-on-mount="{{ true }}" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+</div>
+<div class="tm-invite-body">
+<section class="tm-invite-module" aria-labelledby="tm-invite-details-title">
+<div class="tm-invite-module-header"><h3 id="tm-invite-details-title" class="text-base">Staff details</h3></div>
+<div class="tm-invite-fields">
+<dc-import name="Input" size="lg" label="Email" type="email" placeholder="name@company.com" value="{{invEmail}}" error="{{invEmailErr}}" state="{{invEmailState}}" on-change="{{setInvEmail}}" controlled-error="{{ true }}" on-blur="{{blurEmail}}" hint-size="100%,66px"></dc-import>
+<div class="tm-invite-fields-row">
+<dc-import name="Input" size="lg" label="Name" type="text" placeholder="First and last name" value="{{invName}}" error="{{invNameErr}}" state="{{invNameState}}" on-change="{{setInvName}}" controlled-error="{{ true }}" on-blur="{{blurName}}" hint-size="100%,66px"></dc-import>
+<dc-import name="Select" size="lg" label="Job title" value="{{invTitle}}" options="General manager, Store manager, Assistant manager, Office staff, Other" on-change="{{setInvTitle}}" hint-size="100%,66px"></dc-import>
+</div>
+</div>
+</section>
+<section class="tm-invite-module" aria-labelledby="tm-invite-locations-label">
+<div class="tm-invite-module-header">
+<h3 id="tm-invite-locations-label" class="text-base">Assign locations</h3>
+<p class="text-sm tm-sub">Select at least one location this person can manage.</p>
+</div>
+<div class="tm-location-field">
+<dc-import name="StaffLocationPicker" options="{{inviteLocationOptions}}" on-change="{{setInviteLocations}}" hint-size="100%,164px"></dc-import>
+
+</div>
+</section>
+</div>
+<div class="tm-dlg-act tm-invite-actions">
+<dc-import name="Button" variant="outline" label="Cancel" href="#" on-press="{{closeDlg}}" hint-size="80px,36px"></dc-import>
+<dc-import name="Button" label="Send Invite" state="{{inviteButtonState}}" href="#" on-press="{{sendInvite}}" hint-size="120px,36px"></dc-import>
+</div>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{dlgLocations}}">
+<div class="tm-scrim" onClick="{{closeDlg}}">
+<div role="dialog" aria-modal="true" aria-labelledby="tm-locations-title" class="tm-dlg tm-locations-dialog" onClick="{{stop}}">
+<div class="tm-locations-head">
+<div class="tm-location-heading"><h2 id="tm-locations-title" class="text-xl">{{locationMemberName}}’s locations</h2><p class="text-sm tm-sub">{{locationMemberEmail}}</p></div>
+<dc-import name="StaffDialogClose" focus-on-mount="{{ true }}" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+</div>
+<div class="tm-assignment-body">
+<sc-if value="{{hasLocations}}"><dc-import name="StaffLocationPicker" options="{{memberLocations}}" hint-size="100%,120px"></dc-import></sc-if>
+<sc-if value="{{noLocations}}"><p class="text-sm tm-sub" style="margin:0">{{emptyLocationsText}}</p></sc-if>
+<sc-if value="{{hasAssignableLocations}}"><div class="tm-assign-more"><dc-import name="Button" variant="outline" icon="plus" label="Assign More Locations" href="#" on-press="{{assignMoreLocations}}"></dc-import></div></sc-if>
+</div>
+<sc-if value="{{locationMenu}}">
+<div class="tm-action-menu text-sm" style="left: {{menuX}}; top: {{menuY}}">
+<sc-if value="{{locationMenu.invited}}"><button type="button" class="tm-ghost" onClick="{{locationMenu.resend}}"><dc-import name="Icon" icon="mail" size="16"></dc-import>{{locationMenu.resendLabel}}</button></sc-if>
+<button type="button" class="tm-ghost danger" onClick="{{locationMenu.remove}}"><dc-import name="Icon" icon="{{locationMenu.icon}}" size="16"></dc-import>{{locationMenu.removeLabel}}</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{dlgAssignLocations}}">
+<div class="tm-scrim" onClick="{{closeDlg}}">
+<div role="dialog" aria-modal="true" aria-labelledby="tm-assign-title" class="tm-dlg tm-locations-dialog" onClick="{{stop}}">
+<div class="tm-locations-head">
+<div class="tm-location-heading"><h2 id="tm-assign-title" class="text-xl">Assign locations</h2><p class="text-sm tm-sub">{{locationMemberName}} · {{locationMemberEmail}}</p></div>
+<dc-import name="StaffDialogClose" focus-on-mount="{{ true }}" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+</div>
+<div class="tm-assignment-body">
+<p class="text-sm tm-sub" style="margin:0">Select the locations this staff member can manage.</p>
+<dc-import name="StaffLocationPicker" options="{{assignmentLocationOptions}}" on-change="{{setAssignmentLocations}}" hint-size="100%,154px"></dc-import>
+<sc-if value="{{assignmentSelectionText}}"><p class="text-xs tm-sub" style="margin:0" aria-live="polite">{{assignmentSelectionText}}</p></sc-if>
+</div>
+<div class="tm-dlg-act tm-assignment-footer">
+<dc-import name="Button" variant="outline" label="Cancel" href="#" on-press="{{closeDlg}}"></dc-import>
+<dc-import name="Button" label="Assign Locations" state="{{assignButtonState}}" href="#" on-press="{{saveAssignment}}"></dc-import>
+</div>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{dlgRemove}}" hint-placeholder-val="{{ false }}">
+<div class="tm-scrim" onClick="{{closeDlg}}">
+<div role="dialog" aria-modal="true" aria-labelledby="tm-rm-title" class="tm-dlg" style="width: 440px" onClick="{{stop}}">
+<div class="tm-dlg-head">
+<div style="flex: 1; display: flex; flex-direction: column; gap: var(--spacing-1)">
+<h2 id="tm-rm-title" class="text-lg" style="margin: 0; font-weight: 600">{{rmTitle}}</h2>
+<p class="text-sm tm-sub" style="margin: 0">{{rmText}}</p>
+</div>
+<dc-import name="StaffDialogClose" focus-on-mount="{{ true }}" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+</div>
+<div class="tm-dlg-act">
+<dc-import name="Button" variant="outline" label="{{rmBack}}" href="#" on-press="{{closeDlg}}" hint-size="80px,36px"></dc-import>
+<div class="tm-destructive-action"><dc-import name="Button" label="{{rmAction}}" href="#" on-press="{{confirmRemove}}" hint-size="128px,36px"></dc-import></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{dlgLeave}}" hint-placeholder-val="{{ false }}">
+<div class="tm-scrim" onClick="{{closeDlg}}">
+<div role="dialog" aria-modal="true" aria-labelledby="tm-lv-title" class="tm-dlg" style="width: 440px" onClick="{{stop}}">
+<div class="tm-dlg-head">
+<div style="flex: 1; display: flex; flex-direction: column; gap: var(--spacing-1)">
+<h2 id="tm-lv-title" class="text-lg" style="margin: 0; font-weight: 600">Leave Sierra Pass Travel Center?</h2>
+<p class="text-sm tm-sub" style="margin: 0">You lose access right away. We let the owner know. To come back, you need to ask again.</p>
+</div>
+<dc-import name="StaffDialogClose" focus-on-mount="{{ true }}" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+</div>
+<div class="tm-dlg-act">
+<dc-import name="Button" variant="outline" label="Cancel" href="#" on-press="{{closeDlg}}" hint-size="80px,36px"></dc-import>
+<div class="tm-destructive-action"><dc-import name="Button" label="Leave Location" href="#" on-press="{{confirmLeave}}" hint-size="128px,36px"></dc-import></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{reviewOpen}}" hint-placeholder-val="{{ false }}">
+<div class="tm-review-layer"><dc-import name="p3-owner-review-popup" embedded="{{ true }}" request-index="{{reviewIndex}}" decisions="{{decisions}}" on-decision="{{onReviewDecision}}" flow="{{flow}}" on-close="{{closeReview}}" hint-size="100%,100%"></dc-import></div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="tm-toast-wrap" style="position:fixed;z-index:50;left:50%;bottom:var(--spacing-6);transform:translateX(-50%)"><dc-import name="Toast" variant="dark" message="{{toast}}" hint-size="240px,40px"></dc-import></div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["owner","staff"],"default":"owner"},"dialog":{"editor":"enum","options":["none","history","invite","remove","leave","locations","assign-locations","remove-location-access","cancel-location-invite"],"default":"none"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+
+
+
+
+  componentDidMount() {
+    document.getElementById('tm-history-title')?.focus({preventScroll:true});
+    this._sync = () => this.setState({ tick: Date.now() });
+    window.addEventListener('storage', this._sync);
+    window.addEventListener('p3flow', this._sync);
+    this._dismissMenu = (event) => {
+      if ((this.state || {}).menuId && !event.target.closest?.('.tm-action-menu, .tm-more')) this.setState({ menuId: null });
+    };
+    this._key = (e) => {
+      if (e.key === 'Tab') {
+        const dialog = document.querySelector('.tm-scrim [role="dialog"]');
+        if (!dialog) return;
+        const controls = [...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex="0"]')].filter(el => el.getClientRects().length && el.getAttribute('aria-disabled') !== 'true');
+        const first = controls[0], last = controls[controls.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { e.preventDefault(); last?.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) { e.preventDefault(); first?.focus(); }
+        return;
+      }
+      if (e.key !== 'Escape') return;
+      if ((this.state || {}).menuId) {
+        document.querySelector('.tm-more[aria-expanded="true"]')?.focus();
+        this.setState({ menuId: null });
+      } else if (document.querySelector('.tm-scrim')) this._closeDlg?.();
+    };
+    document.addEventListener('pointerdown', this._dismissMenu);
+    document.addEventListener('focusin', this._dismissMenu);
+    window.addEventListener('scroll', this._dismissMenu, true);
+    window.addEventListener('resize', this._dismissMenu);
+    window.addEventListener('keydown', this._key);
+
+    const preset = new URLSearchParams(location.search).get('menu');
+    if (preset && /^[a-z-]+$/.test(preset)) {
+      let retries = 90;
+      const openPreset = () => {
+        const trigger = document.querySelector('[data-menu-key="' + preset + '"]');
+        if (trigger) {
+          trigger.scrollIntoView({block:'nearest',inline:'nearest'});
+          this._preset = requestAnimationFrame(() => trigger.click());
+        }
+        else if (--retries) this._preset = requestAnimationFrame(openPreset);
+      };
+      this._preset = requestAnimationFrame(openPreset);
+    }
+  }
+  componentDidUpdate() {
+    const dlg = this.state?.dlg;
+    if (this._locationTrigger && this._focusedDialog !== dlg &&
+        !['history', 'invite', 'locations', 'assign-locations', 'remove-location-access', 'cancel-location-invite'].includes(dlg)) {
+      this._locationTrigger.focus({preventScroll:true});
+      this._locationTrigger = null;
+    }
+    this._focusedDialog = dlg;
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this._preset); clearTimeout(this._t);
+    document.removeEventListener('pointerdown', this._dismissMenu);
+    document.removeEventListener('focusin', this._dismissMenu);
+    window.removeEventListener('scroll', this._dismissMenu, true);
+    window.removeEventListener('resize', this._dismissMenu);
+    window.removeEventListener('storage', this._sync); window.removeEventListener('p3flow', this._sync); window.removeEventListener('keydown', this._key);
+  }
+  renderVals() {
+    const st = this.state || {};
+    const qs = (() => { try { return new URLSearchParams(location.search); } catch (_) { return new URLSearchParams(''); } })();
+    const staff = qs.get('role') === 'staff' || this.props.view === 'staff';
+
+    const flow = qs.has('flow') || (() => { try { return sessionStorage.getItem('p3flow-on') === '1'; } catch (_) { return false; } })();
+    let FL = null; if (flow) { try { FL = JSON.parse(localStorage.getItem('p3flow') || 'null') || { status: 'none' }; } catch (_) { FL = { status: 'none' }; } }
+    let saved = null; if (flow) { try { saved = JSON.parse(localStorage.getItem('p3team') || 'null'); } catch (_) {} }
+    const team = flow ? saved || {} : st;
+    const added = team.added || [];
+    const removed = team.removed || {};
+    const left = !!team.left;
+    const baseChanges = team.baseChanges || {};
+    const revokedLocations = team.revokedLocations || {};
+    const assignedLocations = team.assignedLocations || {};
+    const showHistory = !staff;
+    const dlg = st.dlg ?? (qs.get('dialog') || this.props.dialog || 'none');
+    const keep = patch => {
+      this.setState(patch);
+      if (!flow) return;
+      const next = {...team, ...patch};
+      try {
+        localStorage.setItem('p3team', JSON.stringify({
+          locationNames: Object.fromEntries(Object.entries(locations).map(([id,loc]) => [id,loc.name])),
+          locationCities: Object.fromEntries(Object.entries(locations).map(([id,loc]) => [id,loc.address.split(', ').slice(-2).join(', ').replace(/ \d{5}$/, '')])),
+          added: next.added, removed: next.removed, left: next.left, baseChanges: next.baseChanges,
+          revokedLocations: next.revokedLocations, assignedLocations: next.assignedLocations,
+        }));
+      } catch (_) {}
+    };
+    const editMember = (m, patch) => added.some(item => item.id === m.id)
+      ? {added:added.map(item => item.id === m.id ? {...item,...patch} : item)}
+      : {baseChanges:{...baseChanges,[m.id]:{...baseChanges[m.id],...patch}}};
+    const locations = {
+      lodi: {name: 'Sierra Pass Travel Center', address: '1250 S Cherokee Ln, Lodi, CA 95240'},
+      bakersfield: {name: 'Sierra Pass · Bakersfield', address: 'Bakersfield, CA'},
+      elpaso: {name: 'Sierra Pass · El Paso', address: '8401 Gateway Blvd E, El Paso, TX 79907'},
+      flagstaff: {name: 'Sierra Pass · Flagstaff', address: '2701 E Butler Ave, Flagstaff, AZ 86004'},
+      vegas: {name: 'Sierra Pass · Las Vegas', address: 'Las Vegas, NV'},
+      phoenix: {name: 'Sierra Pass · Phoenix', address: 'Phoenix, AZ'},
+      dallas: {name: 'Sierra Pass · Dallas', address: 'Dallas, TX'},
+      reno: {name: 'Sierra Pass · Reno', address: 'Reno, NV'},
+      fresno: {name: 'Fresno Truck Stop', address: 'Fresno, CA'},
+      kettleman: {name: 'Kettleman Plaza', address: 'Kettleman City, CA'},
+    };
+    let currentLocationId = 'lodi';
+    try {
+      const selected = sessionStorage.getItem('tp-current-location');
+      currentLocationId = Object.keys(locations).find(id => locations[id].name === selected) || 'lodi';
+    } catch (_) {}
+
+    const available = (m,id) => Object.hasOwn(locations,id) && !revokedLocations[m.id]?.includes(id);
+    const activeIds = m => (assignedLocations[m.id] ?? (m.status === 'Active' ? m.locations || [] : [])).filter(id => available(m,id));
+    const pendingIds = m => (m.pendingInvites ?? (m.status === 'Invite sent' ? m.locations || [] : []))
+      .filter(id => available(m,id) && !activeIds(m).includes(id));
+    const locationIds = m => [...activeIds(m), ...pendingIds(m)];
+    const expired = (m,id) => Date.now() - (m.inviteTimes?.[id] ?? m.invitedAt ?? Date.now()) >= 7 * 86400000;
+    const locationStatus = (m,id) => activeIds(m).includes(id) ? 'Active' : expired(m,id) ? 'Invite Expired' : 'Invite Sent';
+    const memberStatus = m => {
+      const pending = pendingIds(m);
+      if (m.owner || activeIds(m).length || !pending.length) return 'Active';
+      return pending.every(id => expired(m,id)) ? 'Invite Expired' : 'Invite Sent';
+    };
+    const variant = status => status === 'Active' ? 'active' : status === 'Invite Expired' ? 'rejected' : 'pending';
+    const toast = st.toast || '';
+    const say = (t) => { this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2600); };
+
+    const ini = (n) => n.split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+    const base = [
+      { id: 'owner', name: 'Maria Garcia', email: 'maria@sierrapass.com', title: 'Owner', owner: true, status: 'Active', added: 'Mar 4, 2025' },
+      { id: 'james', locations: ['lodi', 'flagstaff'], pendingInvites:['phoenix','reno'], inviteTimes:{reno:1}, name: 'James Carter', email: 'james.carter@sierrapass.com', title: 'Assistant manager', status: 'Active', added: 'Oct 14, 2026' },
+      { id: 'sam', locations: ['lodi'], name: 'Sam Rivera', email: 'sam.rivera@sierrapass.com', title: 'Store manager', status: 'Active', added: 'Dec 2, 2026' },
+      { id: 'ana', locations: ['lodi'], name: 'Ana Torres', email: 'ana.torres@gmail.com', title: 'Office staff', status: 'Invite sent', added: 'Nov 30, 2026' },
+      { id: 'riley', locations: ['vegas'], name: 'Riley Park', email: 'riley.park@example.com', title: 'Store manager', status: 'Invite sent', invitedAt:1, added: 'Nov 20, 2026' },
+    ];
+
+    if (FL && FL.status === 'approved') base.splice(2, 0, { id: 'maria-l', locations:[Object.keys(locations).find(id => locations[id].name === FL.locationName) || 'lodi'], name: 'Maria Lopez', email: 'maria.lopez@sierrapass.com', title: FL.role || 'General manager', status: 'Active', added: 'Dec 2, 2026' });
+    const all = base.map(m => ({...m,...baseChanges[m.id]})).concat(added).filter((m) => !removed[m.id]);
+    const q = st.q || '';
+    const ql = q.trim().toLowerCase();
+    const statusFilter = st.statusFilter || '';
+    const shown = all.filter(m => (!statusFilter || memberStatus(m) === statusFilter) && (m.name + ' ' + m.email).toLowerCase().includes(ql));
+
+    const applicants = [
+      { name: 'Maria Lopez', role: FL?.role || 'General manager', email: 'maria.lopez@sierrapass.com', location: FL?.locationName || 'Sierra Pass Travel Center', sent: 'Dec 2, 2026' },
+      { name: 'Dev Patel', role: 'Store manager', email: 'dev.patel@gmail.com', location: 'Sierra Pass · Bakersfield', sent: 'Dec 1, 2026' },
+    ];
+    const decisions = st.decisions || {};
+    const reqs = flow ? applicants.slice(0, FL?.status === 'pending' && !['owner','pending-owner'].includes(FL.accountRole) ? 1 : 0) : applicants.filter((r,i) => !decisions[i]);
+
+
+    const flowRecord = r => ({
+      name:applicants[0].name, email:applicants[0].email, role:r.role, phone:r.phone, note:r.note,
+      location:[r.locationName || r.location, r.city].filter(Boolean).join(' · '), status:r.status, decided:r.decided,
+    });
+    const history = flow ? (FL?.history || []).map(flowRecord) : [...(st.reviewed || [])];
+    if (!flow && qs.get('historyState') !== 'empty') history.push(
+      {name:'Sam Rivera', role:'Store manager', email:'sam.rivera@sierrapass.com', phone:'(209) 555-0132', location:locations.lodi.name + ' · Lodi, CA', status:'approved', date:'Dec 2, 2026 · 9:14 AM', startExpanded:qs.get('note') === 'expanded', note:'I manage the morning shift and update parking availability. I also handle driver reviews and keep our listing up to date. We’re extending our weekend hours next month, so I’d like to update them before the new schedule starts.'},
+      {name:'Olivia Chen', role:'Office staff', email:'olivia.chen@example.com', phone:'(928) 555-0175', location:locations.flagstaff.name + ', AZ', status:'declined', date:'Nov 28, 2026 · 3:20 PM'},
+      {name:'James Carter', role:'Assistant manager', email:'james.carter@sierrapass.com', phone:'(209) 555-0148', location:locations.flagstaff.name + ', AZ', status:'approved', date:'Nov 12, 2026 · 11:06 AM', note:'I’m covering the Flagstaff location on weekends and need to reply to driver reviews.'},
+      {name:'Marcus Davis', role:'Store manager', email:'marcus.davis@example.com', phone:'(661) 555-0185', location:locations.bakersfield.name + ', CA', status:'declined', date:'Oct 22, 2026 · 4:05 PM', note:'I need access to update our holiday hours.'},
+      {name:'James Carter', role:'Assistant manager', email:'james.carter@sierrapass.com', phone:'(209) 555-0148', location:locations.lodi.name + ' · Lodi, CA', status:'approved', date:'Oct 14, 2026 · 10:30 AM'},
+    );
+    if (['approved','declined'].includes(FL?.status)) history.unshift(flowRecord(FL));
+    const historyQuery = st.historyQuery ?? (qs.get('request') === 'reviewed' ? applicants[0].email : qs.get('historySearch') || '');
+    const term = historyQuery.trim().toLowerCase();
+    const historyTab = st.historyTab || 0;
+    const matched = history.filter(r => [r.name,r.email,r.location].join(' ').toLowerCase().includes(term));
+    const approvedCount = matched.filter(r => r.status === 'approved').length;
+    const historyRows = matched.filter(r => !historyTab || r.status === ['','approved','declined'][historyTab]).map(r => ({
+      ...r, searchTerm:term, date:r.decided ? new Date(r.decided).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+        + ' · ' + new Date(r.decided).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}) : r.date || '--',
+    }));
+    const updateHistory = patch => {
+      this.setState(patch);
+      document.querySelector('.tm-history-list')?.scrollTo(0,0);
+    };
+
+    const target = all.find(m => m.id === (st.rm ?? 'james') && !m.owner);
+    const locationMemberId = st.locationMemberId ?? qs.get('member') ?? (['locations', 'remove-location-access', 'cancel-location-invite'].includes(dlg) ? 'james' : dlg === 'assign-locations' ? 'sam' : null);
+    const locationId = st.locationId ?? qs.get('location') ?? (dlg === 'remove-location-access' ? 'lodi' : null);
+    const locationMember = all.find(m => !m.owner && m.id === locationMemberId);
+    const memberIds = locationMember ? locationIds(locationMember) : [];
+    const removingLocationAccess = !staff && dlg === 'remove-location-access' && !!locationMember && activeIds(locationMember).includes(locationId);
+    const cancelingInvite = !staff && dlg === 'cancel-location-invite' && !!locationMember && pendingIds(locationMember).includes(locationId);
+    const locationAction = removingLocationAccess || cancelingInvite;
+    const lastLocation = memberIds.length === 1;
+    const mariaLostAccess = removed['maria-l'] || revokedLocations['maria-l']?.includes('lodi');
+    const examples = {
+      owner: ['tom.reyes@valleyfuel.com','Tom Reyes'],
+      invalid: ['alex@company','Alex Lee'],
+      duplicate: ['james.carter@sierrapass.com','James Carter'],
+      ready: ['alex@example.com','Alex Lee'],
+    };
+    const example = dlg === 'invite' && examples[qs.get('error') || qs.get('example')];
+    const invEmail = st.invEmail ?? (example?.[0] || '');
+    const invName = st.invName ?? (example?.[1] || '');
+    const email = invEmail.trim().toLowerCase();
+    const ownsLocation = ['tom.reyes@valleyfuel.com', 'maria@sierrapass.com', 'pending.owner@example.com'].includes(email);
+    const emailOk = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email);
+    const dupe = all.find(m => m.email.toLowerCase() === email);
+    const emailErr = !(st.emailTouched ?? !!example) ? '' : !emailOk ? 'Enter a valid email address.'
+      : ownsLocation ? 'This account owns a location or has a pending ownership claim. Use a different email.'
+      : dupe ? (memberStatus(dupe) === 'Active' ? 'This person is already on your team. Manage their locations in Team.' : 'An invitation already exists for this email. Manage it in Team.') : '';
+    const nameErr = st.nameTouched && !invName.trim() ? 'Enter their name.' : '';
+
+    const initialSelection = (qs.get('selection') || '').split(',').filter(id => Object.hasOwn(locations,id));
+    const inviteIds = st.invLocationIds ?? (dlg === 'invite' ? (qs.has('selection') ? initialSelection : [currentLocationId]) : []);
+    const assignIds = (st.assignLocationIds ?? (dlg === 'assign-locations' ? initialSelection : [])).filter(id => locations[id] && !memberIds.includes(id));
+    const selectedText = ids => ids.length + (ids.length === 1 ? ' location selected' : ' locations selected');
+    const openAssignment = (member, event, returnToLocations = false) => {
+      event?.preventDefault();
+      if (!returnToLocations) this._locationTrigger = event?.currentTarget;
+      this.setState({dlg: 'assign-locations', locationMemberId: member.id, assignLocationIds: [], assignReturn: returnToLocations, menuId: null});
+    };
+    const returnToLocations = st.assignReturn ?? (qs.get('dialog') === 'assign-locations');
+    const closeDlg = () => this.setState({menuId:null, dlg: locationAction || (dlg === 'assign-locations' && returnToLocations) ? 'locations' : 'none'});
+    this._closeDlg = closeDlg;
+    const canSend = !staff && emailOk && !dupe && !ownsLocation && !!invName.trim() && inviteIds.length > 0;
+    const toggleMenu = (event,key,twoActions) => {
+      if (st.menuId === key) { this.setState({menuId:null}); return; }
+      const rect = event.currentTarget.getBoundingClientRect();
+      const height = twoActions ? 82 : 46;
+      const top = rect.bottom + 4;
+      const dialog = event.currentTarget.closest('.tm-locations-dialog');
+      const limit = dialog ? dialog.getBoundingClientRect().bottom - 8 : window.innerHeight;
+      this.setState({menuId:key,menuX:Math.max(4,rect.right - 176),menuY:top + height < limit ? top : Math.max(4,rect.top - height - 4)});
+    };
+    const resend = (m,id) => {
+      if (!pendingIds(m).includes(id)) return;
+      keep({...editMember(m,{inviteTimes:{...m.inviteTimes,[id]:Date.now()}}),menuId:null});
+      say('Invitation sent to ' + m.email + ' for ' + locations[id].name);
+    };
+    const menuLoc = memberIds.find(id => st.menuId === 'loc-' + id);
+    const invited = menuLoc && pendingIds(locationMember).includes(menuLoc);
+    const targetInvited = target && memberStatus(target) !== 'Active';
+    const removeCopy = () => {
+      if (cancelingInvite) return ['Cancel invite to ' + locations[locationId].name + '?',
+        'This invitation for ' + locationMember.name + ' will be removed. The email link will no longer work.', 'Cancel Invite'];
+      if (removingLocationAccess) return ['Remove access to ' + locations[locationId].name + '?',
+        lastLocation ? 'This is the last location ' + locationMember.name + ' manages for you. Removing access will also remove them from your team.'
+        : activeIds(locationMember).length === 1 ? locationMember.name + ' will lose access to their last active location. Their other invitations will remain on your team list.'
+        : locationMember.name + ' will immediately lose access to this location. Their other locations won’t change.', 'Remove Access'];
+      if (!target) return [];
+      if (targetInvited && pendingIds(target).length > 1) return ['Cancel all invites for ' + target.name + '?', 'All ' + pendingIds(target).length + ' invitations will be removed from your team list and their email links will stop working.', 'Cancel All Invites'];
+      if (targetInvited) return ['Cancel the invite for ' + target.name + '?', 'The invitation will be removed from your team list and the email link will stop working.', 'Cancel Invite'];
+      return ['Remove ' + target.name + '?', target.name.split(' ')[0] + ' will immediately lose access to all locations they manage for you.' +
+        (pendingIds(target).length ? ' Any outstanding invitations will be canceled.' : '') + ' We’ll email them to let them know.', 'Remove Staff'];
+    };
+    const [rmTitle,rmText,rmAction] = removeCopy();
+    const staffCount = all.filter((m) => !m.owner).length;
+    return {
+      pageClass: staff ? 'tm-staff' : 'tm-owner', pageBackground: staff ? 'var(--canvas)' : 'var(--background)',
+      isOwner: !staff, isStaff: staff,
+      showHistory, dlgHistory: showHistory && !staff && dlg === 'history',
+      openHistory: event => {
+        event.preventDefault();
+        this._locationTrigger = event.currentTarget;
+        this.setState({dlg:'history', historyQuery:'', historyTab:0, menuId:null}, () => {
+          document.getElementById('tm-history-title')?.focus({preventScroll:true});
+        });
+      },
+      historyQuery, historyTab, historyRows,
+      historyTabs: 'All:'+matched.length+', Approved:'+approvedCount+', Declined:'+(matched.length-approvedCount),
+      historyEmpty: !historyRows.length, hasHistory: !!history.length,
+      reviewArt: history.length ? 'none' : 'inline', searchArt: history.length ? 'inline' : 'none',
+      emptyTitle: !history.length ? 'No requests reviewed yet' : !matched.length ? 'No matching requests'
+        : historyTab === 1 ? 'No approved requests' : 'No declined requests',
+      emptyHint: !history.length ? 'Staff requests you approve or decline will appear here.'
+        : !matched.length ? 'Try a different name, email, or location.' : 'Try another status or view all matching requests.',
+      resetText: matched.length ? 'View All' : 'Clear Search',
+      resetHistory: event => {
+        event.preventDefault();
+        if (matched.length) {
+          updateHistory({historyTab:0});
+          document.querySelector('.tm-history-head [role="tab"]')?.focus();
+        } else {
+          updateHistory({historyQuery:''});
+          document.querySelector('.tm-history-head input')?.focus();
+        }
+      },
+      searchHistory: historyQuery => updateHistory({historyQuery}),
+      filterHistory: historyTab => updateHistory({historyTab}),
+      staffIn: staff && !left && !(flow && mariaLostAccess), staffLeft: staff && (left || !!(flow && mariaLostAccess)),
+      goneTitle: left ? 'You left Sierra Pass Travel Center' : 'The owner removed your access',
+      goneText: left ? 'You no longer have access. To work on it again, ask the owner from the location’s page.' : 'You no longer have staff access to Sierra Pass Travel Center. We emailed you about it.',
+      staffTitle: (FL && FL.role) || 'General manager',
+      intro: staff ? 'Your access to Sierra Pass Travel Center.' : 'People who can manage your locations. Staff can’t change plans, billing, promotions, selling or the team.',
+      hasRequests: !staff && reqs.length > 0 && (flow || qs.get('requests') !== 'none'),
+      reqCount: reqs.length,
+      requests: reqs.map((r, i) => ({ ...r,
+        review: event => {
+          event.preventDefault();
+          this._reviewTrigger = event.currentTarget;
+          this.setState({ reviewIndex: applicants.indexOf(r), menuId: null });
+        } })),
+      flow, reviewOpen: st.reviewIndex != null, reviewIndex: st.reviewIndex,
+      decisions, onReviewDecision: (index, status, applicant) => {
+        const patch = {decisions: {...decisions, [index]:status}};
+        if (!flow && ['approved','declined'].includes(status)) {
+          const date = st.reviewed?.length ? 'Dec 2, 2026 · 10:36 AM' : 'Dec 2, 2026 · 10:35 AM';
+          patch.reviewed = [{...applicant,status,date}, ...(st.reviewed || [])];
+        }
+        if (!flow && status === 'approved') {
+          const applicant = applicants[index];
+          if (!all.some(m => m.email === applicant.email)) patch.added = [...added, {id:'approved-'+index, name:applicant.name, email:applicant.email, title:applicant.role, status:'Active', locations:[index === 1 ? 'bakersfield':'lodi'], added:'Dec 2, 2026'}];
+        }
+        keep(patch);
+      },
+      closeReview: () => this.setState({ reviewIndex: null }, () => {
+        const trigger = this._reviewTrigger;
+        (trigger?.isConnected ? trigger : document.querySelector('.tm-search input'))?.focus({ preventScroll: true });
+      }),
+      ownerCount: all.filter(m => m.owner).length, staffCount, staffCountLabel: staffCount === 1 ? 'staff member' : 'staff members',
+      q, onSearch: (value) => this.setState({ q: value }),
+      statusLabel: statusFilter || 'All statuses',
+      statusDisplay: statusFilter || 'All Status',
+      onStatus: (value) => this.setState({ statusFilter: value === 'All statuses' ? '' : value, menuId: null }),
+      menuX: (st.menuX || 0) + 'px', menuY: (st.menuY || 0) + 'px',
+      noRows: shown.length === 0,
+      rows: shown.map((m) => {
+        const count = m.owner ? 0 : locationIds(m).length;
+        const status = memberStatus(m);
+        const invited = status !== 'Active';
+        const singleInvite = invited && count === 1;
+        const title = m.owner ? '' : m.title?.trim();
+        return {
+        id:m.id, name: m.name, email: m.email, initials: ini(m.name), tone: m.owner ? 'brand' : 'muted', you: !!m.owner,
+        locationCount: count ? String(count) : '', noCount: count === 0 && (m.owner || m.status !== 'Active'),
+        canAssign: !m.owner && m.status === 'Active' && count === 0,
+        assignLocations: event => openAssignment(m, event),
+        openLocations: event => {
+          event.preventDefault();
+          this._locationTrigger = event.currentTarget;
+          this.setState({dlg: 'locations', locationMemberId: m.id, locationId: null, menuId: null});
+        },
+        title, noTitle: !title,
+        status, statusVariant:variant(status), canAct:!m.owner, showAvatar:!invited, invited,
+        manage: !singleInvite, singleInvite, resendLabel: status === 'Invite Expired' ? 'Reinvite' : 'Resend Invite',
+        removeIcon: invited ? 'x' : 'trash-2',
+        removeText: invited ? count > 1 ? 'Cancel All Invites' : 'Cancel Invite' : 'Remove Staff',
+        moreLabel: 'More actions for ' + m.name,
+        menuOpen: st.menuId === m.id, expanded: String(st.menuId === m.id),
+        toggleMenu: e => toggleMenu(e,m.id,true),
+        resend: () => resend(m,pendingIds(m)[0]),
+        remove: () => this.setState({dlg:'remove',rm:m.id,menuId:null}),
+        };
+      }),
+      openInvite: event => { event?.preventDefault(); this._locationTrigger = event?.currentTarget; this.setState({ dlg: 'invite', invEmail: '', invName: '', invTitle: 'Store manager', invLocationIds: [currentLocationId], emailTouched:false, nameTouched:false, menuId:null }); },
+      openLeave: () => this.setState({ dlg: 'leave' }),
+      dlgInvite: !staff && dlg === 'invite', dlgRemove: locationAction || (!staff && dlg === 'remove' && !!target), dlgLeave: dlg === 'leave',
+      closeDlg,
+      dlgLocations: !staff && dlg === 'locations' && !!locationMember,
+      dlgAssignLocations: !staff && dlg === 'assign-locations' && locationMember?.status === 'Active',
+      inviteLocationOptions: Object.entries(locations).map(([id, loc]) => ({id, ...loc, checked: inviteIds.includes(id)})),
+      setInviteLocations: (id, checked) => this.setState({invLocationIds: checked ? [...inviteIds, id] : inviteIds.filter(item => item !== id)}),
+      inviteButtonState: canSend ? 'default' : 'disabled',
+      assignmentLocationOptions: Object.entries(locations).sort(([a],[b]) => Number(memberIds.includes(b)) - Number(memberIds.includes(a))).map(([id, loc]) => {
+        const reserved = !!locationMember && pendingIds(locationMember).includes(id);
+        const status = reserved ? locationStatus(locationMember,id) : '';
+        return {id,...loc,reserved,status,variant:variant(status),checked:!reserved && (memberIds.includes(id) || assignIds.includes(id)), disabled:memberIds.includes(id)};
+      }),
+      setAssignmentLocations: (id, checked) => this.setState({assignLocationIds: checked ? [...assignIds, id] : assignIds.filter(item => item !== id)}),
+      assignmentSelectionText: assignIds.length ? selectedText(assignIds) : '',
+      assignButtonState: assignIds.length ? 'default' : 'disabled',
+      hasAssignableLocations: locationMember?.status === 'Active' && memberIds.length < Object.keys(locations).length,
+      assignMoreLocations: event => openAssignment(locationMember, event, true),
+      saveAssignment: () => {
+        if (staff || locationMember?.status !== 'Active' || !assignIds.length) return;
+        const ids = [...new Set([...activeIds(locationMember), ...assignIds])];
+        keep({assignedLocations: {...assignedLocations, [locationMember.id]: ids}, revokedLocations: {...revokedLocations, [locationMember.id]: (revokedLocations[locationMember.id] || []).filter(id => !assignIds.includes(id))}, dlg: returnToLocations ? 'locations' : 'none', assignLocationIds: []});
+        say((assignIds.length === 1 ? '1 location assigned to ' : assignIds.length + ' locations assigned to ') + locationMember.name);
+      },
+      locationMemberName: locationMember?.name, locationMemberEmail: locationMember?.email,
+      memberLocations: memberIds.map(id => {
+        const status = locationStatus(locationMember,id);
+        const menuKey = 'loc-' + id;
+        return {...locations[id],status,variant:variant(status),menuKey,expanded:String(menuKey === st.menuId),
+          moreLabel:'More actions for ' + locations[id].name, toggleMenu:event => toggleMenu(event,menuKey,status !== 'Active')};
+      }),
+      locationMenu: menuLoc && {
+        invited, resendLabel: expired(locationMember,menuLoc) ? 'Reinvite' : 'Resend Invite',
+        resend: () => resend(locationMember,menuLoc),
+        icon: invited ? 'x' : 'trash-2', removeLabel: invited ? 'Cancel Invite' : 'Remove Access',
+        remove: () => this.setState({dlg:invited ? 'cancel-location-invite':'remove-location-access', locationMemberId:locationMember.id, locationId:menuLoc, menuId:null}),
+      },
+      hasLocations: memberIds.length > 0, noLocations: memberIds.length === 0,
+      emptyLocationsText: locationMember?.status === 'Invite sent' ? 'No managed locations yet. The invitation is pending.' : 'No managed locations.',
+      stop: e => {
+        if (e.target.closest('a[href="#"]')) e.preventDefault();
+        e.stopPropagation();
+      },
+      invEmail, invName, invTitle: st.invTitle ?? 'Store manager',
+      setInvEmail: (v) => this.setState({ invEmail: v }), setInvName: (v) => this.setState({ invName: v }), setInvTitle: (v) => this.setState({ invTitle: v }),
+      blurEmail: () => this.setState({emailTouched:true}), blurName: () => this.setState({nameTouched:true}),
+      invEmailErr: emailErr, invEmailState: emailErr ? 'error' : 'default',
+      invNameErr: nameErr, invNameState: nameErr ? 'error' : 'default',
+      sendInvite: () => {
+        if (!canSend) return;
+        const m = { id: 'inv-' + Date.now(), invitedAt:Date.now(), name: invName.trim(), email: invEmail.trim(), title: st.invTitle ?? 'Store manager', status: 'Invite sent', locations: [...new Set(inviteIds)], added: 'Dec 2, 2026' };
+        keep({ added: added.concat([m]), dlg: 'none' });
+        say('Invite sent to ' + m.email);
+      },
+      rmTitle, rmText, rmAction, rmBack: cancelingInvite || targetInvited ? 'Go Back' : 'Cancel',
+      confirmRemove: () => {
+        if (staff) return;
+        if (locationAction) {
+          const m = locationMember;
+          const patch = {dlg:lastLocation ? 'none':'locations', locationId:null, menuId:null};
+          if (lastLocation) patch.removed = {...removed,[m.id]:true};
+          else {
+            const active = activeIds(m).filter(id => id !== locationId);
+            const pending = pendingIds(m).filter(id => id !== locationId);
+            Object.assign(patch,editMember(m,{locations:active.length ? active : pending, status:active.length ? 'Active':'Invite sent', pendingInvites:pending}));
+            patch.assignedLocations = {...assignedLocations,[m.id]:active};
+            patch.revokedLocations = {...revokedLocations,[m.id]:[...(revokedLocations[m.id] || []),locationId]};
+          }
+          keep(patch);
+          say((cancelingInvite ? 'Invite canceled for ' : 'Access removed for ') + locations[locationId].name);
+        } else if (dlg === 'remove' && target) {
+          keep({removed:{...removed,[target.id]:true},dlg:'none'});
+          say(targetInvited ? 'Invite canceled' : target.name + ' was removed');
+        }
+      },
+      confirmLeave: () => keep({ left: true, removed: Object.assign({}, removed, { 'maria-l': true }), dlg: 'none' }),
+      hasToast: !!toast, toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

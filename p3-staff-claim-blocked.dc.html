@@ -1,0 +1,84 @@
+<!doctype html>
+<meta charset="utf-8">
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Phase 3 · Staff account picks an unclaimed location</title>
+<script src="_runtime/react.js"></script>
+<script src="_runtime/react-dom.js"></script>
+<script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body style="margin: 0">
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+.cb-root{position:relative;width:100%;min-height:100vh;height:100vh;overflow:hidden;font-family:var(--font-sans);color:var(--foreground)}
+.cb-bg{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.cb-scrim{position:absolute;inset:0;background:var(--overlay);display:flex;align-items:center;justify-content:center;padding:var(--spacing-6);box-sizing:border-box;z-index:10}
+.cb-dlg{display:flex;flex-direction:column;gap:var(--spacing-5);box-sizing:border-box;width:520px;max-width:100%;padding:var(--spacing-6);border-radius:var(--radius-2xl);background:var(--background);box-shadow:var(--shadow-2xl)}
+.cb-head{display:flex;align-items:flex-start;gap:var(--spacing-3)}
+.cb-description{margin:0;color:var(--muted-foreground)}
+.cb-description strong{color:var(--foreground);font-weight:700}
+.cb-loc{display:flex;align-items:center;gap:var(--spacing-4);padding:var(--spacing-4) var(--spacing-5);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.cb-act{display:flex;justify-content:flex-end;gap:var(--spacing-2)}
+</style>
+</helmet>
+<div class="cb-root">
+<iframe class="cb-bg" src="{{searchHref}}" title="Your business details" tabindex="-1"></iframe>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+<div class="cb-scrim" onClick="{{close}}">
+<div role="dialog" aria-modal="true" aria-labelledby="cb-title" class="cb-dlg" onClick="{{stop}}">
+<div class="cb-head">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0">
+<h2 id="cb-title" class="text-xl" style="margin: 0; font-weight: 600">Only owners can claim a location</h2>
+<sc-if value="{{singleOwner}}"><p class="text-sm cb-description">Your account has staff access at Sierra Pass Travel Center. If this location is part of <strong>Maria Garcia’s</strong> business, ask Maria Garcia to claim it. To claim it as your own business, use a different email.</p></sc-if>
+<sc-if value="{{multipleOwners}}"><p class="text-sm cb-description">Your account has staff access at other locations. If this location belongs to one of their owners, ask that owner to claim it. To claim it as your own business, use a different email.</p></sc-if>
+</div>
+<dc-import name="StaffDialogClose" on-close="{{close}}" hint-size="36px,36px"></dc-import>
+</div>
+
+<div class="cb-loc">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; color: var(--emphasis-foreground)"><dc-import name="Icon" icon="building" size="28" hint-size="28px,28px"></dc-import></span>
+<span style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0">
+<span class="text-sm" style="font-weight: 500">{{name}}</span>
+<sc-if value="{{locationMeta}}"><span class="text-sm" style="color: var(--muted-foreground)">{{locationMeta}}</span></sc-if>
+</span>
+</div>
+
+<div class="cb-act">
+<dc-import name="Button" variant="outline" label="Back To Search" on-press="{{close}}" hint-size="140px,36px"></dc-import>
+<dc-import name="Button" label="Use A Different Email" href="{{alternate}}" hint-size="180px,36px"></dc-import>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"owners":{"editor":"enum","options":["one","several"],"default":"one"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+
+
+
+  renderVals() {
+    const st = this.state || {};
+    let owners = this.props.owners ?? 'one'; try { const q = new URLSearchParams(location.search).get('owners'); if (q) owners = q; } catch (_) {}
+    const params = new URLSearchParams(location.search);
+    const name = params.get('name') || 'Sierra Pass Travel Center Stockton';
+    const addr = params.has('addr') ? params.get('addr') : '3410 E Mariposa Rd, Stockton, CA 95205';
+    const category = params.get('cat') || (params.has('name') || params.has('addr') ? '' : 'Truck stop');
+    const searchHref = 'p1-find-business.dc.html?' + new URLSearchParams({acct:'staff', state:'typing', q:name, owners});
+    return {
+      name, locationMeta: [addr, category].filter(Boolean).join(' · '), searchHref, alternate: 'p1-create-account.dc.html?' + new URLSearchParams({resume:'claim',name,addr}),
+      open: st.open ?? true,
+      singleOwner: owners !== 'several', multipleOwners: owners === 'several',
+      close: () => { window.location.href = searchHref; },
+      stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+    };
+  }
+}
+</script>
+</body>
+</html>

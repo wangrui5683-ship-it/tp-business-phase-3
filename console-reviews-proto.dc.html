@@ -1,0 +1,442 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Reviews · Prototype Items</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0}
+a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
+.rv-act{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);height:28px;padding:0 var(--spacing-2);border:0;border-radius:var(--radius-md);background:transparent;color:var(--muted-foreground);font-family:var(--font-sans);font-weight:500;cursor:pointer;transition:background-color .15s,color .15s}
+.rv-act:hover{background:var(--accent);color:var(--foreground)}
+.rv-act{margin-left:calc(var(--spacing) * -2)}
+
+.rv-kpi .kpi-tab,.rv-kpi .kpi-tab:hover,.rv-kpi .kpi-tab[aria-selected="true"]{background:transparent!important;cursor:default!important}
+.rv-kpi .kpi-tab::after{display:none!important}
+
+.rv-kpi .kpi-tab:has(.kpi-tab-arrow){cursor:pointer!important}
+.rv-kpi .kpi-tab:has(.kpi-tab-arrow):hover{background:var(--accent)!important}
+.rv-kpi .kpi-tab + .kpi-tab::before{content:"";position:absolute;left:calc(var(--spacing-2) * -0.5 - 0.5px);top:var(--spacing-4);bottom:var(--spacing-4);width:1px;background:var(--divider)}
+
+.rv-chip{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);box-sizing:border-box;height:36px;padding:0 var(--spacing-2) 0 var(--spacing-3);border:1px solid var(--border);border-radius:var(--radius-full);background:var(--card);color:var(--muted-foreground);font-family:var(--font-sans);font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.rv-chip:hover{background:var(--accent);color:var(--foreground)}
+.rv-chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.rv-chip[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-muted);color:var(--brand)}
+.rv-chip-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;box-sizing:border-box;padding:0 6px;border-radius:var(--radius-full);background:var(--accent);color:var(--muted-foreground);font-family:var(--font-num);font-variant-numeric:tabular-nums;font-weight:600}
+.rv-chip-icon{display:inline-flex;line-height:0;color:var(--muted-foreground)}
+.rv-chip[aria-pressed="true"] .rv-chip-icon{color:var(--brand)}
+.rv-chip[aria-pressed="true"] .rv-chip-count{background:var(--brand);color:var(--brand-foreground, #fff)}
+
+.rv-link{padding:0 2px;border:0;background:transparent;color:var(--muted-foreground);font:inherit;font-weight:500;cursor:pointer;transition:color .15s}
+.rv-link:hover{color:var(--brand)}
+.rv-link-del:hover{color:var(--destructive)}
+
+.rv-link-edit{color:var(--brand)}.rv-link-edit:hover{color:var(--brand-hover)}
+
+.rv-ed{display:flex;flex-direction:column;gap:var(--spacing-2);max-width:760px;margin-top:var(--spacing-5)}
+.rv-ta{display:block;box-sizing:border-box;width:100%;height:112px;padding:var(--spacing-3);border:1px solid var(--input);border-radius:var(--radius-md);background:var(--background);box-shadow:var(--shadow-xs);color:var(--foreground);font-family:var(--font-sans);line-height:1.55;resize:none;outline:none}
+.rv-ta::placeholder{color:var(--placeholder-foreground);opacity:1}
+.rv-ta:focus{border-color:var(--foreground);box-shadow:0 0 0 0.5px var(--foreground), var(--shadow-xs)}
+.rv-thumb{display:block;flex:none;padding:0;border:0;border-radius:var(--radius-md);background:transparent;cursor:zoom-in}
+.rv-thumb:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.rv-over{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:var(--spacing-6);background:color-mix(in srgb, var(--foreground) 45%, transparent)}
+.rv-dlg{display:flex;flex-direction:column;gap:var(--spacing-5);box-sizing:border-box;width:440px;max-width:100%;padding:var(--spacing-6);border-radius:var(--radius-2xl);background:var(--background);box-shadow:var(--shadow-2xl)}
+.rv-x{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin:calc(var(--spacing-2) * -1) calc(var(--spacing-2) * -1) 0 0;border:0;border-radius:var(--radius-md);background:transparent;color:var(--muted-foreground);cursor:pointer}
+.rv-x:hover{background:var(--accent);color:var(--foreground)}
+.rv-danger{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:36px;padding:0 var(--spacing-4);border:0;border-radius:var(--radius-md);background:var(--destructive);color:#fff;font-family:var(--font-sans);font-weight:500;cursor:pointer}
+.rv-danger:hover{filter:brightness(.92)}
+.rv-light{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--spacing-4);padding:var(--spacing-6);background:color-mix(in srgb, #000 82%, transparent);color:#fff}
+.rv-nav{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:0;border-radius:var(--radius-full);background:color-mix(in srgb, #fff 16%, transparent);color:#fff;cursor:pointer}
+.rv-nav:hover{background:color-mix(in srgb, #fff 26%, transparent)}
+.rv-lthumb{display:block;padding:0;border:0;border-radius:var(--radius-md);background:transparent;cursor:pointer}
+.rv-lthumb img{display:block;width:56px;height:56px;border-radius:var(--radius-md);object-fit:cover}
+.rv-toast{position:fixed;left:50%;bottom:var(--spacing-6);z-index:90;transform:translateX(-50%)}
+
+.qr-dlg{display:flex;flex-direction:column;gap:var(--spacing-5);box-sizing:border-box;width:760px;max-width:100%;padding:var(--spacing-6);border-radius:var(--radius-2xl);background:var(--background);box-shadow:var(--shadow-2xl);color:var(--foreground);text-align:left}
+.qr-body{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:start}
+.qr-stage{display:flex;justify-content:center;padding:28px;border-radius:var(--radius-lg);background:var(--muted)}
+.qr-pv{container-type:inline-size;width:100%;max-width:300px}
+.qr-side{display:flex;flex-direction:column;gap:var(--spacing-5);min-width:0}
+.qr-lbl{font-weight:500;color:var(--muted-foreground)}
+@container page (width < 48rem){.qr-body{grid-template-columns:minmax(0,1fr)}}
+
+.nd-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--spacing-12) var(--spacing-6) var(--spacing-14)}
+
+.nd-chart{position:relative;width:188px;margin:0 auto;padding:10px 12px 8px;box-sizing:border-box;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);box-shadow:0 0 0 4px var(--canvas),0 6px 16px color-mix(in srgb,var(--foreground) 6%,transparent)}
+.nd-head{display:flex;align-items:center;gap:12px}
+.nd-chart .nd-ic{width:24px;height:24px;background:var(--muted);color:var(--subtle-foreground)}
+.nd-art{position:relative;width:300px;max-width:100%;padding:12px 0 2px}
+.nd-art::before{content:"";position:absolute;inset:-28px -150px -16px;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;background-position:center;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);pointer-events:none}
+.nd-row{position:relative;display:flex;align-items:center;gap:12px;width:200px;margin:0 auto 8px;padding:8px 12px;box-sizing:border-box;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);box-shadow:0 0 0 4px var(--canvas)}
+.nd-row.on{border-color:color-mix(in srgb,var(--brand) 55%,transparent);box-shadow:0 0 0 4px var(--brand-muted),0 6px 16px color-mix(in srgb,var(--brand) 14%,transparent)}
+.nd-row.dim{width:176px;opacity:.7}
+.nd-ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:var(--radius-md);background:var(--muted);color:var(--subtle-foreground)}
+.nd-av{display:block;flex:none;width:30px;height:30px;border-radius:var(--radius-full);background:var(--muted)}
+.nd-row.on .nd-ic{background:var(--brand-muted);color:var(--brand)}
+.nd-ln{display:flex;flex-direction:column;gap:6px;flex:1}
+.nd-ln i{display:block;height:6px;border-radius:var(--radius-full);background:var(--muted)}
+.nd-row.on .nd-ln i{background:color-mix(in srgb,var(--brand) 22%,var(--muted))}
+
+@container page (width < 64rem){.rv-row{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+</helmet>
+<div style="container: page / inline-size; display: flex; flex-wrap: wrap; min-height: 100vh; background: var(--canvas); font-family: var(--font-sans); color: var(--foreground)">
+<dc-import name="AppSidebar" phase2="{{sidebarPhase2}}" phase3="{{sidebarPhase3}}" active="reviews" hint-size="260px,900px"></dc-import>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="SiteHeader" title="Reviews" hint-size="100%,56px"></dc-import>
+
+<main style="box-sizing: border-box; width: 100%; max-width: 1660px; margin: 0 auto; padding: var(--spacing-8) var(--spacing-7) calc(var(--spacing) * 45)">
+<div style="margin-bottom: var(--spacing-7)">
+<dc-import name="PageHeader" title="Reviews" description="From drivers on the Trucker Path app · Public replies show under the review in the app." action="button" action-label="Get More Reviews" action-icon="qr-code" action-variant="outline" on-action="{{openQr}}" hint-size="100%,64px"></dc-import>
+</div>
+
+
+<section class="rv-kpi" style="box-sizing: border-box; margin-bottom: var(--spacing-5); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm); overflow: hidden">
+<dc-import name="KpiStrip" orientation="tabs" attached="{{ true }}" items="{{kpis}}" active="-1" on-select="{{pickKpi}}" hint-size="100%,140px"></dc-import>
+</section>
+
+<section id="rv-list" style="box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm); overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-3) var(--spacing-4); padding: var(--spacing-5) var(--spacing-6); border-bottom: 1px solid var(--divider)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-3)">
+<dc-import name="Tabs" variant="segmented" items="{{tabItems}}" active="{{tabIndex}}" on-select="{{pickTab}}" hint-size="320px,36px"></dc-import>
+<span aria-hidden="true" style="width: 1px; height: 20px; background: var(--divider)"></span>
+<button type="button" class="rv-chip text-sm" aria-pressed="{{photosAria}}" onClick="{{togglePhotos}}">
+<span class="rv-chip-icon"><dc-import name="Icon" icon="tp-image" size="16" hint-size="16px,16px"></dc-import></span>
+<span>With photos</span>
+<span class="rv-chip-count text-xs">{{photoCount}}</span>
+</button>
+</div>
+<div style="display: flex; align-items: center; gap: var(--spacing-2)">
+<span style="width: 240px"><dc-import name="Input" label="" value="{{q}}" placeholder="Search reviews" type="text" icon="search" clearable="{{ true }}" required="{{ false }}" on-change="{{onSearch}}" hint-size="240px,36px"></dc-import></span>
+<span style="width: 160px"><dc-import name="Select" label="" value="{{sort}}" options="Newest first, Lowest rating, Highest rating" required="{{ false }}" on-change="{{onSort}}" hint-size="160px,36px"></dc-import></span>
+</div>
+</div>
+
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="5">
+<article id="rv-r-{{r.id}}" class="rv-row" style="display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--spacing-4) var(--spacing-8); padding: var(--spacing-7) var(--spacing-6); border-bottom: {{r.rule}}">
+<div style="display: flex; align-items: center; align-self: start; gap: calc(var(--spacing) * 3.5); min-width: 0">
+<img src="{{r.avatar}}" alt="{{r.avatarAlt}}" style="display: block; flex: none; width: 48px; height: 48px; border-radius: var(--radius-full); object-fit: cover; background: var(--background); box-shadow: 0 0 0 1px var(--border)">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 1.5); min-width: 0">
+<span class="text-base" style="font-weight: 600; line-height: 1.3; overflow-wrap: anywhere">{{r.name}}</span>
+<span style="display: inline-flex; line-height: 0"><dc-import name="Rating" value="{{r.stars}}" size="16" hint-size="88px,16px"></dc-import></span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; min-width: 0">
+<time class="text-sm" datetime="{{r.raw}}" style="color: var(--subtle-foreground)">{{r.when}}</time>
+<p class="text-md" style="max-width: 760px; margin: calc(var(--spacing) * 1.5) 0 0; font-weight: 500; line-height: 1.6">{{r.text}}</p>
+<sc-if value="{{r.hasPhotos}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: var(--spacing-2); margin-top: var(--spacing-4); overflow-x: auto">
+<sc-for list="{{r.photoItems}}" as="ph" hint-placeholder-count="3"><button type="button" class="rv-thumb" aria-label="{{ph.label}}" onClick="{{ph.open}}"><img src="{{ph.src}}" alt="" style="display: block; width: 88px; height: 88px; box-sizing: border-box; border: 1px solid var(--divider); border-radius: var(--radius-md); object-fit: cover"></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{r.showReply}}" hint-placeholder-val="{{ false }}">
+<div style="box-sizing: border-box; max-width: 760px; margin-top: var(--spacing-5); padding: var(--spacing-4) var(--spacing-5); border-radius: var(--radius-lg); background: var(--brand-muted)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3)">
+<span class="text-label" style="font-weight: 400; color: var(--subtle-foreground)">Response from Sierra Pass Travel Center</span>
+<span class="text-label" style="display: inline-flex; flex: none; align-items: center; gap: var(--spacing-1); white-space: nowrap; color: var(--subtle-foreground)"><sc-if value="{{r.postedLabel}}" hint-placeholder-val="{{ false }}"><span>Posted just now</span><span aria-hidden="true">·</span></sc-if><button type="button" class="rv-link rv-link-edit" onClick="{{r.startEdit}}">Edit</button><span aria-hidden="true">·</span><button type="button" class="rv-link rv-link-del" onClick="{{r.askDelete}}">Delete</button></span>
+</div>
+<p class="text-sm" style="margin: calc(var(--spacing) * 1.5) 0 0; font-weight: 500; line-height: 1.6; color: var(--foreground)">{{r.reply}}</p>
+</div>
+
+<sc-if value="{{r.justPosted}}" hint-placeholder-val="{{ false }}"><div class="text-sm" role="status" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-2) var(--spacing-4); max-width: 760px; margin-top: var(--spacing-3)"><span style="display: inline-flex; align-items: center; gap: var(--spacing-2); color: var(--success)"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import><span style="color: var(--foreground)">Reply posted. Drivers can see it under this review in the app.</span></span><sc-if value="{{r.hasNext}}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="link" size="sm" label="Reply To Next Review" icon="arrow-right" icon-position="end" on-press="{{r.replyNext}}" hint-size="160px,20px"></dc-import></sc-if><sc-if value="{{r.noNext}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 500; color: var(--muted-foreground)">All caught up</span></sc-if></div></sc-if>
+</sc-if>
+
+<sc-if value="{{r.editing}}" hint-placeholder-val="{{ false }}">
+<div class="rv-ed">
+<textarea class="rv-ta text-sm" aria-label="Edit your reply" maxlength="500" value="{{editDraft}}" onChange="{{onEditDraft}}"></textarea>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; gap: var(--spacing-2)"><dc-import name="Button" label="Post Reply" state="{{editState}}" on-press="{{saveEdit}}" hint-size="100px,36px"></dc-import><dc-import name="Button" variant="outline" label="Cancel" on-press="{{cancelEdit}}" hint-size="76px,36px"></dc-import></div>
+<span class="text-xs" style="color: var(--subtle-foreground); font-family: var(--font-num)">{{editCount}} / 500</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{r.showReplyBtn}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: var(--spacing-3); margin-top: var(--spacing-5)">
+<dc-import name="Button" variant="outline" label="Reply" on-press="{{r.startReply}}" hint-size="68px,36px"></dc-import>
+</div>
+</sc-if>
+
+<sc-if value="{{r.replying}}" hint-placeholder-val="{{ false }}">
+<div class="rv-ed">
+<textarea class="rv-ta text-sm" aria-label="Public reply" placeholder="Write a public reply…" maxlength="500" value="{{draft}}" onChange="{{onDraft}}"></textarea>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; gap: var(--spacing-2)"><dc-import name="Button" label="Post Reply" state="{{postState}}" on-press="{{postReply}}" hint-size="100px,36px"></dc-import><dc-import name="Button" variant="outline" label="Cancel" on-press="{{cancelReply}}" hint-size="76px,36px"></dc-import></div>
+<span class="text-xs" style="color: var(--subtle-foreground); font-family: var(--font-num)">{{draftCount}} / 500</span>
+</div>
+</div>
+</sc-if>
+</div>
+</article>
+</sc-for>
+
+<sc-if value="{{emptySearch}}" hint-placeholder-val="{{ false }}">
+<div class="nd-empty">
+<div class="nd-art" aria-hidden="true"><div class="nd-chart">
+<div class="nd-head"><span class="nd-ic"><dc-import name="Icon" icon="search" size="14" hint-size="14px,14px"></dc-import></span><span class="nd-ln"><i style="width: 40%"></i><i style="width: 72%"></i></span></div>
+<svg viewBox="0 0 220 96" width="164" height="72" style="display: block; margin-top: 8px; overflow: visible"><rect x="0" y="4" width="18" height="18" rx="5" style="fill: var(--muted)"></rect><rect x="28" y="6" width="56" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="28" y="16" width="120" height="5" rx="2.5" style="fill: var(--muted)"></rect><line x1="0" y1="32" x2="160" y2="32" style="stroke: var(--divider); stroke-dasharray: 3 4"></line><rect x="0" y="36" width="18" height="18" rx="5" style="fill: var(--muted)"></rect><rect x="28" y="38" width="56" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="28" y="48" width="96" height="5" rx="2.5" style="fill: var(--muted)"></rect><line x1="0" y1="64" x2="160" y2="64" style="stroke: var(--divider); stroke-dasharray: 3 4"></line><rect x="0" y="68" width="18" height="18" rx="5" style="fill: var(--muted)"></rect><rect x="28" y="70" width="56" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="28" y="80" width="132" height="5" rx="2.5" style="fill: var(--muted)"></rect><circle cx="176" cy="42" r="24" style="fill: var(--brand-muted); stroke: var(--brand); stroke-width: 4"></circle><line x1="193" y1="59" x2="210" y2="76" style="stroke: var(--brand); stroke-width: 6; stroke-linecap: round"></line><rect x="164" y="35" width="24" height="4" rx="2" style="fill: var(--brand); opacity: .45"></rect><rect x="164" y="45" width="16" height="4" rx="2" style="fill: var(--brand); opacity: .45"></rect></svg>
+</div></div>
+<b class="text-base" style="margin-top: var(--spacing-7); font-weight: 600">No reviews match “{{q}}”.</b>
+<span style="margin-top: var(--spacing-5)"><dc-import name="Button" variant="outline" label="Clear Search" on-press="{{clearSearch}}" hint-size="120px,36px"></dc-import></span>
+</div>
+</sc-if>
+<sc-if value="{{emptyNone}}" hint-placeholder-val="{{ false }}">
+<div class="nd-empty">
+<div class="nd-art" aria-hidden="true"><div class="nd-chart">
+<div class="nd-head"><span class="nd-ic"><dc-import name="Icon" icon="star" size="14" hint-size="14px,14px"></dc-import></span><span class="nd-ln"><i style="width: 40%"></i><i style="width: 72%"></i></span></div>
+<svg viewBox="0 0 220 96" width="164" height="72" style="display: block; margin-top: 8px; overflow: visible"><path transform="translate(2,0) scale(1.9)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" style="fill: var(--brand-muted); stroke: var(--brand); stroke-width: 1.4; stroke-linejoin: round"></path><path transform="translate(58,12) scale(1.05)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" style="fill: var(--muted); stroke: var(--border); stroke-width: 1.3; stroke-linejoin: round"></path><path transform="translate(88,12) scale(1.05)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" style="fill: var(--muted); stroke: var(--border); stroke-width: 1.3; stroke-linejoin: round"></path><path transform="translate(118,12) scale(1.05)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" style="fill: var(--muted); stroke: var(--border); stroke-width: 1.3; stroke-linejoin: round"></path><path transform="translate(148,12) scale(1.05)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" style="fill: var(--muted); stroke: var(--border); stroke-width: 1.3; stroke-linejoin: round"></path><rect x="0" y="56" width="8" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="16" y="56" width="204" height="5" rx="2.5" style="fill: var(--muted)"></rect><rect x="0" y="66" width="8" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="16" y="66" width="204" height="5" rx="2.5" style="fill: var(--muted)"></rect><rect x="0" y="76" width="8" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="16" y="76" width="204" height="5" rx="2.5" style="fill: var(--muted)"></rect><rect x="0" y="86" width="8" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="16" y="86" width="204" height="5" rx="2.5" style="fill: var(--muted)"></rect></svg>
+</div></div>
+<b class="text-base" style="margin-top: var(--spacing-7); font-weight: 600">No reviews yet. When drivers review your stop, they’ll show here.</b>
+<span style="margin-top: var(--spacing-5)"><dc-import name="Button" variant="outline" label="Get More Reviews" icon="qr-code" on-press="{{openQr}}" hint-size="160px,36px"></dc-import></span>
+</div>
+</sc-if>
+<sc-if value="{{emptyCaughtUp}}" hint-placeholder-val="{{ false }}">
+<div class="nd-empty">
+<div class="nd-art" aria-hidden="true"><div class="nd-chart">
+<div class="nd-head"><span class="nd-ic"><dc-import name="Icon" icon="message-circle" size="14" hint-size="14px,14px"></dc-import></span><span class="nd-ln"><i style="width: 40%"></i><i style="width: 72%"></i></span></div>
+<svg viewBox="0 0 220 96" width="164" height="72" style="display: block; margin-top: 8px; overflow: visible"><rect x="0" y="4" width="18" height="18" rx="5" style="fill: var(--muted)"></rect><rect x="28" y="6" width="56" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="28" y="16" width="120" height="5" rx="2.5" style="fill: var(--muted)"></rect><rect x="28" y="34" width="168" height="50" rx="8" style="fill: var(--brand-muted)"></rect><rect x="40" y="45" width="84" height="5" rx="2.5" style="fill: var(--brand); opacity: .45"></rect><rect x="40" y="57" width="128" height="5" rx="2.5" style="fill: var(--brand); opacity: .22"></rect><rect x="40" y="68" width="96" height="5" rx="2.5" style="fill: var(--brand); opacity: .22"></rect><circle cx="196" cy="34" r="16" style="fill: var(--brand)"></circle><path d="M188 34.5l5.5 5.5 10-11" style="fill: none; stroke: var(--card); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round"></path></svg>
+</div></div>
+<b class="text-base" style="margin-top: var(--spacing-7); font-weight: 600">No reviews here — you’re all caught up.</b>
+</div>
+</sc-if>
+<sc-if value="{{emptyOther}}" hint-placeholder-val="{{ false }}">
+<div class="nd-empty">
+<div class="nd-art" aria-hidden="true"><div class="nd-chart">
+<div class="nd-head"><span class="nd-ic"><dc-import name="Icon" icon="tp-image" size="14" hint-size="14px,14px"></dc-import></span><span class="nd-ln"><i style="width: 40%"></i><i style="width: 72%"></i></span></div>
+<svg viewBox="0 0 220 96" width="164" height="72" style="display: block; margin-top: 8px; overflow: visible"><rect x="0" y="8" width="50" height="50" rx="7" style="fill: var(--muted)"></rect><path d="M8 50 L20 36 L30 46 L36 40 L44 50 Z" style="fill: var(--subtle-foreground); opacity: .25"></path><rect x="52" y="2" width="58" height="58" rx="9" style="fill: var(--brand-muted); stroke: var(--brand); stroke-width: 2.5"></rect><path d="M62 50 L76 33 L87 44 L94 37 L104 50 Z" style="fill: var(--brand)"></path><circle cx="94" cy="18" r="5" style="fill: var(--brand)"></circle><rect x="112" y="8" width="50" height="50" rx="7" style="fill: var(--muted)"></rect><path d="M120 50 L132 36 L142 46 L148 40 L156 50 Z" style="fill: var(--subtle-foreground); opacity: .25"></path><rect x="168" y="8" width="50" height="50" rx="7" style="fill: var(--muted)"></rect><path d="M176 50 L188 36 L198 46 L204 40 L212 50 Z" style="fill: var(--subtle-foreground); opacity: .25"></path><rect x="0" y="72" width="96" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="0" y="84" width="160" height="5" rx="2.5" style="fill: var(--muted)"></rect></svg>
+</div></div>
+<b class="text-base" style="margin-top: var(--spacing-7); font-weight: 600">No reviews here yet</b>
+<span class="text-sm" style="max-width: 440px; margin-top: var(--spacing-1); color: var(--muted-foreground)">Try another tab, or turn off With photos.</span>
+</div>
+</sc-if>
+</section>
+</main>
+</div>
+
+<sc-if value="{{delOpen}}" hint-placeholder-val="{{ false }}">
+<div class="rv-over">
+<div class="rv-dlg" role="alertdialog" aria-modal="true" aria-labelledby="rv-del-title">
+<div style="display: flex; align-items: flex-start; gap: var(--spacing-3)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0">
+<h2 id="rv-del-title" class="text-lg" style="margin: 0; font-weight: 600">Delete Your Reply?</h2>
+
+<p class="text-sm" style="margin: 0; line-height: 1.5; color: var(--muted-foreground)">Your reply to {{delName}} will be removed from Trucker Path. Drivers will no longer see it under this review.</p>
+<ul class="text-sm" style="display: flex; flex-direction: column; gap: var(--spacing-2); margin: var(--spacing-3) 0 0; padding: 0; list-style: none; color: var(--foreground)"><li style="display: flex; gap: var(--spacing-2)"><span aria-hidden="true" style="display: inline-flex; flex: none; margin-top: 2px; color: var(--muted-foreground)"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import></span>The review itself stays on your listing.</li><li style="display: flex; gap: var(--spacing-2)"><span aria-hidden="true" style="display: inline-flex; flex: none; margin-top: 2px; color: var(--muted-foreground)"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import></span>The review stays in Replied. It does not go back to Needs reply.</li></ul>
+</div>
+<button type="button" class="rv-x" aria-label="Close" onClick="{{cancelDelete}}"><dc-import name="Icon" icon="x" size="22" hint-size="22px,22px"></dc-import></button>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: var(--spacing-2)"><dc-import name="Button" variant="outline" label="Cancel" on-press="{{cancelDelete}}" hint-size="76px,36px"></dc-import><button type="button" class="rv-danger text-sm" onClick="{{confirmDelete}}">Delete Reply</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
+<div class="rv-light" role="dialog" aria-modal="true" aria-label="Photo viewer">
+<div style="display: flex; align-items: center; justify-content: space-between; width: min(760px, 100%)">
+<span class="text-sm" style="font-weight: 500">{{lb.who}}</span>
+<span style="display: flex; align-items: center; gap: var(--spacing-4)"><span class="text-sm" style="font-family: var(--font-num)">{{lb.pos}}</span><button type="button" class="rv-nav" aria-label="Close photo" onClick="{{closePhoto}}"><dc-import name="Icon" icon="x" size="20" hint-size="20px,20px"></dc-import></button></span>
+</div>
+<div style="display: flex; align-items: center; gap: var(--spacing-4)">
+<button type="button" class="rv-nav" aria-label="Previous photo" onClick="{{prevPhoto}}"><dc-import name="Icon" icon="chevron-left" size="22" hint-size="22px,22px"></dc-import></button>
+<img src="{{lb.src}}" alt="Photo uploaded by the driver" style="display: block; width: min(640px, 70vw); height: min(440px, 60vh); border-radius: var(--radius-lg); object-fit: cover">
+<button type="button" class="rv-nav" aria-label="Next photo" onClick="{{nextPhoto}}"><dc-import name="Icon" icon="chevron-right" size="22" hint-size="22px,22px"></dc-import></button>
+</div>
+<div style="display: flex; gap: var(--spacing-2)">
+<sc-for list="{{lb.thumbs}}" as="t" hint-placeholder-count="5"><button type="button" class="rv-lthumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="opacity: {{t.op}}; box-shadow: {{t.ring}}"><img src="{{t.src}}" alt=""></button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{qrOpen}}" hint-placeholder-val="{{ false }}">
+<div class="rv-over">
+<div class="qr-dlg" role="dialog" aria-modal="true" aria-labelledby="qr-title-live">
+<div style="display: flex; align-items: flex-start; gap: var(--spacing-3)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0">
+<h2 id="qr-title-live" class="text-xl" style="margin: 0; font-weight: 600">Your Review QR Sticker</h2>
+<p class="text-sm" style="margin: 0; color: var(--muted-foreground)">Drivers scan it to leave a review for Sierra Pass Travel Center on Trucker Path.</p>
+</div>
+<button type="button" class="rv-x" aria-label="Close" onClick="{{closeQr}}"><dc-import name="Icon" icon="x" size="22" hint-size="22px,22px"></dc-import></button>
+</div>
+<div class="qr-body">
+<div class="qr-stage"><div class="qr-pv" role="img" aria-label="{{qrAlt}}"><dc-import name="ReviewSticker" round="{{qrRd}}" phase="{{qrPhase}}" hint-size="300px,300px"></dc-import></div></div>
+<div class="qr-side">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)"><span class="qr-lbl text-xs">Style</span><dc-import name="Tabs" variant="segmented" items="Square, Round" active="{{qrStyleIdx}}" on-select="{{pickQrStyle}}" hint-size="180px,36px"></dc-import></div>
+<sc-if value="{{qrNotMade}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-4)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)"><b class="text-sm" style="font-weight: 600">Create a QR code for your listing</b><span class="text-sm" style="line-height: 1.5; color: var(--muted-foreground)">It links straight to the review page for Sierra Pass Travel Center. Generate it once, then download it in the size you need.</span></div>
+<dc-import name="Button" label="{{qrGenLabel}}" state="{{qrGenState}}" full-width="{{ true }}" on-press="{{genQr}}" hint-size="100%,36px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{qrReady}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-5)">
+<dc-import name="Select" label="Print size" value="{{qrSize}}" options="4 × 4 in, 6 × 6 in, 8 × 8 in" required="{{ false }}" on-change="{{pickQrSize}}" hint-size="100%,58px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+<dc-import name="Button" label="Download PNG" icon="download" full-width="{{ true }}" on-press="{{dlPng}}" hint-size="100%,36px"></dc-import>
+<dc-import name="Button" variant="outline" label="Download Print-Ready PDF" icon="download" full-width="{{ true }}" on-press="{{dlPdf}}" hint-size="100%,36px"></dc-import>
+<span style="align-self: flex-start; margin-top: var(--spacing-3)"><dc-import name="Button" variant="link" size="sm" label="Copy Review Link" icon="copy" on-press="{{copyLink}}" hint-size="130px,20px"></dc-import></span>
+</div>
+<p class="text-xs" style="margin: 0; line-height: 1.5; color: var(--muted-foreground)">Put it where drivers wait — the counter, the fuel island or the restroom door.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div class="rv-toast"><dc-import name="Toast" variant="light" message="{{toast}}" hint-size="180px,48px"></dc-import></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phase2":{"editor":"boolean","default":true},"tab":{"editor":"enum","options":["all","needs","replied"],"default":"all"},"withPhotos":{"editor":"boolean","default":false},"noReviews":{"editor":"boolean","default":false},"$preview":{"width":1920,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+
+
+    const A = id => ['1965f1f3f66ee04f432a99e068fd6c9f','c03e68c1852dee158d591ffd54130f0a','bcf90603c38dae9fb0e044de3a9cc23d','96ce9ed595b0f123a0237bbe4cec34f4'].includes(id) ? 'assets/preview-profile.svg' : 'assets/preview-photo.svg';
+    const av = { d1: '1965f1f3f66ee04f432a99e068fd6c9f', d2: 'c03e68c1852dee158d591ffd54130f0a', d3: 'bcf90603c38dae9fb0e044de3a9cc23d', d4: 'b943f08f7e03fd647b266646e91b85aa', d5: 'ea830d60b31a04a50995442d5824179b', anon: '96ce9ed595b0f123a0237bbe4cec34f4', rus: 'eed0a7f586d045f19b234ca84b07d508' };
+    const ph = { air1: '72793bb643ac4e848441fee83a906e94', air2: '743f1d21c30b9bd5b661f5c70c1187b7', air3: '564a1da0b2ddad7039872a7f11439f51', boj: '4afdc5357c362744d274174f9f729af0', dog: 'e87c2a37dcf541628d4a9cab2da5ed08', front: '42c68a0bb5bb19a69df3dd86d9356816', rest: 'f70b87b5e171223c72b71ca2e0e54181', sign: '143261988c116f7e70315253c24747ef', store: '48e2668fb40b2f92a7b5313c5e77aac7' };
+
+
+
+    const R = [
+      ['d3', 'TruckerJ', 1, 'Sep 23, 2026 · 8:42 PM', '09/23/2026', 'DEF pump was out of order again. Had to leave and buy jugs down the road.', [], null],
+      ['d1', 'predrvr', 5, 'Sep 22, 2026 · 11:15 AM', '09/22/2026', 'Plenty of parking after 10pm and the fuel island moved quick. Showers were clean.', [], 'Thanks for the shout-out! Glad the showers and parking worked for you.'],
+      ['d2', 'BigRigMike', 5, 'Sep 18, 2026 · 6:30 AM', '09/18/2026', 'New location, very clean restrooms and the dog park is a nice touch for us drivers with pets.', ['rest', 'dog', 'front', 'sign', 'air1'], 'Thanks! The dog park is new, glad your pup liked it.'],
+
+      ['anon', 'Anonymous User', 1, 'Sep 16, 2026 · 3:05 PM', '09/16/2026', 'No DEF. Drove 40 miles on a warning light.', [], null],
+      ['anon', 'Anonymous User', 3, 'Sep 7, 2026 · 12:48 PM', '09/07/2026', 'Bojangles was good but the line was long at lunch. Parking lot is huge though.', ['boj', 'store', 'air2'], 'Thanks! We’re adding a second register at lunch to cut the line.'],
+    ];
+
+
+    const st = this.state || {};
+    const set = (o) => this.setState(o);
+    const TABS = ['all', 'needs', 'replied'];
+    const tab = st.tab ?? (this.props.tab ?? 'all');
+    const photosOn = st.photos !== undefined ? st.photos : !!this.props.withPhotos;
+    const q = st.q ?? '';
+    const sort = st.sort ?? 'Newest first';
+    const over = st.replies || {};
+
+
+    const noRev = this.props.noReviews === true || this.props.noReviews === 'true';
+    const LOW = noRev ? 0 : 8;
+    const dels = st.deleted || {};
+    const showToast = (msg) => { clearTimeout(this._tt); set({ toast: msg, toastOn: true }); this._tt = setTimeout(() => this.setState({ toastOn: false }), 3000); };
+    const all = (noRev ? [] : R).map(([a, name, stars, when, raw, text, photos, reply], id) => {
+      const rep = Object.prototype.hasOwnProperty.call(over, id) ? over[id] : reply;
+      return { id, avatar: A(av[a]), avatarAlt: a === 'anon' ? 'Default driver avatar' : '', name, stars, when, raw, text,
+
+        photos: photos.map((x) => A(ph[x])), hasPhotos: photos.length > 0, reply: rep, hasReply: !!rep, wasReplied: !rep && !!dels[id], needsReply: !rep && !dels[id] };
+    });
+
+    const needsCount = noRev ? 0 : 1 + all.filter((r) => r.needsReply).length;
+    const ql = q.trim().toLowerCase();
+    let list = all.filter((r) => tab === 'needs' ? (r.needsReply || r.id === st.stay) : tab === 'replied' ? (r.hasReply || r.wasReplied) : true)
+      .filter((r) => !photosOn || r.hasPhotos)
+      .filter((r) => !ql || (r.name + ' ' + r.text + ' ' + (r.reply || '')).toLowerCase().indexOf(ql) >= 0);
+    const t = (r) => new Date(r.raw).getTime();
+    list = list.slice().sort((x, y) => sort === 'Lowest rating' ? (x.stars - y.stars || t(y) - t(x)) : sort === 'Highest rating' ? (y.stars - x.stars || t(y) - t(x)) : t(y) - t(x));
+    const reviews = list.map((r, i) => ({ ...r, rule: i === list.length - 1 ? '0' : '1px solid var(--divider)',
+      editing: st.editing === r.id && r.hasReply, showReply: r.hasReply && st.editing !== r.id,
+      replying: st.replying === r.id && (r.needsReply || r.wasReplied), showReplyBtn: (r.needsReply || r.wasReplied) && st.replying !== r.id,
+      startReply: () => set({ replying: r.id, draft: '', editing: null, posted: null, edited: null }),
+        justPosted: st.posted === r.id && r.hasReply,
+
+        postedLabel: (st.posted === r.id || st.edited === r.id) && r.hasReply,
+        nextId: (all.find((x) => x.needsReply && x.id !== r.id) || {}).id,
+        hasNext: all.some((x) => x.needsReply && x.id !== r.id), noNext: !all.some((x) => x.needsReply && x.id !== r.id),
+        replyNext: () => { const nx = all.find((x) => x.needsReply && x.id !== r.id); if (nx) { set({ replying: nx.id, draft: '', posted: null, edited: null }); setTimeout(() => { const el = document.getElementById('rv-r-' + nx.id); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); } },
+      startEdit: () => set({ editing: r.id, editDraft: r.reply, replying: null }),
+      askDelete: () => set({ delId: r.id }),
+      photoItems: r.photos.map((src, k) => ({ src, label: 'Open photo ' + (k + 1) + ' of ' + r.photos.length, open: () => set({ lb: { id: r.id, i: k } }) })),
+    }));
+    const draft = st.draft ?? '';
+    const editDraft = st.editDraft ?? '';
+    const editing = all.find((r) => r.id === st.editing);
+    const lbR = st.lb ? all.find((r) => r.id === st.lb.id) : null;
+    const lbN = lbR ? lbR.photos.length : 0;
+    const lbI = lbR ? st.lb.i : 0;
+    const go = (k) => set({ lb: { id: lbR.id, i: (k + lbN) % lbN } });
+    const qrVals = (style, phase, size) => ({ qrPhase: phase, qrSq: style !== 'rd', qrRd: style === 'rd', qrStyleIdx: style === 'rd' ? 1 : 0,
+      qrNew: phase === 'new', qrBusy: phase === 'busy', qrReady: phase === 'ready', qrNotMade: phase !== 'ready',
+      qrImgCls: phase === 'ready' ? '' : 'blur', qrGenLabel: phase === 'busy' ? 'Generating…' : 'Generate QR Code', qrGenState: phase === 'busy' ? 'disabled' : 'default',
+      qrSize: size, qrAlt: (style === 'rd' ? 'Round' : 'Square') + ' review sticker preview' });
+    return {
+      sidebarPhase2: this.props.phase2 !== false && this.props.phase2 !== 'false',
+      sidebarPhase3: this.props.phase2 === false || this.props.phase2 === 'false',
+
+      kpis: [
+        { label: 'Average rating', value: noRev ? '—' : '4.3', unit: noRev ? '' : '/ 5', sub: noRev ? 'No reviews yet' : '86 reviews', tip: { text: 'Overall score from every driver review of this location.', sections: [] } },
+        { label: 'Needs reply', value: String(needsCount), sub: 'Replying shows drivers you care', tip: { text: 'Reviews that don’t have your public reply yet.', sections: [] } },
+        { label: 'Low ratings', value: String(LOW), goArrow: LOW > 0, sub: 'Rated 1–2★ · last 30 days', tip: { text: 'Reviews rated 1 or 2 stars in the last 30 days.', sections: [] } },
+        { label: 'New this period', value: noRev ? '—' : '3', sub: 'Last 30 days', tip: { text: 'Reviews drivers posted in the last 30 days.', sections: [] } },
+      ],
+      tabIndex: TABS.indexOf(tab),
+      tabItems: noRev ? 'All:0, Needs reply:0, Replied:0' : 'All:18, Needs reply:' + needsCount + ', Replied:' + (18 - needsCount),
+      pickTab: (i) => set({ tab: TABS[i] || 'all', replying: null, editing: null, stay: null, posted: null, edited: null }),
+
+      pickKpi: (i) => { if (i !== 2 || LOW <= 0) return; this.setState({ tab: 'all', sort: 'Lowest rating', q: '', photos: false, replying: null, editing: null, stay: null, posted: null, edited: null }); setTimeout(() => { const el = document.getElementById('rv-list'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); },
+      photoCount: noRev ? '0' : '6',
+      photosOn, photosOff: !photosOn, photosAria: photosOn ? 'true' : 'false',
+      togglePhotos: () => this.setState({ photos: !photosOn, stay: null }),
+      q, onSearch: (x) => set({ q: x, stay: null }), clearSearch: () => set({ q: '', stay: null }),
+      sort, onSort: (l) => set({ sort: l, stay: null }),
+      reviews,
+      emptySearch: list.length === 0 && !!ql,
+
+      emptyNone: noRev && !ql,
+      emptyCaughtUp: !noRev && list.length === 0 && !ql && tab !== 'all' && !photosOn,
+      emptyOther: !noRev && list.length === 0 && !ql && (tab === 'all' || photosOn),
+
+      draft, draftCount: draft.length, postState: draft.trim() ? 'default' : 'disabled',
+      onDraft: (e) => set({ draft: (e && e.target ? e.target.value : '').slice(0, 500) }),
+      postReply: () => { if (!draft.trim()) return; set({ replies: { ...over, [st.replying]: draft.trim() }, replying: null, draft: '', posted: st.replying, stay: tab === 'needs' ? st.replying : null }); },
+      cancelReply: () => set({ replying: null, draft: '' }),
+
+      editDraft, editCount: editDraft.length,
+      editState: editing && editDraft.trim() && editDraft.trim() !== editing.reply ? 'default' : 'disabled',
+      onEditDraft: (e) => set({ editDraft: (e && e.target ? e.target.value : '').slice(0, 500) }),
+      saveEdit: () => { if (!editing || !editDraft.trim() || editDraft.trim() === editing.reply) return; set({ replies: { ...over, [editing.id]: editDraft.trim() }, editing: null, edited: editing.id }); },
+      cancelEdit: () => set({ editing: null }),
+
+      delOpen: st.delId != null, delName: st.delId != null ? (all.find((r) => r.id === st.delId) || {}).name : '',
+      cancelDelete: () => set({ delId: null }),
+      confirmDelete: () => { set({ replies: { ...over, [st.delId]: null }, deleted: { ...dels, [st.delId]: true }, delId: null }); showToast('Reply deleted'); },
+
+      lbOpen: !!lbR,
+      lb: lbR ? { who: lbR.name + ' · ' + lbR.when.split(' · ')[0], pos: (lbI + 1) + ' / ' + lbN, src: lbR.photos[lbI],
+        thumbs: lbR.photos.map((src, k) => ({ src, label: 'Photo ' + (k + 1), go: () => go(k), op: k === lbI ? '1' : '0.55', ring: k === lbI ? '0 0 0 2px #fff' : 'none' })) } : { thumbs: [] },
+      closePhoto: () => set({ lb: null }),
+      prevPhoto: () => lbR && go(lbI - 1),
+      nextPhoto: () => lbR && go(lbI + 1),
+
+      qrOpen: !!st.qrOpen, openQr: () => set({ qrOpen: true }), closeQr: () => set({ qrOpen: false }),
+      ...qrVals(st.qrStyle || 'sq', st.qrMade ? 'ready' : st.qrBusy ? 'busy' : 'new', st.qrSize || '4 × 4 in'),
+      pickQrStyle: (i) => set({ qrStyle: i === 1 ? 'rd' : 'sq' }),
+      pickQrSize: (l) => set({ qrSize: l }),
+      genQr: () => { if (st.qrMade || st.qrBusy) return; set({ qrBusy: true }); clearTimeout(this._qt); this._qt = setTimeout(() => this.setState({ qrBusy: false, qrMade: true }), 1200); },
+      dlPng: () => showToast((st.qrStyle === 'rd' ? 'Round' : 'Square') + ' sticker, ' + (st.qrSize || '4 × 4 in') + ' — PNG downloaded'),
+      dlPdf: () => showToast((st.qrStyle === 'rd' ? 'Round' : 'Square') + ' sticker, ' + (st.qrSize || '4 × 4 in') + ' — PDF downloaded'),
+      copyLink: () => showToast('Review link copied'),
+
+      toast: st.toast || '', toastOn: !!st.toastOn,
+    };
+  }
+}
+</script>
+</body>
+</html>

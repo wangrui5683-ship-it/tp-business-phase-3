@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><title>Staff request applicant</title>
+<script src="_runtime/react.js"></script>
+<script src="_runtime/react-dom.js"></script>
+<script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head><body style="margin:0">
+<x-dc>
+<helmet><style>
+.staff-request-person { display:flex; min-width:0; gap:var(--spacing-3); align-items:center; color:var(--foreground); text-align:left; }
+.staff-request-person .tm-pending-avatar {
+  display:inline-grid; place-items:center; color:var(--soft-foreground); font-weight:600;
+  box-sizing:border-box; flex:none; width:var(--spacing-8); height:var(--spacing-8);
+  border:1px dashed var(--placeholder-foreground); border-radius:var(--radius-full); background:var(--background);
+}
+.staff-request-person .tm-request-person {
+  display:flex; flex-direction:column; min-width:0; line-height:var(--spacing-5); overflow-wrap:anywhere;
+}
+.staff-request-person strong { font-weight:500; }
+.staff-request-person .tm-email { color:var(--muted-foreground); font-size:var(--text-sm); line-height:var(--spacing-5); font-weight:400; }
+.staff-request-person .tm-email { display:flex; flex-wrap:wrap; column-gap:var(--spacing-3); overflow:hidden; }
+.staff-request-person .tm-email > span { min-width:0; }
+.staff-request-person .tm-email > span+span { position:relative; }
+.staff-request-person .tm-email > span+span::before {
+  content:"·"; position:absolute; right:100%; width:var(--spacing-3); text-align:center;
+}
+</style></helmet>
+<div class="staff-request-person text-sm">
+<sc-if value="{{memberAvatar}}"><span aria-hidden="true" style="display:flex;flex:none"><dc-import name="Avatar" size="xs" tone="muted" initials="{{initials}}" hint-size="32px,32px"></dc-import></span></sc-if>
+<sc-if value="{{pendingAvatar}}"><span class="tm-pending-avatar text-xs" aria-hidden="true">{{initials}}</span></sc-if>
+<div class="tm-request-person">
+<strong><sc-for list="{{nameParts}}" as="part"><span class="{{part.cls}}">{{part.text}}</span></sc-for></strong>
+<span class="tm-email"><span title="{{email}}"><sc-for list="{{emailParts}}" as="part"><span class="{{part.cls}}">{{part.text}}</span></sc-for></span><sc-if value="{{role}}"><span>{{role}}</span></sc-if></span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"applicant":{"editor":null},"memberAvatar":{"editor":"boolean","default":false},"$preview":{"width":410,"height":40}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const {name='',email,role,nameParts=[{text:name}],emailParts=[{text:email}]} = this.props.applicant || {};
+    const initials = name.trim().split(/\s+/).slice(0,2).map(part => part.charAt(0).toUpperCase()).join('');
+    const memberAvatar = !!this.props.memberAvatar;
+    return {nameParts,emailParts,initials,email,role,memberAvatar,pendingAvatar:!memberAvatar};
+  }
+}
+</script></body></html>

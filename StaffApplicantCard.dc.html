@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><title>Staff applicant details</title>
+<script src="_runtime/react.js"></script>
+<script src="_runtime/react-dom.js"></script>
+<script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head><body style="margin:0">
+<x-dc>
+<helmet><style>
+.or-who {
+  --applicant-spacing: var(--spacing-4);
+  margin-inline: var(--gutter, 0); padding: var(--applicant-spacing);
+  border-radius: var(--radius-xl); border: 1px solid var(--hero-card-edge);
+  background: color-mix(in srgb,var(--background) 68%,transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35); backdrop-filter: blur(16px) saturate(1.35);
+  box-shadow: inset 0 1px 0 var(--background), 0 6px 20px -10px var(--hero-card-shadow);
+}
+.or-person { display: flex; gap: var(--spacing-3); align-items: flex-start; }
+.or-identity { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-2); min-width: 0; }
+.or-name { margin: 0; font-size: var(--text-base); font-weight: 600; line-height: 20px; }
+.or-contact-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--spacing-2) var(--spacing-6); margin: var(--spacing-4) 0 0; font-size: var(--review-copy-size, var(--text-label)); font-weight: 400; line-height: 20px; }
+.or-contact-list dt { display: inline-flex; align-items: center; align-self: start; gap: 6px; color: var(--muted-foreground); }
+.or-contact-list dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.or-contact-list svg { display: block; color: var(--subtle-foreground); }
+.or-contact-list svg > * { stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+.or-correspondence { margin-top: var(--applicant-spacing); width: 100%; box-sizing: border-box; padding: var(--spacing-3) var(--spacing-4); border-radius: 4px 14px 14px; background: var(--brand-muted); }
+.or-note { margin: 0; font-size: var(--review-copy-size, var(--text-label)); font-weight: 500; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.or-sent { flex: none; margin-left: auto; text-align: right; color: var(--muted-foreground); font-size: var(--text-xs); line-height: 18px; }
+
+@container owner (width < 30rem) { .or-sent { flex: 0 1 auto; max-width: 40%; } }
+.or-who.is-reviewed {
+  margin:0; padding:0; background:none; border:0; border-radius:0;
+  box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+.or-history-summary {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--spacing-3);
+}
+.or-history-applicant { min-width:0; }
+.or-who.is-reviewed .or-search-hit { font-weight:700; }
+.or-history-summary .or-verdict {
+  display:flex; align-items:center; justify-content:center; min-height:var(--spacing-8);
+  min-width:var(--spacing-20); padding-left:var(--spacing-3);
+}
+.or-history-meta {
+  margin-top:var(--spacing-3); display:grid; gap:var(--spacing-1);
+  font-size:var(--text-sm); line-height:var(--spacing-5); color:var(--muted-foreground); font-weight:400;
+}
+.or-history-meta > span {
+  display:flex; align-items:flex-start; gap:calc(var(--spacing)*1.5); min-width:0; overflow-wrap:anywhere;
+}
+.or-history-meta .or-history-phone { white-space:nowrap; }
+.or-history-meta i {
+  display:grid; place-items:center; flex:none; width:var(--spacing-4); height:var(--spacing-5); color:var(--subtle-foreground);
+}
+.or-history-meta svg { display:block; }
+.or-history-meta svg > * { stroke-width:1.25px; vector-effect:non-scaling-stroke; }
+
+.or-history-place svg > * { transform-origin:center; transform:translateY(.25px) scale(1.16,1.08); }
+.or-history-applicant .staff-request-person .tm-email { flex-wrap:nowrap; white-space:nowrap; }
+.or-history-applicant .tm-email > span:first-child { overflow:hidden; text-overflow:ellipsis; }
+.or-history-applicant .tm-email > span+span { flex:none; }
+.is-reviewed .or-correspondence {
+  margin-top:var(--spacing-3); padding:var(--spacing-3) var(--spacing-4);
+  border-radius:var(--radius-lg); background:var(--canvas);
+}
+.is-reviewed .or-note { font-weight:500; font-size:var(--text-sm); line-height:calc(var(--spacing)*5.5); }
+.is-reviewed .or-note[data-expanded="false"] {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden;
+}
+.or-note-toggle {
+  display:flex; align-items:center; gap:var(--spacing-1); margin-top:var(--spacing-1);
+  padding:0; border:0; background:transparent; color:var(--brand); cursor:pointer;
+  font:inherit; font-size:var(--text-sm); font-weight:500; line-height:var(--spacing-6);
+}
+.or-note-toggle:hover { text-decoration:underline; text-underline-offset:3px; }
+@container history (width >= 29rem) {
+  .or-history-meta,.is-reviewed .or-correspondence { margin-left:calc(var(--spacing-8) + var(--spacing-3)); width:auto; }
+}
+@container history (width < 29rem) {
+  .or-history-summary .or-verdict { padding-left:var(--spacing-2); min-width:0; }
+  .or-history-meta { margin-top:var(--spacing-2); }
+}
+@container history (width < 22rem) {
+  .or-history-summary { gap:var(--spacing-2); }
+  .or-history-summary .or-verdict { padding-left:0; }
+}
+</style></helmet>
+<section class="{{cardClass}}" aria-label="Applicant details">
+<sc-if value="{{reviewed}}">
+<div class="or-history-summary">
+<div class="or-history-applicant">
+<dc-import name="StaffRequestPerson" applicant="{{person}}" member-avatar="{{ true }}" hint-size="100%,40px"></dc-import>
+</div>
+<span class="or-verdict"><dc-import name="Badge" variant="{{verdictVariant}}" label="{{verdict}}" rounded="md" hint-size="78px,24px"></dc-import></span>
+</div>
+<div class="or-history-meta">
+<sc-if value="{{r.phone}}"><span class="or-history-phone"><i aria-hidden="true"><dc-import name="Icon" icon="phone" size="16" hint-size="16px,16px"></dc-import></i>{{r.phone}}</span></sc-if>
+<span class="or-history-place"><i aria-hidden="true"><dc-import name="Icon" icon="map-pin" size="16" hint-size="16px,16px"></dc-import></i><span><sc-for list="{{locationParts}}" as="part"><span class="{{part.cls}}">{{part.text}}</span></sc-for></span></span>
+<span><i aria-hidden="true"><dc-import name="Icon" icon="clock" size="16" hint-size="16px,16px"></dc-import></i><span>{{reviewedAt}}</span></span>
+</div>
+</sc-if>
+<sc-if value="{{pending}}">
+<div class="or-person">
+<div class="or-identity">
+<h3 class="or-name">{{r.name}}</h3>
+<sc-if value="{{r.role}}"><dc-import name="Badge" variant="neutral" rounded="md" label="{{r.role}}" hint-size="110px,24px"></dc-import></sc-if>
+</div>
+<span class="or-sent" title="Request sent">{{r.sent}}</span>
+</div>
+<dl class="or-contact-list">
+<dt><dc-import name="Icon" icon="mail" size="16" hint-size="16px,16px"></dc-import>Email</dt>
+<dd>{{r.email}}</dd>
+<dt><dc-import name="Icon" icon="phone" size="16" hint-size="16px,16px"></dc-import>Phone</dt>
+<dd>{{phone}}</dd>
+<dt><dc-import name="Icon" icon="map-pin" size="16" hint-size="16px,16px"></dc-import>Location</dt>
+<dd>{{r.location}}</dd>
+</dl>
+</sc-if>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ true }}">
+<div class="or-correspondence">
+<p class="or-note" id="{{noteId}}" data-expanded="{{expanded}}">“{{r.note}}”</p>
+<sc-if value="{{canExpand}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="or-note-toggle" aria-controls="{{noteId}}" aria-expanded="{{expanded}}" onClick="{{toggleNote}}">{{toggleText}}<dc-import name="Icon" icon="{{toggleIcon}}" size="14" hint-size="14px,14px"></dc-import></button>
+</sc-if>
+</div>
+</sc-if>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"applicant":{"editor":null},"$preview":{"width":540,"height":260}}'>
+class Component extends DCLogic {
+  componentDidMount() { this.syncNote(); }
+  componentDidUpdate() { this.syncNote(); }
+  componentWillUnmount() { this.observer?.disconnect(); }
+  syncNote() {
+    const note = document.getElementById(this.noteId);
+    if (note !== this.note) {
+      this.observer?.disconnect();
+      this.note = note;
+      if (note) {
+        this.observer = new ResizeObserver(() => this.measureNote());
+        this.observer.observe(note);
+      }
+    }
+    this.measureNote();
+  }
+  measureNote() {
+    if (!this.note?.clientWidth) return;
+    const long = this.note.scrollHeight > 3 * parseFloat(getComputedStyle(this.note).lineHeight) + 1;
+    if (long !== !!this.state?.long) this.setState({long});
+  }
+  renderVals() {
+    const r = this.props.applicant || {};
+    const approved = r.status === 'approved';
+    const reviewed = approved || r.status === 'declined';
+    const verdict = approved ? 'Approved' : 'Declined';
+    const hasNote = Boolean(r.note?.trim());
+    if (reviewed && hasNote) this.noteId ||= 'history-note-' + Math.random().toString(36).slice(2);
+
+    const key = [r.email, r.location, r.date, r.note].join('|');
+    const expanded = this.state?.noteKey === key ? this.state.expanded : !!r.startExpanded;
+
+    const term = r.searchTerm || '';
+    const parts = (value = '') => {
+      if (!term) return [{text:value}];
+      const text = value.toLowerCase();
+      const result = [];
+      let start = 0, at;
+      while ((at = text.indexOf(term, start)) !== -1) {
+        if (at > start) result.push({text:value.slice(start, at)});
+        start = at + term.length;
+        result.push({text:value.slice(at, start), cls:'or-search-hit'});
+      }
+      if (start < value.length) result.push({text:value.slice(start)});
+      return result;
+    };
+    return {
+      person: {...r, nameParts:parts(r.name), emailParts:parts(r.email)},
+      locationParts: parts(r.location),
+      r, reviewed, hasNote, phone: r.phone || '--',
+      noteId:reviewed ? this.noteId : undefined, canExpand:reviewed && !!this.state?.long,
+      expanded:String(expanded), toggleText:expanded ? 'Show Less' : 'Show More',
+      toggleIcon:expanded ? 'chevron-up' : 'chevron-down',
+      toggleNote:() => this.setState({noteKey:key, expanded:!expanded}),
+      cardClass: reviewed ? 'or-who is-reviewed' : 'or-who',
+      pending: !reviewed,
+      reviewedAt: r.date && r.date !== '--' ? verdict + ' on ' + r.date.replace(' · ', ' at ') : '--',
+      verdictVariant: approved ? 'active' : 'rejected',
+      verdict,
+    };
+  }
+}
+</script></body></html>

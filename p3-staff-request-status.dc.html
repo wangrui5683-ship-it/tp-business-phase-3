@@ -1,0 +1,187 @@
+<!doctype html>
+<meta charset="utf-8">
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Phase 3 · Staff request status</title>
+<script src="_runtime/react.js"></script>
+<script src="_runtime/react-dom.js"></script>
+<script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="p3-staff-access.css?revision=20261210-results-2">
+</head>
+<body style="margin: 0">
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0}
+.rs-side{position:sticky;top:0;align-self:flex-start;flex:none;height:100vh;z-index:40}
+.rs-side aside{height:100vh!important;min-height:0!important;overflow-y:auto}
+.rs-dismiss{display:none}
+.rs-content{display:flex;flex-direction:column;flex:1;min-width:0;container:page / inline-size}
+.rs-header{position:sticky;top:0;z-index:30}
+.rs-main .cs-top{flex-wrap:wrap}
+.rs-main .cs-id{height:auto!important;min-height:28px}
+.rs-main .cs-id span{overflow-wrap:anywhere}
+@container page (width < 48rem){
+  .rs-side{position:fixed;left:0}
+  .rs-side:has(aside[data-collapsed="true"]){display:none}
+  .rs-side:has(aside[data-collapsed="false"]) + .rs-dismiss{display:block;position:fixed;inset:0;z-index:35;border:0;background:var(--overlay)}
+  .rs-main .cs-card{padding:var(--spacing-5) var(--spacing-4)!important}
+  .rs-main .cs-panel{width:100%!important}
+  .rs-main .cs-img{width:calc(var(--spacing) * 12)!important;height:calc(var(--spacing) * 12)!important}
+}
+
+.rs-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-3) var(--spacing-6);margin:0}.rs-fields dt{margin:0 0 calc(var(--spacing)*.75);font-size:var(--text-xs);line-height:20px;color:var(--subtle-foreground)}.rs-fields dd{margin:0;font-size:var(--text-sm);line-height:20px;font-weight:500;overflow-wrap:anywhere}.rs-message{grid-column:1 / -1;padding-top:var(--spacing-3);border-top:1px solid var(--divider)}.rs-message dd{white-space:pre-wrap}
+@container page (width < 48rem){.rs-root .rs-main{padding:var(--spacing-8) var(--spacing-4) calc(var(--spacing)*10)!important}.rs-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.rs-details{padding:var(--spacing-5) var(--spacing-4)!important}}
+</style>
+</helmet>
+<sc-if value="{{showResult}}" hint-placeholder-val="{{ true }}">
+<div class="rs-root" style="display: flex; min-height: 100vh; background: var(--canvas); font-family: var(--font-sans); color: var(--foreground)">
+<div class="rs-side"><dc-import name="AppSidebar" phase2="{{ true }}" mode="claim" active="claim" request="{{request}}" collapsed="{{compact}}" hint-size="260px,900px"></dc-import></div>
+<button type="button" class="rs-dismiss" aria-label="Close sidebar" onClick="{{closeSidebar}}"></button>
+<div class="rs-content">
+<div class="rs-header"><dc-import name="SiteHeader" title="Request status" staff="{{ true }}" applicant="{{applicant}}" tools="{{ false }}" sidebar-collapsed="{{compact}}" hint-size="100%,56px"></dc-import></div>
+
+<main class="rs-main pg-main" style="flex: 1; display: flex; flex-direction: column; gap: var(--spacing-7); box-sizing: border-box; width: 100%; max-width: 1038px; margin: 0 auto; padding: calc(var(--spacing) * 16) var(--spacing-6) var(--spacing-8)">
+<section class="cs-card" style="display: flex; flex-direction: column; gap: var(--spacing-6); box-sizing: border-box; padding: var(--spacing-7) var(--spacing-7) calc(var(--spacing) * 6.5); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm)">
+<div class="cs-top" style="display: flex; align-items: flex-start; gap: var(--spacing-4)">
+<img src="{{statusImage}}" alt="" class="cs-img" style="display: block; width: 84px; height: 84px; flex: none">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1 1 0; min-width: 0">
+<h1 class="text-title-lg pg-title" style="margin: 0; font-weight: 700; line-height: 1.2; letter-spacing: -0.022em">{{title}}</h1>
+<p class="text-sm" style="margin: calc(var(--spacing) * 0.5) 0 0; color: var(--muted-foreground)">{{sub}}</p>
+<div class="text-label cs-id" style="display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing) * 1.5); height: 28px; margin-top: var(--spacing-2); line-height: 20px; color: var(--muted-foreground)">
+<span>{{name}}</span><span style="color:var(--dot-separator)">·</span><span>Submitted Dec 2, 2026</span>
+</div>
+</div>
+<div class="cs-panel" style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: none; width: 240px; box-sizing: border-box; padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 4.5); border-radius: var(--radius-lg); background: var(--muted)">
+<span class="text-caption" style="font-weight: 600; line-height: 20px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle-foreground)">{{panelLabel}}</span>
+<span class="text-lg" style="font-family: var(--font-num); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em">{{panelValue}}</span>
+<span class="text-xs" style="line-height: 20px; color: var(--muted-foreground)">{{panelDetail}}</span>
+</div>
+</div>
+<div style="padding-top: var(--spacing-6); border-top: 1px solid var(--divider)">
+<dc-import name="StaffAccessStepper" profile="staff" current="{{stepperState}}" hint-size="100%,76px"></dc-import>
+</div>
+</section>
+
+<section class="rs-details" style="display:flex;flex-direction:column;gap:calc(var(--spacing) * 3.5);box-sizing:border-box;padding:calc(var(--spacing) * 4.5) calc(var(--spacing) * 5.5) var(--spacing-5);border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--shadow-sm)">
+<h2 class="text-sm" style="margin:0;font-weight:600;line-height:20px;letter-spacing:-0.005em">Your request</h2>
+<dl class="rs-fields">
+<div><dt>Location</dt><dd>{{locationLabel}}</dd></div>
+<div><dt>Your role</dt><dd>{{fRole}}</dd></div>
+<div><dt>Your phone</dt><dd>{{fPhone}}</dd></div>
+<div class="rs-message"><dt>Message</dt><dd>{{fNote}}</dd></div>
+</dl>
+</section>
+
+<sc-if value="{{pending}}" hint-placeholder-val="{{ true }}"><dc-import name="Alert" variant="note" icon="info" title="Waiting for the owner" message="{{pendingMessage}}" hint-size="100%,96px"></dc-import></sc-if>
+<sc-if value="{{mayVerify}}"><dc-import name="Alert" variant="warning" icon="info" title="You can ask again after Dec 9, 2026" message="If you own this location, verify your ownership with our team instead." action-label="Verify Ownership" href="{{verifyHref}}" hint-size="100%,96px"></dc-import></sc-if>
+<sc-if value="{{staffDenied}}"><dc-import name="Alert" variant="warning" icon="info" title="You can ask again after Dec 9, 2026" message="Contact the owner if you have questions about this decision."></dc-import></sc-if>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-3); padding-top: var(--spacing-6); border-top: 1px solid var(--border)">
+<dc-import name="Button" variant="outline" size="lg" icon="search" label="Find Another Business" href="{{findHref}}" hint-size="200px,40px"></dc-import>
+</div>
+</main>
+</div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["pending","declined"],"default":"pending"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+
+  readRequest() {
+    const params = new URLSearchParams(location.search);
+    let F = null;
+    if (params.has('flow')) {
+      try { F = JSON.parse(localStorage.getItem('p3flow') || 'null'); } catch (_) {}
+      if (params.has('name') && F?.locationName !== params.get('name')) F = null;
+    }
+    const s = F?.status || params.get('status') || this.props.status || 'pending';
+    const name = params.get('name') || F?.locationName || 'Sierra Pass Travel Center';
+    const city = params.get('city') || F?.city || (name === 'Sierra Pass Travel Center' ? 'Lodi, CA' : '');
+    return { params, s, name, city, F };
+  }
+  componentDidMount() {
+    this.syncRequest = (event) => {
+      if (event?.type === 'storage' && event.key !== 'p3flow') return;
+      const { params, s, name, city } = this.readRequest();
+      if (s !== 'approved') {
+        if (event) this.setState({ status: s });
+        return;
+      }
+      try {
+        sessionStorage.setItem('tp-staff-location', name);
+        sessionStorage.setItem('tp-staff-city', city);
+      } catch (_) {}
+      const target = new URLSearchParams({ role: 'staff' });
+      if (params.has('flow')) {
+        target.set('flow', '');
+        if (params.has('invite')) target.set('invite', params.get('invite'));
+      } else {
+        target.set('requestName', name);
+        target.set('requestStatus', 'approved');
+      }
+      location.replace('console-home-merge.dc.html?' + target);
+    };
+    if (new URLSearchParams(location.search).has('flow')) {
+      window.addEventListener('storage', this.syncRequest);
+      window.addEventListener('p3flow', this.syncRequest);
+    }
+    this.syncRequest();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('storage', this.syncRequest);
+    window.removeEventListener('p3flow', this.syncRequest);
+  }
+  renderVals() {
+    const { params, s, name, city, F } = this.readRequest();
+    if (s === 'approved') return { showResult: false };
+    const acct = params.get('acct') || F?.accountRole || 'new';
+    const verification = new URLSearchParams({acct, path:'owner', name});
+    const address = params.get('addr') || F?.address;
+    if (address) verification.set('addr', address);
+    const T = {
+      pending: ['Waiting for the owner', 'pending', 'Request sent', 'We sent your request to the owner of ' + name + '.'],
+      closed: ['Request closed', 'neutral', 'Closed', 'This account can no longer receive staff access.'],
+      declined: ['The owner declined your request', 'rejected', 'Declined', 'You don’t have access to ' + name + '.'],
+    }[s] || ['No pending request','neutral','No request','Select a location to request access.'];
+
+
+    const context = new URLSearchParams();
+    if (params.has('flow')) {
+      context.set('flow', '');
+      if (params.has('invite')) context.set('invite', params.get('invite'));
+    } else {
+      context.set('requestName', params.get('requestName') || name);
+      context.set('requestStatus', params.get('requestStatus') || s);
+    }
+    return {
+      showResult: true,
+      request: { name, status: s, acct, city, context: context.toString() },
+      applicant: acct !== 'staff',
+      compact: window.matchMedia('(max-width: 47.99rem)').matches,
+      closeSidebar: () => window.dispatchEvent(new CustomEvent('tp-sidebar-toggle')),
+      locationLabel: [name, city].filter(Boolean).join(' · '),
+      pendingMessage: 'We emailed the owner of ' + name + '. We’ll email you when they respond.',
+      name,
+      findHref: 'p1-find-business.dc.html?state=typing&acct=' + encodeURIComponent(acct),
+      statusImage: 'assets/' + (s === 'declined' ? 'f73d098efb63b402ef92469263a1c374.svg' : 'd79dbc58928748e32c3d1162be328eac.svg'),
+      panelLabel: s === 'pending' ? 'Request status' : 'Reviewed on',
+      panelValue: s === 'pending' ? 'Awaiting owner review' : 'Dec 2, 2026',
+      panelDetail: s === 'pending' ? 'We’ll email you when the owner responds.' : 'We sent the decision by email.', 
+      stepperState: s === 'declined' ? 'rejected' : 'review',
+      fRole: (F && F.role) || 'General manager', fPhone: (F && F.phone) || '(209) 555-0186', fNote: F ? (F.note || 'No message provided.') : 'I run the day shift and keep the parking status up to date.',
+      title: T[0], badgeVariant: T[1], badgeLabel: T[2], sub: T[3],
+      pending: s === 'pending',
+      staffDenied: s === 'declined' && acct === 'staff',
+      mayVerify: s === 'declined' && acct !== 'staff',
+      verifyHref: 'p3-staff-request.dc.html?' + verification,
+    };
+  }
+}
+</script>
+</body>
+</html>

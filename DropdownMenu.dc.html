@@ -1,0 +1,418 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>DropdownMenu</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>body{margin:0}
+
+.dd-item{transition:background-color 120ms}
+.dd-item:hover{background:var(--accent)!important}
+.dd-item[aria-disabled="true"]:hover{background:transparent!important}
+
+
+.dd-locations .text-sm{font-size:14px;line-height:20px}
+.dd-locations .text-xs{font-size:12px;line-height:16px}
+.dd-locations{max-width:calc(100vw - var(--spacing-4))}
+.dd-locations input::placeholder{color:var(--placeholder-foreground)}
+.dd-locations .dd-item:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+.dd-location-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-location-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dd-locations .dd-hit{font-weight:500}
+
+.dd-location-group{position:relative}
+.dd-location-group .dd-item:is(:hover,:focus){background:var(--canvas)!important}
+.dd-location-group .dd-item[aria-checked="true"]:is(:hover,:focus){background:color-mix(in srgb, var(--accent) 75%, var(--background))!important}
+.dd-hit{color:var(--brand);font-weight:600}
+input::placeholder{color:var(--placeholder-foreground);opacity:1}
+.cal-day:not(:disabled):not([aria-pressed="true"]):hover{background:var(--accent)!important}
+.cal-nav:not(:disabled):hover{background:var(--accent)!important}
+
+.cal-pop{position:absolute;z-index:1;top:calc(100% + var(--spacing-1));right:-1px;width:592px;max-width:calc(100vw - 32px);border:1px solid var(--border);box-shadow:var(--shadow-lg)}
+.cal-day[aria-pressed="true"]:hover{background:var(--brand-hover)!important}
+.cal-day:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.dm-team:hover,.dm-team:focus-visible{background:var(--accent)}
+</style>
+</helmet>
+<div role="menu" class="{{menuClass}}" style="position: relative; display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); box-sizing: border-box; width: {{width}}; min-width: 200px; padding: var(--spacing-1); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-lg); font-family: var(--font-sans)">
+
+<sc-if value="{{m.daterange}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{ranges}}" as="o" hint-placeholder-count="4">
+<sc-if value="{{o.selected}}" hint-placeholder-val="{{ false }}">
+<div role="menuitemradio" aria-checked="true" onClick="{{o.pick}}" class="text-sm dd-item" style="display: flex; align-items: center; gap: calc(var(--spacing) * 2.5); min-height: 36px; box-sizing: border-box; padding: var(--spacing-2) calc(var(--spacing) * 2.5); border-radius: var(--radius-md); font-weight: 500; color: var(--popover-foreground); cursor: pointer">
+<span style="flex: 1">{{o.label}}</span>
+<span style="display: inline-flex; color: var(--brand)"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import></span>
+</div>
+</sc-if>
+<sc-if value="{{o.plain}}" hint-placeholder-val="{{ true }}">
+<div role="menuitemradio" aria-checked="false" aria-disabled="{{o.locked}}" onClick="{{o.pick}}" class="text-sm dd-item" style="display: flex; align-items: center; gap: calc(var(--spacing) * 2.5); min-height: 36px; box-sizing: border-box; padding: var(--spacing-2) calc(var(--spacing) * 2.5); border-radius: var(--radius-md); font-weight: 400; color: {{o.fg}}; cursor: {{o.cursor}}"><span style="flex: 1">{{o.label}}</span><sc-if value="{{o.locked}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; color: var(--subtle-foreground)"><dc-import name="Icon" icon="lock" size="14" hint-size="14px,14px"></dc-import></span></sc-if></div>
+</sc-if>
+</sc-for>
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}"><p class="text-xs" style="margin: 0; padding: var(--spacing-2) calc(var(--spacing) * 2.5) var(--spacing-1); border-top: 1px solid var(--divider); color: var(--muted-foreground)">Other date ranges are part of Plus.</p></sc-if>
+
+<sc-if value="{{customOn}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); padding: var(--spacing-1) calc(var(--spacing) * 1.5) var(--spacing-2)">
+<button type="button" onClick="{{toggleCal}}" aria-expanded="{{calAria}}" aria-label="{{fieldAria}}" class="text-sm" style="display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; width: 100%; height: 36px; padding: 0 var(--spacing-3); border: 1px solid {{fieldBorder}}; border-radius: var(--radius-md); background: var(--background); box-shadow: {{fieldRing}}; font: inherit; font-size: var(--text-sm); text-align: left; color: var(--foreground); cursor: pointer"><span style="display: inline-flex; flex: none; color: var(--muted-foreground)"><dc-import name="Icon" icon="calendar" size="16" hint-size="16px,16px"></dc-import></span><span style="display: inline-flex; align-items: center; height: 100%; box-sizing: border-box; white-space: nowrap; color: {{startFg}}; box-shadow: {{startLine}}">{{startText}}</span><span aria-hidden="true" style="color: var(--subtle-foreground)">–</span><span style="display: inline-flex; align-items: center; height: 100%; box-sizing: border-box; white-space: nowrap; color: {{endFg}}; box-shadow: {{endLine}}">{{endText}}</span></button>
+</div>
+</sc-if>
+
+<sc-if value="{{calOpen}}" hint-placeholder-val="{{ false }}">
+<div class="cal-pop" role="dialog" aria-label="Choose a date range" onMouseLeave="{{unhover}}" style="display: flex; flex-wrap: wrap; gap: var(--spacing-2) var(--spacing-6); box-sizing: border-box; padding: var(--spacing-3) var(--spacing-4) var(--spacing-4); border-radius: var(--radius-lg); background: var(--popover); color: var(--popover-foreground)">
+<sc-for list="{{months}}" as="mo" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1 1 252px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 32px">
+<sc-if value="{{mo.hasPrev}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Previous month" onClick="{{prevMonth}}" disabled="{{prevDis}}" class="cal-nav" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: {{prevFg}}; cursor: {{prevCur}}"><dc-import name="Icon" icon="chevron-left" size="16" hint-size="16px,16px"></dc-import></button></sc-if>
+<sc-if value="{{mo.noPrev}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 32px"></span></sc-if>
+<span class="text-sm" style="font-weight: 600">{{mo.label}}</span>
+<sc-if value="{{mo.hasNext}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Next month" onClick="{{nextMonth}}" disabled="{{nextDis}}" class="cal-nav" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: {{nextFg}}; cursor: {{nextCur}}"><dc-import name="Icon" icon="chevron-right" size="16" hint-size="16px,16px"></dc-import></button></sc-if>
+<sc-if value="{{mo.noNext}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 32px"></span></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+<sc-for list="{{weekdays}}" as="w" hint-placeholder-count="7"><span class="text-xs" style="display: flex; align-items: center; justify-content: center; height: 28px; color: var(--muted-foreground)">{{w}}</span></sc-for>
+<sc-for list="{{mo.days}}" as="d" hint-placeholder-count="35">
+<sc-if value="{{d.blank}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="height: 36px"></span></sc-if>
+<sc-if value="{{d.real}}" hint-placeholder-val="{{ true }}"><span style="display: flex; justify-content: center; height: 36px; background: {{d.band}}; border-radius: {{d.bandRadius}}"><button type="button" class="text-sm cal-day" aria-label="{{d.aria}}" aria-pressed="{{d.pressed}}" disabled="{{d.dis}}" onClick="{{d.pick}}" onMouseEnter="{{d.hover}}" style="width: 36px; max-width: 100%; height: 36px; padding: 0; border: 0; border-radius: var(--radius-md); background: {{d.bg}}; font: inherit; font-size: var(--text-sm); font-variant-numeric: tabular-nums; font-weight: {{d.weight}}; color: {{d.fg}}; cursor: {{d.cursor}}">{{d.n}}</button></span></sc-if>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{m.location}}" hint-placeholder-val="{{ false }}">
+<a href="console-home.dc.html" role="menuitemradio" aria-checked="true" style="display: flex; align-items: center; gap: calc(var(--spacing) * 2.5); box-sizing: border-box; padding: var(--spacing-2) calc(var(--spacing) * 2.5); border-radius: var(--radius-md); background: var(--accent); text-decoration: none">
+<span style="display: flex; flex-direction: column; flex: 1; min-width: 0">
+<span class="text-sm" style="font-weight: 500; color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Sierra Pass Travel Center</span>
+<span class="text-xs" style="color: var(--muted-foreground)">Lodi · <span style="font-weight: 500; color: var(--brand)">Verified</span></span>
+</span>
+<span style="display: inline-flex; color: var(--brand)"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import></span>
+</a>
+<div style="height: 1px; margin: var(--spacing-1) calc(var(--spacing-1) * -1); background: var(--divider)"></div>
+<a role="menuitem" href="{{addLocationHref}}" class="text-sm" style="text-decoration: none; display: flex; align-items: center; gap: calc(var(--spacing) * 2.5); min-height: 36px; box-sizing: border-box; padding: var(--spacing-2) calc(var(--spacing) * 2.5); border-radius: var(--radius-md); font-weight: 400; color: var(--foreground)">
+<span style="display: inline-flex; color: var(--foreground)"><dc-import name="Icon" icon="plus" size="20" hint-size="20px,20px"></dc-import></span>
+<span>Add Another Location</span>
+</a>
+<sc-if value="{{ownerMenu}}"><div role="menuitem" class="text-sm" style="display: flex; align-items: center; gap: calc(var(--spacing) * 2.5); min-height: 36px; box-sizing: border-box; padding: var(--spacing-2) calc(var(--spacing) * 2.5); border-radius: var(--radius-md); font-weight: 400; color: var(--foreground)">
+<span style="display: inline-flex; color: var(--foreground)"><dc-import name="Icon" icon="layers" size="20" hint-size="20px,20px"></dc-import></span>
+<span>Claim Multiple Locations</span>
+</div></sc-if>
+</sc-if>
+
+<sc-if value="{{m.locations}}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; align-items: center; gap: var(--spacing-2); margin: calc(var(--spacing) * -1) calc(var(--spacing) * -1) 0; padding: var(--spacing-3) var(--spacing-4); border-bottom: 1px solid var(--divider); color: var(--muted-foreground); cursor: text">
+<span style="display: inline-flex; flex: none"><dc-import name="Icon" icon="search" size="16" hint-size="16px,16px"></dc-import></span>
+<input type="text" placeholder="{{searchPlaceholder}}" value="{{searchValue}}" aria-label="Search locations" onInput="{{searchEv}}" class="text-sm" style="flex: 1; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; color: var(--foreground); font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400">
+</label>
+
+<sc-if value="{{showAll}}" hint-placeholder-val="{{ true }}">
+<div style="padding: var(--spacing-1) 0">
+<a href="console-home-all.dc.html" role="menuitemradio" aria-checked="{{allOn}}" onClick="{{pickAll}}" class="dd-item" style="display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; padding: var(--spacing-2) var(--spacing-3); border-radius: var(--radius-md); background: {{allBg}}; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0">
+<span class="text-sm" style="font-weight: 500; color: var(--foreground)">All locations</span>
+<span class="text-xs" style="color: var(--muted-foreground)">10 locations · Group view</span>
+</span>
+<sc-if value="{{allOn}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; color: var(--brand)"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import></span></sc-if>
+</a>
+</div>
+<div style="height: 1px; margin: 0 calc(var(--spacing-1) * -1); background: var(--divider)"></div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-5); max-height: 360px; overflow-y: auto; padding: var(--spacing-3) 0 var(--spacing-3)">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div class="dd-location-group" style="display: flex; flex-direction: column">
+<span style="display: flex; padding: 0 var(--spacing-3) var(--spacing-1)"><span class="text-xs" style="display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--emphasis-foreground)">{{g.state}}·{{g.count}}</span></span>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1)">
+<sc-for list="{{g.items}}" as="l" hint-placeholder-count="2">
+<a href="{{l.href}}" onClick="{{l.pick}}" role="menuitemradio" aria-checked="{{l.on}}" class="dd-item" style="display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; padding: var(--spacing-2) var(--spacing-3); border-radius: var(--radius-md); background: {{l.bg}}; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0"><span class="text-sm dd-location-name" title="{{l.name}}" style="color: var(--foreground); font-weight: 500"><sc-for list="{{l.nameParts}}" as="t" hint-placeholder-count="1"><sc-if value="{{t.hit}}" hint-placeholder-val="{{ false }}"><span class="dd-hit">{{t.text}}</span></sc-if><sc-if value="{{t.plain}}" hint-placeholder-val="{{ true }}"><span>{{t.text}}</span></sc-if></sc-for></span>
+<span class="text-xs dd-location-meta" style="flex: 0 1 auto; font-weight: 400; color: {{l.cityFg}}"><sc-for list="{{l.cityParts}}" as="t" hint-placeholder-count="1"><sc-if value="{{t.hit}}" hint-placeholder-val="{{ false }}"><span class="dd-hit">{{t.text}}</span></sc-if><sc-if value="{{t.plain}}" hint-placeholder-val="{{ true }}"><span>{{t.text}}</span></sc-if></sc-for></span></span>
+<sc-if value="{{l.planBadge}}" hint-placeholder-val="{{ false }}"><span class="text-xs" style="font-size: 12px; line-height: 16px; height: 24px; box-sizing: border-box; flex: none; display: inline-flex; align-items: center; padding: 0 calc(var(--spacing) * 1.5); border-radius: var(--radius-sm); background: {{l.planBg}}; color: {{l.planFg}}; font-weight: 500; white-space: nowrap">{{l.planLabel}}</span></sc-if>
+<span style="display: inline-flex; flex: none; width: 16px; color: var(--brand)"><sc-if value="{{l.on}}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import></sc-if></span>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{noMatch}}" hint-placeholder-val="{{ false }}"><span class="text-sm" style="padding: var(--spacing-3) var(--spacing-3); color: var(--muted-foreground)">No locations match “{{q}}”</span></sc-if>
+</div>
+<sc-if value="{{showLocationActions}}" hint-placeholder-val="{{ true }}">
+<div style="height: 1px; margin: 0 calc(var(--spacing-1) * -1); background: var(--divider)"></div>
+<div style="display: flex; flex-direction: column; padding-top: var(--spacing-1)">
+<a role="menuitem" href="{{addLocationHref}}" class="text-sm dd-item" style="text-decoration: none; display: flex; align-items: center; gap: var(--spacing-2); min-height: 40px; box-sizing: border-box; padding: var(--spacing-2) var(--spacing-3); border-radius: var(--radius-md); font-weight: 500; color: var(--foreground); cursor: pointer">
+<span style="display: inline-flex"><dc-import name="Icon" icon="plus" size="20" hint-size="20px,20px"></dc-import></span>
+<span>Add Another Location</span>
+</a>
+<sc-if value="{{ownerMenu}}">
+<div role="menuitem" class="text-sm dd-item" style="display: flex; align-items: center; gap: var(--spacing-2); min-height: 40px; box-sizing: border-box; padding: var(--spacing-2) var(--spacing-3); border-radius: var(--radius-md); font-weight: 500; color: var(--foreground); cursor: pointer">
+<span style="display: inline-flex"><dc-import name="Icon" icon="layers" size="20" hint-size="20px,20px"></dc-import></span>
+<span>Claim Multiple Locations</span>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{m.account}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); padding: var(--spacing-2) calc(var(--spacing) * 2.5)">
+<span class="text-sm" style="font-weight: 600; color: var(--foreground)">{{acctName}}</span>
+<span class="text-xs" style="color: var(--muted-foreground)">{{acctEmail}}</span>
+</div>
+<div style="height: 1px; margin: var(--spacing-1) calc(var(--spacing-1) * -1); background: var(--divider)"></div>
+<sc-if value="{{ownerMenu}}"><a role="menuitem" href="{{teamHref}}" class="text-sm dm-team" style="display: flex; align-items: center; gap: calc(var(--spacing) * 2.5); min-height: 36px; box-sizing: border-box; padding: var(--spacing-2) calc(var(--spacing) * 2.5); border-radius: var(--radius-md); color: var(--foreground); text-decoration: none">
+<span style="display: inline-flex; color: var(--muted-foreground)"><dc-import name="Icon" icon="user-round" size="18" hint-size="18px,18px"></dc-import></span>
+<span>Team</span>
+</a></sc-if>
+<div role="menuitem" class="text-sm" style="display: flex; align-items: center; gap: calc(var(--spacing) * 2.5); min-height: 36px; box-sizing: border-box; padding: var(--spacing-2) calc(var(--spacing) * 2.5); border-radius: var(--radius-md); color: var(--foreground)">
+<span style="display: inline-flex; color: var(--muted-foreground)"><dc-import name="Icon" icon="log-out" size="18" hint-size="18px,18px"></dc-import></span>
+<span>Log out</span>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"staff":{"editor":"boolean","default":false},"initialSearch":{"editor":"text","default":""},"reviewExamples":{"editor":"boolean","default":false},"current":{"editor":"text","default":"all"},"menu":{"editor":"enum","options":["date-range","location","locations","account"],"default":"date-range"},"selected":{"editor":"enum","options":["Last 7 Days","Last 30 Days","Last 90 Days","Custom Range"],"default":"Last 30 Days"},"locked":{"editor":"boolean","default":false},"customOpen":{"editor":"boolean","default":false},"customError":{"editor":"text","default":""},"lockedHref":{"editor":"text","default":""},"phase2":{"editor":"boolean","default":false},"onPick":{"editor":null},"request":{"editor":null},"staffContext":{"editor":null},"$preview":{"width":240,"height":160}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const menu = this.props.menu ?? 'date-range';
+    const selected = this.props.selected ?? 'Last 30 Days';
+    const query = new URLSearchParams(window.location.search);
+    const staff = this.props.staff === true || this.props.staff === 'true' || query.get('role') === 'staff';
+    const teamParams = new URLSearchParams('revision=20261211-team-cell-padding14');
+    if (staff) teamParams.set('role', 'staff');
+    if (query.has('flow')) teamParams.set('flow', '');
+    const teamHref = 'p3-team.dc.html' + (teamParams.size ? '?' + teamParams.toString() : '');
+    const m = { daterange: menu === 'date-range', location: menu === 'location', locations: menu === 'locations', account: menu === 'account' };
+
+
+    let groups = [
+      { state: 'AZ', items: [['Sierra Pass · Flagstaff', 'Flagstaff, AZ', 'Basic'], ['Sierra Pass · Phoenix', 'Phoenix, AZ', 'Plus']] },
+      { state: 'CA', items: [['Fresno Truck Stop', 'Fresno, CA', 'Basic'], ['Kettleman Plaza', 'Kettleman City, CA', 'Trial'], ['Sierra Pass · Bakersfield', 'Bakersfield, CA', 'Payment failed'], ['Sierra Pass Travel Center', 'Lodi, CA', 'Plus']] },
+      { state: 'NV', items: [['Sierra Pass · Las Vegas', 'Las Vegas, NV', 'Canceled'], ['Sierra Pass · Reno', 'Reno, NV', 'Basic']] },
+      { state: 'TX', items: [['Sierra Pass · Dallas', 'Dallas, TX', 'Plus'], ['Sierra Pass · El Paso', 'El Paso, TX', 'Basic']] },
+    ];
+    if (this.props.reviewExamples === true || this.props.reviewExamples === 'true') groups.push({ state: 'LA', items: [['SS Truck, LLC', 'Baton Rouge, LA', '', 'In review'], ['Delta Truck Service', 'Shreveport, LA', '', 'Not approved']] });
+
+    const result = this.props.request;
+    const staffContext = this.props.staffContext || '';
+    const example = new URLSearchParams(staffContext.slice(1));
+    const approved = new Set();
+    const waiting = new Set();
+    const declined = new Set();
+    if (staff && m.locations) {
+      const catalog = new Map(groups.flatMap(g => g.items.map(([name, city, plan]) => [name, {city, plan}])));
+      const cities = new Map();
+      if (query.has('flow')) {
+        let team = {}, request;
+        try {
+          team = JSON.parse(localStorage.getItem('p3team') || '{}') || {};
+          request = JSON.parse(localStorage.getItem('p3flow') || 'null');
+        } catch (_) {}
+        const id = query.get('invite') || 'maria-l';
+        const member = team.added?.find(m => m.id === id);
+        const ids = team.assignedLocations?.[id] ?? (member?.status === 'Active' ? member.locations : []) ?? [];
+        const revoked = team.revokedLocations?.[id] || [];
+        if (!team.removed?.[id] && !team.left) {
+          for (const loc of ids) {
+            const name = team.locationNames?.[loc];
+            if (name && !revoked.includes(loc)) approved.add(name);
+          }
+          if (id === 'maria-l' && request) {
+            const name = request.locationName || 'Sierra Pass Travel Center';
+            if (request.city) cities.set(name, request.city);
+            if (request.status === 'approved' && !revoked.some(loc => team.locationNames?.[loc] === name)) approved.add(name);
+            if (request.status === 'pending' && !approved.has(name)) waiting.add(name);
+            if (request.status === 'declined' && !approved.has(name)) declined.add(name);
+          }
+        }
+      } else {
+        if (!result || result.acct === 'staff') {
+          approved.add('Sierra Pass Travel Center');
+          approved.add('Sierra Pass · Flagstaff');
+        }
+        waiting.add('Sierra Pass · Phoenix');
+        waiting.add('Fresno Truck Stop');
+
+        const setOutcome = (name, status) => {
+          if (!name) return;
+          const target = {approved, pending: waiting, declined}[status];
+          for (const group of [approved, waiting, declined]) {
+            if (group === target) group.add(name);
+            else group.delete(name);
+          }
+        };
+        setOutcome(example.get('requestName'), example.get('requestStatus'));
+        if (result) setOutcome(result.name, result.status);
+      }
+      if (result?.city) cities.set(result.name, result.city);
+
+      const byState = new Map();
+      for (const name of [...approved, ...waiting, ...declined]) {
+        const item = catalog.get(name);
+        const city = cities.get(name) || item?.city || '';
+        const state = city.match(/,\s*([A-Z]{2})(?:\s+\d{5}(?:-\d{4})?)?\s*$/)?.[1] || 'Other';
+        const plan = approved.has(name) ? item?.plan || 'Basic' : null;
+        if (!byState.has(state)) byState.set(state, []);
+        const detail = waiting.has(name) ? 'Access Request Pending' : declined.has(name) ? 'Not approved' : '';
+        byState.get(state).push([name, city, plan, detail]);
+      }
+      groups = Array.from(byState, ([state, items]) => ({
+        state, items: items.sort(([a], [b]) => a.localeCompare(b))
+      })).sort((a, b) => a.state === 'Other' ? 1 : b.state === 'Other' ? -1 : a.state.localeCompare(b.state));
+    }
+    const demo = this.props.reviewExamples === true || this.props.reviewExamples === 'true';
+    let savedLocation = null;
+    if (!demo) { try { savedLocation = window.sessionStorage.getItem(staff ? 'tp-staff-location' : 'tp-current-location'); } catch (_) {} }
+    const invited = staff && window.inviteResult?.state === 'accepted' ? window.inviteResult.name : null;
+    const cur = result?.name ?? this.state?.currentLocation ?? invited ?? savedLocation ?? this.props.current ?? 'all';
+
+    const staffHref = (name, city) => {
+      if (approved.has(name)) return 'console-home-merge.dc.html?role=staff' + staffContext;
+      if (query.has('flow')) return 'p3-staff-request-status.dc.html?' + staffContext.slice(1);
+      const params = new URLSearchParams({status: declined.has(name) ? 'declined' : 'pending',
+        name, city, acct: approved.size ? 'staff' : 'new'});
+      return 'p3-staff-request-status.dc.html?' + params + staffContext;
+    };
+    const p2 = this.props.phase2 === true || this.props.phase2 === 'true';
+    const PLAN_TONE = { Basic: ['color-mix(in srgb, var(--muted) 95%, var(--muted-foreground))', 'var(--emphasis-foreground)'], Trial: ['var(--info-muted)', 'var(--info)'], Plus: ['var(--brand)', 'var(--brand-foreground)'], 'Payment failed': ['var(--destructive-muted)', 'var(--destructive)'], Canceled: ['var(--warning-callout)', 'var(--warning)'] };
+    const searchValue = (this.state || {}).q ?? this.props.initialSearch ?? '';
+    const q = searchValue.trim().toLowerCase();
+
+    const parts = (txt) => {
+      if (!q) return [{ text: txt, hit: false, plain: true }];
+      const out = []; const low = txt.toLowerCase(); let i = 0;
+      for (let j = low.indexOf(q); j !== -1; j = low.indexOf(q, i)) {
+        if (j > i) out.push({ text: txt.slice(i, j), hit: false, plain: true });
+        out.push({ text: txt.slice(j, j + q.length), hit: true, plain: false }); i = j + q.length;
+      }
+      if (i < txt.length) out.push({ text: txt.slice(i), hit: false, plain: true });
+      return out;
+    };
+
+    const shown = groups.map((g) => ({ state: g.state, items: g.items.filter(([name, city, , status]) =>
+      !q || name.toLowerCase().includes(q) || (status || city).toLowerCase().includes(q) ||
+      (waiting.has(name) && city.toLowerCase().includes(q))) }))
+      .filter((g) => g.items.length)
+      .map((g) => ({ state: g.state, count: g.items.length, items: g.items.map(([name, city, plan, status]) => {
+        const review = waiting.has(name) || status === 'In review' || status === 'Access transfer in review';
+        const tone = PLAN_TONE[plan] || PLAN_TONE.Basic;
+        return {
+          name, nameParts: parts(name), cityParts: parts(status || city),
+          cityFg: review ? 'var(--warning-icon)' : status === 'Not approved' ? 'var(--destructive)' : 'var(--muted-foreground)',
+          on: name === cur, bg: name === cur ? 'color-mix(in srgb, var(--accent) 75%, var(--background))' : 'transparent',
+          planBadge: (staff || p2) && !!plan && !status,
+          planLabel: (plan || '').replace(/\b[a-z]/g, letter => letter.toUpperCase()),
+          planBg: tone[0], planFg: tone[1],
+          href: staff ? staffHref(name, city) : p2 ? 'console-home-merge.dc.html' : 'console-home.dc.html',
+          pick: (event) => {
+            if (demo || name === cur) event.preventDefault();
+            if (staff && !approved.has(name)) {
+              this.props.onPick?.(name);
+              return;
+            }
+            this.setState({ currentLocation: name });
+            if (!demo) {
+              try {
+                window.sessionStorage.setItem(staff ? 'tp-staff-location' : 'tp-current-location', name);
+                if (staff) window.sessionStorage.setItem('tp-staff-city', city);
+              } catch (_) {}
+            }
+            if (typeof this.props.onPick === 'function') this.props.onPick(name);
+          },
+        };
+      }) }));
+
+    const locked = this.props.locked === true || this.props.locked === 'true';
+
+
+
+
+    const st0 = this.state || {};
+    const DAY = 86400000, lo = new Date(2025, 8, 24).getTime(), hi = new Date(2026, 8, 23).getTime();
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const fmt = (t, yr) => { const d = new Date(t); return MON[d.getMonth()] + ' ' + d.getDate() + (yr ? ', ' + d.getFullYear() : ''); };
+    const rangeLabel = (s, e) => fmt(s, new Date(s).getFullYear() !== new Date(e).getFullYear()) + ' \u2013 ' + fmt(e, true);
+    const parsed = (() => { const m = /^([A-Z][a-z]{2}) (\d{1,2})(?:, (\d{4}))? \u2013 ([A-Z][a-z]{2}) (\d{1,2}), (\d{4})$/.exec(String(selected));
+      if (!m) return null; const s = new Date(+(m[3] || m[6]), MON.indexOf(m[1]), +m[2]).getTime(), e = new Date(+m[6], MON.indexOf(m[4]), +m[5]).getTime(); return (s <= e) ? [s, e] : null; })();
+    const customOn = !locked && (st0.custom ?? !!parsed);
+    const cS = st0.cS !== undefined ? st0.cS : (parsed ? parsed[0] : null);
+    const cE = st0.cE !== undefined ? st0.cE : (parsed ? parsed[1] : null);
+    const calOpen = customOn && (st0.cal ?? (!!parsed && (this.props.customOpen === true || this.props.customOpen === 'true')));
+    const pickingEnd = !!cS && !cE;
+    const maxEnd = pickingEnd ? Math.min(hi, cS + 89 * DAY) : hi;
+    const hv = pickingEnd && st0.hv && st0.hv > cS && st0.hv <= maxEnd ? st0.hv : null;
+    const rE = cE || hv; // the end drawn: picked, or previewed under the pointer
+
+    const hiM = 2026 * 12 + 8, loM = 2025 * 12 + 8;
+    const baseM = cS ? new Date(cS).getFullYear() * 12 + new Date(cS).getMonth() : hiM - 1;
+    const leftM = Math.max(loM, Math.min(hiM - 1, st0.vM ?? baseM));
+    const finish = (s, e) => { this.setState({ cE: e, hv: null }); const l = rangeLabel(s, e);
+
+      setTimeout(() => { if (typeof this.props.onPick === 'function') this.props.onPick(l); }, 450); };
+    const monthOf = (idx) => {
+      const y = Math.floor(idx / 12), mth = idx % 12, lead = new Date(y, mth, 1).getDay(), nDays = new Date(y, mth + 1, 0).getDate(), days = [];
+      for (let k = 0; k < lead; k++) days.push({ blank: true, real: false });
+      for (let n = 1; n <= nDays; n++) {
+        const t = new Date(y, mth, n).getTime(), dow = (lead + n - 1) % 7;
+        const dis = t < lo || t > maxEnd;
+        const isS = cS === t, isE = rE === t && rE !== cS, end = isS || (cE === t);
+        const inBand = cS && rE && rE > cS && t >= cS && t <= rE;
+        days.push({ blank: false, real: true, n, dis, aria: fmt(t, true), pressed: end ? 'true' : 'false',
+          bg: end ? 'var(--brand)' : 'transparent', fg: end ? 'var(--primary-foreground)' : dis ? 'var(--disabled-foreground)' : 'var(--foreground)',
+          weight: end ? 600 : 400, cursor: dis ? 'not-allowed' : 'pointer', band: inBand ? 'var(--brand-muted)' : 'transparent',
+
+          bandRadius: ((isS || dow === 0 || n === 1) ? 'var(--radius-md)' : '0') + ' ' + ((isE || dow === 6 || n === nDays) ? 'var(--radius-md) var(--radius-md)' : '0 0') + ' ' + ((isS || dow === 0 || n === 1) ? 'var(--radius-md)' : '0'),
+          hover: () => { if (pickingEnd && st0.hv !== t) this.setState({ hv: t }); },
+          pick: () => {
+            if (dis) return;
+            if (!cS || cE || t < cS) { this.setState({ cS: t, cE: null, hv: null }); return; }
+            finish(cS, t);
+          } });
+      }
+      return { label: MONL[mth] + ' ' + y, days };
+    };
+    const prevDis = leftM <= loM, nextDis = leftM + 1 >= hiM;
+    const months = [monthOf(leftM), monthOf(leftM + 1)].map((mo, i) => ({ ...mo, hasPrev: i === 0, noPrev: i !== 0, hasNext: i === 1, noNext: i !== 1 }));
+
+    const lockedHref = this.props.lockedHref || '';
+    const ranges = ['Last 7 Days', 'Last 30 Days', 'Last 90 Days', 'Custom Range']
+      .map((l) => {
+        const lk = locked && l !== 'Last 7 Days';
+        const on = l === 'Custom Range' ? customOn : (l === selected && !customOn);
+        return { label: l, selected: on, plain: !on, locked: lk, fg: lk ? 'var(--disabled-foreground)' : 'var(--popover-foreground)', cursor: lk ? (lockedHref ? 'pointer' : 'not-allowed') : 'pointer',
+          pick: () => {
+            if (lk) { if (lockedHref && typeof window !== 'undefined') window.location.href = lockedHref; return; }
+            if (l === 'Custom Range') { this.setState({ custom: true, cal: true }); return; }
+            this.setState({ custom: false, cal: false });
+            if (typeof this.props.onPick === 'function') this.props.onPick(l);
+          } };
+      });
+
+    const line = 'inset 0 -2px 0 var(--brand)';
+    const locationCount = groups.reduce((n, g) => n + g.items.length, 0);
+    return { searchValue, menuClass: menu === 'locations' ? 'dd-locations' : '', pickAll: () => { try { window.sessionStorage.removeItem('tp-current-location'); } catch (_) {} }, searchPlaceholder: 'Search ' + locationCount + (locationCount === 1 ? ' location' : ' locations'), customOn, calOpen, calAria: calOpen ? 'true' : 'false', months, weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+      startText: cS ? fmt(cS, true) : 'Start date', endText: cE ? fmt(cE, true) : 'End date', fieldAria: 'Date range: ' + (cS ? fmt(cS, true) : 'start date') + ' to ' + (cE ? fmt(cE, true) : 'end date'),
+      startFg: cS ? 'var(--foreground)' : 'var(--placeholder-foreground)', endFg: cE ? 'var(--foreground)' : 'var(--placeholder-foreground)',
+
+      startLine: 'none', endLine: 'none', // 2026-11-24 v5: no underline in the field
+      fieldBorder: calOpen ? 'var(--ring)' : 'var(--input)', fieldRing: calOpen ? '0 0 0 3px color-mix(in srgb, var(--ring) 25%, transparent)' : 'none',
+      toggleCal: () => this.setState({ cal: !calOpen }), unhover: () => { if (st0.hv) this.setState({ hv: null }); },
+      prevDis, nextDis, prevFg: prevDis ? 'var(--disabled-foreground)' : 'var(--foreground)', nextFg: nextDis ? 'var(--disabled-foreground)' : 'var(--foreground)',
+      prevCur: prevDis ? 'not-allowed' : 'pointer', nextCur: nextDis ? 'not-allowed' : 'pointer', prevMonth: () => { if (!prevDis) this.setState({ vM: leftM - 1 }); }, nextMonth: () => { if (!nextDis) this.setState({ vM: leftM + 1 }); },
+      teamHref, ownerMenu: !staff, addLocationHref: 'p1-find-business.dc.html?state=typing&acct=' + (staff ? 'staff' : 'owner'), acctName: staff ? 'Maria Lopez' : 'Maria Garcia',
+      acctEmail: staff ? 'maria.lopez@sierrapass.com' : 'maria@sierrapass.com',
+      m, ranges, locked, showLocationActions: !q && (!staff || approved.size > 0), showAll: !staff && !q && !p2, groups: shown, noMatch: !!q && !shown.length, q: searchValue, search: (v) => this.setState({ q: v }), searchEv: (e) => this.setState({ q: (e && e.target ? e.target.value : '') }), allOn: cur === 'all', allBg: cur === 'all' ? 'color-mix(in srgb, var(--accent) 75%, var(--background))' : 'transparent', width: menu === 'account' ? '240px' : menu === 'location' ? '228px' : menu === 'locations' ? '340px' : menu === 'date-range' ? '300px' : 'auto' };
+  }
+}
+</script>
+</body>
+</html>

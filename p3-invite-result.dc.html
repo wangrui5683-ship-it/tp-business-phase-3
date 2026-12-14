@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><title>Invitation result dialog</title>
+<script src="_runtime/react.js"></script><script src="_runtime/react-dom.js"></script><script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css"></head>
+<body><x-dc>
+<helmet><style>
+body:has(.invite-result[open]) { overflow: hidden; }
+.invite-result {
+  box-sizing: border-box; width: 420px; max-width: calc(100vw - 2 * var(--spacing-4));
+  max-height: calc(100dvh - 2 * var(--spacing-4)); margin: auto; padding: var(--spacing-8) var(--spacing-6);
+  border: 0; border-radius: var(--radius-2xl); box-shadow: var(--shadow-2xl);
+  color: var(--foreground); font-family: var(--font-sans); text-align: center;
+  background: linear-gradient(to bottom, var(--brand-muted), var(--background) 48%);
+}
+.invite-result::backdrop { background: var(--overlay); }
+.invite-result.warning { background: linear-gradient(to bottom, var(--warning-muted), var(--background) 48%); }
+.invite-result .invite-art { display: block; margin: 0 auto var(--spacing-4); width: var(--spacing-20); height: var(--spacing-20); }
+.invite-result h2 { margin: 0; font-weight: 600; text-wrap: balance; outline: none; }
+.invite-result p { margin: var(--spacing-2) 0 0; color: var(--muted-foreground); line-height: 1.5; overflow-wrap: anywhere; }
+.invite-result strong { font-weight: 600; color: var(--foreground); }
+.invite-result .invite-action { max-width: 100%; width: 192px; margin: var(--spacing-6) auto 0; }
+@media (max-width: 30rem) { .invite-result { padding: var(--spacing-6); } }
+</style></helmet>
+<dialog class="{{dialogClass}}" aria-labelledby="invite-title" aria-describedby="invite-description" onClick="{{backdrop}}">
+<dc-import name="StaffDialogClose" on-close="{{dismiss}}" floating="{{ true }}" hint-size="36px,36px"></dc-import>
+<img class="invite-art" src="{{art}}" alt="" width="80" height="80">
+<h2 id="invite-title" tabindex="-1" class="text-xl">{{title}}</h2>
+<div id="invite-description" class="text-sm">
+<sc-if value="{{success}}">
+<p>You now have staff access to<br><strong>{{name}}</strong>{{citySuffix}}.</p>
+<p>You can start managing this location from your dashboard.</p>
+</sc-if>
+<sc-if value="{{warning}}">
+<p>{{reason}}</p>
+<p>{{next}}</p>
+</sc-if>
+</div>
+<div class="invite-action"><dc-import name="Button" label="Got It" href="#" size="lg" full-width="{{ true }}" on-press="{{dismiss}}" hint-size="100%,40px"></dc-import></div>
+</dialog>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"result":{"editor":null},"$preview":{"width":560,"height":420}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.dialog = document.querySelector('dialog.invite-result');
+    this.dialog.showModal();
+    this.dialog.querySelector('h2').focus({preventScroll:true});
+  }
+  componentWillUnmount() { this.dialog?.close(); }
+  renderVals() {
+    const {state, name, city} = this.props.result || {};
+    const success = state === 'accepted';
+    const unavailable = state === 'unavailable';
+    const dismiss = e => { e.preventDefault(); this.dialog.close(); };
+    return {
+      name, citySuffix: city ? ' in ' + city : '', success, warning: !success,
+      dialogClass: success ? 'invite-result' : 'invite-result warning',
+      art: success ? 'assets/1ba397bf5fda6dbe406d6f275effbf91.svg' : 'assets/f73d098efb63b402ef92469263a1c374.svg',
+      title: success ? 'Invitation accepted!' : unavailable ? 'Invitation unavailable' : 'Can’t accept invitation',
+      reason: unavailable ? 'This invitation has expired or is no longer available.' : 'This account owns a location or has an ownership claim under review, so it can’t join as staff.',
+      next: unavailable ? 'Ask the owner to send you a new invitation.' : 'Ask the owner to send the invitation to a different email address.',
+      dismiss, backdrop: e => {
+        if (e.target !== this.dialog) return;
+        const r = this.dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dismiss(e);
+      },
+    };
+  }
+}
+</script></body></html>

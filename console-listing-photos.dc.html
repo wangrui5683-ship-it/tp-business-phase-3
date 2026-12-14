@@ -1,0 +1,737 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Listing · photos</title>
+
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0}
+a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
+
+
+@container lpage (width < 48rem){
+.lp-side{display:none!important}
+.lp-main{padding-left:var(--spacing-4)!important;padding-right:var(--spacing-4)!important}
+.lp-grid{grid-template-columns:minmax(0,1fr)!important;row-gap:var(--spacing-4)}
+.lp-vtabs{display:none!important}
+.lp-htabs{display:block!important;overflow-x:auto;scrollbar-width:none}
+.lp-form{margin-left:0!important}
+.lp-form > *{border-radius:var(--radius-lg)!important}
+.lp-preview{margin:0!important;border-radius:var(--radius-lg)!important;display:flex;flex-direction:column;align-items:center}
+.lp-preview > h2,.lp-preview > p{align-self:stretch}
+.lp-cols-2{grid-template-columns:minmax(0,1fr)!important}
+.lp-cols-4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+
+.lp-root h1,.lp-root h2,.lp-root h3,.lp-root h4{text-wrap:balance}
+.lp-root p{text-wrap:pretty}
+.lp-root input,.lp-root table,.lp-num{font-variant-numeric:tabular-nums}
+.lp-root .lp-form p,.lp-root .lp-form span,.lp-root .lp-form b{overflow-wrap:anywhere}
+.lp-savebar{display:none}
+@container lpage (width < 48rem){
+.lp-savebar{display:block;position:sticky;bottom:0;z-index:20;margin:var(--spacing-4) calc(var(--spacing-4) * -1) 0;padding:var(--spacing-3) var(--spacing-4) calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px));border-top:1px solid var(--divider);background:var(--background)}
+.lp-head-wrap{flex-wrap:wrap;row-gap:var(--spacing-2)}
+}
+
+
+.hm-top{position:sticky;top:0;z-index:50}
+.hm-side{position:relative;z-index:40}
+@container lpage (width >= 48rem){
+.hm-side{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;flex:none}
+.hm-side > *{height:100%}
+.hm-side aside{min-height:0!important;height:100%!important}
+}
+
+
+.lp-form{margin-left:0!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;gap:var(--spacing-4)}
+.lp-form > *:not(.lp-foot){box-sizing:border-box;background:var(--card);border:1px solid var(--border)!important;border-radius:var(--radius-xl)!important;padding:var(--spacing-6)!important}
+.lp-form > section > h2,.lp-form > section h2.text-base{font-size:var(--text-lg)!important;letter-spacing:-0.01em}
+.lp-form h3,.lp-form h4{font-size:var(--text-sm)!important;font-weight:500!important;color:var(--muted-foreground)!important}
+.lp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-3);padding:var(--spacing-1) 0 var(--spacing-6)}
+.lp-preview{background:var(--card)!important;border:1px solid var(--border)!important;border-radius:var(--radius-xl)!important;margin:0!important}
+@container lpage (width >= 48rem){
+.lp-grid{grid-template-columns:minmax(0,1fr) 400px!important;column-gap:var(--spacing-6);row-gap:var(--spacing-4);align-items:start!important}
+.lp-nav{grid-column:1 / -1;position:static!important}
+.lp-vtabs{display:none!important}
+.lp-htabs{display:block!important}
+.lp-preview{position:sticky;top:calc(56px + var(--spacing-4))}
+.lp-savebar{display:none}
+}
+@container lpage (width < 48rem){.lp-foot{display:none}}
+
+
+.lp-form > *:not(.lp-foot){background:transparent!important;border:0!important;border-bottom:1px solid var(--divider)!important;border-radius:0!important;padding:var(--spacing-7) 0!important}
+.lp-form > *:nth-last-child(2){border-bottom:0!important}
+.lp-foot{padding:var(--spacing-5) 0 0!important;border-top:1px solid var(--divider)}
+.lp-preview{background:transparent!important;border:0!important;padding-top:var(--spacing-2)!important}
+.lp-cols-4{display:flex!important;flex-wrap:wrap;gap:var(--spacing-3) var(--spacing-6)!important}
+.lp-cols-4 > *{flex:0 0 auto!important;width:auto!important}
+.lp-counts{display:grid!important;grid-template-columns:repeat(auto-fill, 132px)!important;align-items:end;gap:var(--spacing-3)!important}
+
+@container lpage (width >= 48rem){
+.lp-grid{grid-template-columns:minmax(0,1fr) 500px!important;column-gap:var(--spacing-6)!important}
+.lp-frame{display:grid;grid-template-columns:280px minmax(0,1fr);min-width:0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-2xl);overflow:clip}
+.lp-nav{grid-column:auto!important;position:static!important;padding:var(--spacing-3) var(--spacing-6);border-right:1px solid var(--divider)}
+.lp-vtabs{display:block!important}
+.lp-htabs{display:none!important}
+.lp-form{padding:0 var(--spacing-6) var(--spacing-6)!important;min-width:0}
+.lp-head-wrap{flex-wrap:wrap;row-gap:var(--spacing-2)}
+}
+@container lpage (width < 48rem){
+.lp-frame{display:contents}
+.lp-form{background:var(--card)!important;border:1px solid var(--border)!important;border-radius:var(--radius-xl)!important;padding:0 var(--spacing-4) var(--spacing-4)!important}
+}
+
+
+@container lpage (width >= 48rem){
+.lp-nav{align-self:stretch!important;position:relative!important;top:auto!important;padding-top:calc(var(--spacing-8) - 6px)!important}
+.lp-vtabs{position:sticky;top:calc(56px + var(--spacing-4))}
+}
+
+.lp-form{gap:0!important}
+.lp-form > *:not(.lp-foot){padding:var(--spacing-8) 0!important;border-bottom:1px solid var(--divider)!important}
+.lp-form > *:last-child{border-bottom:0!important}
+.lp-form > section > :first-child,.lp-form > div > :first-child{margin-top:0!important}
+.lp-form > section > :last-child,.lp-form > div > :last-child{margin-bottom:0!important}
+.lp-cols-4{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:var(--spacing-3) var(--spacing-4)!important}
+.lp-cols-4 > *{width:auto!important;min-width:0}
+.lp-preview > h2,.lp-preview > p{box-sizing:border-box;width:335px;max-width:100%;margin-left:auto!important;margin-right:auto!important}
+
+.bd-panel > *{padding:var(--spacing-6) 0;border-top:1px solid var(--divider)}
+.bd-panel > *:first-child{border-top:0}
+.bd-panel > sc-if,.bd-panel > sc-if > *{display:contents}
+.lp-form h4.bd-step{display:flex;align-items:center;gap:var(--spacing-2);margin-bottom:var(--spacing-2)!important;font-size:var(--text-base)!important;font-weight:600!important;color:var(--foreground)!important}
+.bd-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:var(--radius-full);background:var(--muted);color:var(--foreground);font-size:var(--text-xs);font-weight:600}
+.bd-panel .lp-cols-2{gap:var(--spacing-5) var(--spacing-4)!important}
+
+.lp-danger a,.lp-danger button{color:var(--destructive)!important}
+
+
+
+.lp-cap{display:none}
+@container lpage (width >= 48rem){
+.lp-frame{overflow:visible!important}
+.lp-nav{grid-row:1!important;grid-column:1!important}
+.lp-form{grid-row:1!important;grid-column:2!important}
+.lp-cap{display:block;grid-row:1;grid-column:1 / -1;position:sticky;top:56px;z-index:30;height:calc(var(--spacing-5) + 16px);margin:calc(var(--spacing-5) * -1 - 1px) -1px calc(var(--spacing-5) * -1 - 16px);pointer-events:none;background:var(--canvas)}
+.lp-cap > span{position:absolute;left:0;right:0;top:var(--spacing-5);height:16px;box-sizing:border-box;border:1px solid var(--border);border-bottom:0;border-radius:var(--radius-2xl) var(--radius-2xl) 0 0;background:var(--card)}
+.lp-vtabs{top:calc(56px + var(--spacing-5) + 26px)!important}
+.lp-preview{top:calc(56px + var(--spacing-5))!important}
+}
+
+@container lpage (width >= 48rem){.lp-grid{grid-template-columns:minmax(0,1fr) 650px!important}}
+
+.lp-seg{display:none}
+.lp-segnav .lp-nav{display:none!important}
+.lp-segnav .lp-form > .lp-seg{display:block;padding:var(--spacing-6) 0 0!important;border-bottom:0!important;overflow-x:auto;scrollbar-width:none}
+@container lpage (width >= 48rem){
+.lp-segnav .lp-frame{grid-template-columns:minmax(min-content,1fr)!important;min-width:min-content}
+.lp-segnav .lp-form{grid-column:1 / -1!important;min-width:min-content!important}
+.lp-segnav .lp-grid{grid-template-columns:minmax(min-content,1fr) minmax(335px,650px)!important;column-gap:var(--spacing-6)!important}
+.lp-segnav .lp-form > .lp-seg{overflow-x:visible!important}
+}
+
+@container lpage (width >= 48rem){
+.lp-segnav .lp-main{padding:var(--spacing-8)!important}
+}
+.lp-segnav .lp-main > div:first-child{padding-bottom:var(--spacing-6)!important;margin-bottom:var(--spacing-6)!important}
+.lp-segnav .lp-form > section{padding-top:calc(var(--spacing) * 10)!important;padding-bottom:calc(var(--spacing) * 10)!important}
+.lp-segnav .lp-form > .lp-seg + section{padding-top:var(--spacing-6)!important}
+.lp-segnav .lp-form > section > div:first-child{margin-bottom:var(--spacing-4)!important}
+.lp-segnav .lp-form > section > div:first-child + div[style*="margin-top"]{margin-top:0!important}
+.lp-segnav .lp-form h2{font-size:var(--text-lg)!important;line-height:var(--text-lg--line-height)!important;font-weight:600!important;letter-spacing:-0.01em;margin:0!important}
+.lp-segnav .lp-form > section > div:first-child p{font-size:var(--text-sm)!important;line-height:20px!important;margin:0!important;color:var(--muted-foreground)!important}
+.lp-segnav .lp-form section h3.text-sm{font-size:var(--text-sm)!important;line-height:20px!important;font-weight:500!important;color:var(--muted-foreground)!important;margin:var(--spacing-6) 0 var(--spacing-3)!important}
+.lp-segnav .lp-form > section > div:first-child + h3,.lp-segnav .lp-form section [style*="justify-content: space-between"] > h3{margin-top:var(--spacing-2)!important}
+.lp-segnav .lp-form section [style*="justify-content: space-between"] > h3{margin:0!important}
+.lp-segnav .lp-form [style*="gap: calc(var(--spacing) * 3.5)"]{gap:var(--spacing-4)!important}
+.lp-segnav .lp-upsell{margin-bottom:var(--spacing-4)!important}
+.lp-segnav .lp-hrow{gap:var(--spacing-3)!important;padding:var(--spacing-1) 0!important}
+.lp-segnav .lp-form [style*="padding: calc(var(--spacing-2) + 6px) 0"]{padding-top:var(--spacing-3)!important;padding-bottom:var(--spacing-3)!important}
+.lp-segnav .lp-preview{padding-top:var(--spacing-6)!important}
+.lp-segnav .lp-preview > h2{font-size:var(--text-lg)!important;line-height:var(--text-lg--line-height)!important;letter-spacing:-0.01em}
+.lp-segnav .lp-preview > p{font-size:var(--text-sm)!important;line-height:20px!important;margin-top:var(--spacing-1)!important;margin-bottom:0!important}
+.lp-segnav .lp-preview > div{margin-top:var(--spacing-6)!important}
+
+
+.lp-segnav .lp-form > .lp-seg{position:sticky;top:56px;z-index:25;background:var(--card)!important;margin:0 calc(var(--spacing-6) * -1)!important;padding:var(--spacing-6)!important}
+@container lpage (width < 48rem){.lp-segnav .lp-form > .lp-seg{margin:0 calc(var(--spacing-4) * -1)!important;padding:var(--spacing-4)!important}}
+@container lpage (width >= 48rem){.lp-segnav .lp-form > .lp-seg{top:calc(56px + var(--spacing-5))}}
+.lp-segnav .lp-form > .lp-seg + section{padding-top:0!important}
+
+.lp-upsell{background:linear-gradient(100deg, var(--info-muted) 0%, var(--brand-muted) 100%)!important}
+</style>
+<style>.lp-segnav .lp-form > section:last-child{padding-bottom:0!important}
+
+.lp-drop:hover{border-color:var(--brand)!important;background:var(--brand-muted)!important}
+
+
+.lp-ph-badge{position:absolute;left:0;bottom:0;display:inline-flex;align-items:center;height:var(--spacing-5);padding:0 var(--spacing-2);border-radius:0 var(--radius-lg) 0 0;background:var(--brand);color:var(--brand-foreground);font-size:var(--text-2xs);font-weight:600;line-height:1}
+
+.lp-ph{isolation:isolate;clip-path:inset(0 round var(--radius-lg))}
+.lp-ph::after{content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px var(--border)}
+.lp-ph-set{position:absolute;left:0;right:0;bottom:0;height:28px;padding:0;border:0;background:color-mix(in srgb,var(--background) 95%,transparent);color:var(--brand);font-family:var(--font-sans);font-size:var(--text-2xs);font-weight:600;cursor:pointer;opacity:0;transition:opacity .15s}
+.lp-ph:hover .lp-ph-set,.lp-ph-set:focus-visible{opacity:1}
+.lp-ph-set:hover{background:color-mix(in srgb,var(--background) 95%,transparent)}
+.lp-ph-set:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+@media (hover: none){.lp-ph-set{opacity:1}}
+
+.bn-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:var(--spacing-2);color:var(--muted-foreground);font-weight:500;background:linear-gradient(100deg, var(--muted) 30%, var(--canvas) 50%, var(--muted) 70%);background-size:200% 100%;animation:bnSweep 1.6s linear infinite}
+.bn-spin{width:16px;height:16px;flex:none;box-sizing:border-box;border:2px solid var(--border);border-top-color:var(--brand);border-radius:var(--radius-full);animation:bnSpin .8s linear infinite}
+@keyframes bnSweep{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes bnSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.bn-loading,.bn-spin{animation:none}}
+.bn-opt:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.bn-glass{border:1px solid color-mix(in srgb, var(--background) 85%, transparent);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--background) 55%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow-md)}
+@container lpage (width < 48rem){.bn-row{grid-template-columns:minmax(0,1fr)!important}}
+@container lpage (width < 48rem){.lp-food{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+.bn-mode{align-items:stretch}.bn-mode > *{display:flex}.bn-mode label{height:100%}.bn-mode label .text-sm{font-weight:600!important}
+
+.bnc-form{opacity:0;animation:bncForm 10s infinite both}
+.bnc-t1{max-width:27ch;animation:bncT1 10s steps(27,end) infinite both}
+.bnc-t2{max-width:41ch;animation:bncT2 10s steps(41,end) infinite both}
+.bnc-meta{animation:bncMeta 10s infinite both}
+.bnc-btn{animation:bncBtn 10s infinite both}
+.bnc-grid{animation:bncGrid 10s infinite both}
+.bnc-sk *{stroke-dasharray:1;stroke-dashoffset:0;animation:bncDraw 10s infinite both}
+.bnc-img{animation:bncImg 10s infinite both}
+.bnc-c.dim{opacity:.45;animation:bncDim 10s infinite both}
+.bnc-ring{animation:bncRing 10s infinite both}
+.bnc-c:nth-child(2) .bnc-sk *,.bnc-c:nth-child(2) .bnc-img{animation-delay:.2s}
+.bnc-c:nth-child(3) .bnc-sk *,.bnc-c:nth-child(3) .bnc-img{animation-delay:.4s}
+.bnc-c:nth-child(4) .bnc-sk *,.bnc-c:nth-child(4) .bnc-img{animation-delay:.6s}
+@keyframes bncForm{0%{opacity:0;transform:translateY(6px)}4%,32%{opacity:1;transform:none}37%,100%{opacity:0;transform:scale(.96)}}
+@keyframes bncT1{0%,5%{max-width:0}14%,100%{max-width:27ch}}
+@keyframes bncT2{0%,15%{max-width:0}22%,100%{max-width:41ch}}
+@keyframes bncMeta{0%,23%{opacity:0;transform:translateY(4px)}27%,100%{opacity:1;transform:none}}
+@keyframes bncBtn{0%,28%{transform:none;box-shadow:0 0 0 0 transparent}30%{transform:scale(.92);box-shadow:0 0 0 6px color-mix(in srgb, var(--brand) 22%, transparent)}33%,100%{transform:none;box-shadow:0 0 0 0 transparent}}
+@keyframes bncGrid{0%,35%{opacity:0}38%,93%{opacity:1}99%,100%{opacity:0}}
+@keyframes bncDraw{0%,37%{stroke-dashoffset:1}52%,100%{stroke-dashoffset:0}}
+@keyframes bncImg{0%,55%{opacity:0;transform:scale(.97)}63%,100%{opacity:1;transform:none}}
+@keyframes bncDim{0%,72%{opacity:1}78%,100%{opacity:.45}}
+@keyframes bncRing{0%,72%{opacity:0;transform:scale(.94)}78%,100%{opacity:1;transform:none}}
+.bnc-cam{transform:none}
+
+.bnc-cam2{animation:bncCam2 10s cubic-bezier(.2,.7,.2,1) infinite both}
+@keyframes bncCam2{0%,37%{transform:translate(10%,16%) scale(1.3) rotateX(8deg) rotateZ(-2deg)}62%,100%{transform:none}}
+.bnc-cam{animation:bncCam 10s cubic-bezier(.2,.7,.2,1) infinite both}
+
+@keyframes bncCam{0%,37%{transform:translate(18%,22%) scale(1.45) rotateX(8deg) rotateZ(-2deg)}62%{transform:none}72%{transform:none}84%,94%{transform:translate(-4%,3%) scale(1.06)}100%{transform:translate(-4%,3%) scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.bnc-cam,.bnc-cam2,.bnc-form,.bnc-t1,.bnc-t2,.bnc-meta,.bnc-btn,.bnc-grid,.bnc-sk *,.bnc-img,.bnc-c.dim,.bnc-ring{animation:none!important}}
+.bn-bar{display:block;border-radius:var(--radius-full);background:color-mix(in srgb, var(--foreground) 16%, transparent)}</style>
+<style>
+.lp-segnav .lp-form > .lp-seg + section{padding-top:var(--spacing-4)!important}</style>
+<style>
+.lp-free .lp-main > div:first-child{display:none!important}
+.lp-free .lp-savebar{display:flex!important;justify-content:flex-end;align-items:center;position:sticky;bottom:0;z-index:45;margin:var(--spacing-6) calc(var(--spacing-8) * -1) calc(var(--spacing-8) * -1);padding:var(--spacing-3) var(--spacing-8);border-top:1px solid var(--border);background:var(--background)}
+.lp-free .lp-savebar > span,.lp-free .lp-savebar > span > a,.lp-free .lp-savebar > span > button{width:auto!important;min-width:120px}
+@container lpage (width < 48rem){
+.lp-free .lp-savebar{margin:var(--spacing-4) calc(var(--spacing-4) * -1) 0;padding:var(--spacing-3) var(--spacing-4) calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px))}
+.lp-free .lp-savebar > span,.lp-free .lp-savebar > span > a,.lp-free .lp-savebar > span > button{width:100%!important}
+}
+
+.lp-free ~ [style*="position: fixed"],.lp-free ~ * [style*="position: fixed"]{bottom:calc(var(--spacing) * 22)!important}
+</style>
+<style>
+.lp-head2{display:none!important}
+.lp-free .lp-form > .lp-seg:not(.lp-head2){display:none!important}
+.lp-free .lp-form > .lp-seg.lp-head2{display:block!important;position:sticky;top:56px!important;z-index:25;overflow:visible!important;background:var(--card)!important;border:0!important;margin:0 calc(var(--spacing-8) * -1)!important;padding:var(--spacing-8) var(--spacing-8) 0!important}
+
+.lp-free .lp-form{--lp-content-edge:var(--spacing-8);padding-bottom:var(--lp-content-edge)!important}
+.lp-free .lp-form > .lp-head2 + section{padding-top:var(--lp-content-edge)!important}
+.lp-free .lp-form > section:last-of-type{padding-bottom:0!important}
+@container lpage (width >= 48rem){
+.lp-free .lp-main{max-width:1440px!important;margin:0 auto!important;padding:0!important}
+
+.lp-free .lp-grid{column-gap:0!important;align-items:stretch!important}
+.lp-free .lp-frame{border:0!important;border-radius:0!important;background:var(--card)!important;overflow:visible!important}
+.lp-free .lp-cap{display:none!important}
+.lp-free .lp-form{padding:0 var(--spacing-8) var(--lp-content-edge)!important;border-radius:0!important}
+.lp-free .lp-preview{align-self:start;padding:var(--spacing-8)!important}
+.lp-free .lp-savebar{display:none!important}
+}
+@container lpage (width < 48rem){
+.lp-free .lp-form > .lp-seg.lp-head2{margin:0 calc(var(--spacing-4) * -1)!important;padding:var(--spacing-5) var(--spacing-4) 0!important}
+.lp-free .lp-head2-row > :last-child{display:none}
+}
+
+</style>
+<style>
+.lp-free .lp-form label > span:first-child:is(.text-sm,.text-xs),
+.lp-free .lp-form div:has(> div > .sel-trigger) > span:first-child{font-size:var(--text-label)!important;line-height:20px!important;font-weight:500!important;color:var(--foreground)!important}
+.lp-free .lp-form section h3.text-sm{font-size:var(--text-xs)!important;line-height:16px!important;font-weight:600!important;text-transform:uppercase;letter-spacing:0.06em;color:var(--subtle-foreground)!important}
+.lp-free .lp-form > section > div:first-child{margin-bottom:var(--spacing-5)!important}
+.lp-free .lp-form [style*="gap: calc(var(--spacing) * 3.5)"]{gap:var(--spacing-5) var(--spacing-4)!important}
+</style>
+<style>
+.lp-root.lp-free{background:var(--background)!important}
+@container lpage (width >= 48rem){
+.lp-free .lp-preview{box-sizing:border-box;align-self:start!important;position:sticky!important;top:calc(56px + var(--spacing-6))!important;margin:var(--spacing-6)!important;min-height:calc(100vh - 56px - calc(var(--spacing) * 12));background:var(--canvas)!important;border:0!important;border-radius:var(--radius-xl)!important;padding:var(--spacing-8)!important}
+}
+</style>
+<style>
+.lp-titlebar{display:none}
+.lp-free .lp-titlebar{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);position:sticky;top:56px;z-index:30;box-sizing:border-box;height:calc(var(--spacing-8) + 36px);padding:var(--spacing-8) var(--spacing-8) 0;background:var(--background)}
+
+.lp-free .lp-paybar + .lp-titlebar{padding-top:var(--spacing-6);height:calc(var(--spacing-6) + 36px)}
+.lp-free .lp-form > .lp-seg.lp-head2{top:calc(56px + var(--spacing-8) + 36px)!important;padding-top:0!important}
+
+.lp-free .lp-titlebar > span > a,.lp-free .lp-titlebar > span > button{min-width:120px!important;justify-content:center}
+@container lpage (width >= 48rem){
+
+.lp-free .lp-preview{align-self:start!important;position:sticky!important;top:min(calc(56px + var(--spacing-8) + 36px),calc(100vh - 858px))!important;box-sizing:border-box;overflow:visible;margin:0!important;min-height:0!important;background:transparent!important;border:0!important;border-left:1px solid transparent!important;border-radius:0!important;padding:var(--spacing-3) var(--spacing-8) var(--spacing-16)!important}
+.lp-free .lp-preview > div,.lp-free .lp-preview > div > div{position:static!important}
+}
+@container lpage (width < 48rem){
+.lp-free .lp-titlebar{height:auto;padding:var(--spacing-5) var(--spacing-4) 0}
+.lp-free .lp-paybar + .lp-titlebar{height:auto;padding:var(--spacing-5) var(--spacing-4) 0}
+.lp-free .lp-paybar{margin:var(--spacing-4) var(--spacing-4) 0!important}
+.lp-free .lp-titlebar > :last-child{display:none}
+.lp-free .lp-form > .lp-seg.lp-head2{top:calc(56px + var(--spacing-5) + 32px)!important}
+}
+</style>
+<style>
+@container lpage (width >= 48rem){
+.lp-free .lp-grid{--lp-gap:clamp(var(--spacing-6), 4cqi, 80px)}
+.lp-free .lp-form{padding-right:var(--lp-gap)!important}
+.lp-free .lp-form > .lp-seg.lp-head2{margin-right:calc(var(--lp-gap) * -1)!important;padding-right:var(--lp-gap)!important}
+.lp-free .lp-preview{padding-left:var(--lp-gap)!important}
+.lp-free .lp-preview > h2,.lp-free .lp-preview > p{margin-left:0!important;margin-right:0!important}
+.lp-free .lp-preview > div{justify-content:flex-start!important}
+}
+</style>
+<style>
+@container lpage (width >= 48rem){
+.lp-free .lp-grid{grid-template-columns:minmax(0,1fr) calc(var(--lp-gap) + 335px + var(--spacing-8) + 1px)!important}
+.lp-free .lp-preview{padding-right:var(--spacing-8)!important}
+}
+</style>
+<style>
+@container lpage (width >= 48rem){
+.lp-free .lp-form{position:relative;align-self:start}
+.lp-free .lp-form::after{content:"";position:absolute;inset-block:0 var(--lp-content-edge);inset-inline-start:100%;width:1px;background:var(--border);pointer-events:none}
+}
+</style>
+
+<style data-code-sync="2026-11-30">
+.lp-root.lp-free{background:var(--background)!important}
+@container lpage (width >= 48rem){
+.lp-root.lp-free .lp-main{max-width:1668px!important;padding:0!important}
+.lp-root.lp-free .lp-titlebar{padding-left:var(--spacing-5)!important;padding-right:var(--spacing-5)!important}
+.lp-root.lp-free .lp-grid{--lp-gap:clamp(var(--spacing-6),5cqi,80px);grid-template-columns:minmax(0,1fr) calc(var(--lp-gap) + 368px)!important}
+.lp-root.lp-free .lp-frame{min-width:0!important;grid-template-columns:minmax(0,1fr)!important}
+.lp-root.lp-free .lp-form{min-width:0!important;padding-left:var(--spacing-5)!important}
+.lp-root.lp-free .lp-form > .lp-seg.lp-head2{overflow-x:auto!important;margin-left:calc(-1 * var(--spacing-5))!important;padding-left:var(--spacing-5)!important}
+.lp-root.lp-free .lp-preview{padding-right:var(--spacing-5)!important}
+}
+@container lpage (width >= 64rem){
+.lp-root.lp-free .lp-grid{grid-template-columns:minmax(0,1fr) minmax(calc(var(--lp-gap) + 363px),.55fr)!important}
+.lp-root.lp-free .lp-titlebar,.lp-root.lp-free .lp-form{padding-left:var(--spacing-7)!important}
+.lp-root.lp-free .lp-titlebar,.lp-root.lp-free .lp-preview{padding-right:var(--spacing-7)!important}
+.lp-root.lp-free .lp-form > .lp-seg.lp-head2{overflow-x:auto!important;margin-left:calc(-1 * var(--spacing-7))!important;padding-left:var(--spacing-7)!important}
+}
+</style>
+</helmet>
+<div class="lp-root {{navCls}} {{planCls}}" style="container: lpage / inline-size; display: flex; flex-wrap: wrap; min-height: 100vh; background: var(--canvas); font-family: var(--font-sans); color: var(--foreground)">
+<div class="lp-side hm-side"><dc-import name="AppSidebar" phase2="{{ true }}" active="listing" hint-size="260px,900px"></dc-import></div>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div class="hm-top"><dc-import name="SiteHeader" title="Listing" hint-size="100%,56px"></dc-import></div>
+
+<main class="lp-main" style="box-sizing: border-box; width: 100%; max-width: 1660px; margin: 0 auto; padding: var(--spacing-8) var(--spacing-7) var(--spacing-7)">
+<div style="padding-bottom: var(--spacing-5); margin-bottom: var(--spacing-6); border-bottom: 1px solid var(--border)">
+<dc-import name="PageHeader" title="2150 E Kettleman Ln, Lodi, CA 95240" title-link="Edit" title-href="console-listing-location.dc.html" description="This is what drivers see on your Trucker Path listing." action="button" action-label="Save" on-action="{{save}}" hint-size="100%,64px"></dc-import>
+</div>
+
+
+
+<sc-if value="{{pastdue}}" hint-placeholder-val="{{ false }}"><div class="lp-paybar" style="margin: var(--spacing-6) var(--spacing-8) 0"><dc-import name="Alert" variant="destructive" icon="info" title="We couldn’t charge your card." message="Plus stays on for now, so drivers still see your Plus listing. Editing Plus fields and banners is paused until your payment goes through. Update your card before Sep 29, 2026." action-label="Update Card" href="console-billing-modal-card-pastdue.dc.html" hint-size="100%,72px"></dc-import></div></sc-if>
+<div class="lp-titlebar">
+<h1 class="text-2xl" style="margin: 0; font-weight: 600; letter-spacing: -0.025em; color: var(--foreground)">Listing</h1>
+<dc-import name="Button" label="Save" on-press="{{save}}" hint-size="72px,36px"></dc-import>
+</div>
+<div class="lp-grid" style="display: grid; grid-template-columns: 200px minmax(0, 1fr) 400px; align-items: stretch">
+<div class="lp-frame">
+<div class="lp-cap" aria-hidden="true"><span></span></div>
+<nav aria-label="Listing sections" class="lp-nav" style="align-self: start; position: sticky; top: calc(56px + var(--spacing-4))">
+<div class="lp-vtabs"><dc-import name="Tabs" variant="vertical" done="0,4" solid="{{ true }}" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" icons="tp-store, tp-listing, tp-time, tp-image, tp-parking" hrefs="{{segHrefs}}" active="{{ 3 }}" hint-size="200px,208px"></dc-import></div>
+<div class="lp-htabs" style="display: none"><dc-import name="Tabs" variant="underline" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" icons="tp-store, tp-listing, tp-time, tp-image, tp-parking" hrefs="{{segHrefs}}" active="{{ 3 }}" hint-size="100%,40px"></dc-import></div>
+</nav>
+
+<div class="lp-form" style="display: flex; flex-direction: column; margin-left: calc(var(--spacing) * 10); overflow: hidden; border-radius: var(--radius-lg) 0 0 var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm)">
+<div class="lp-seg"><dc-import name="Tabs" variant="segmented" pill="{{ true }}" done="0,4" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" hrefs="{{segHrefs}}" active="{{ 3 }}" hint-size="760px,40px"></dc-import></div>
+<div class="lp-seg lp-head2">
+<div class="lp-tabs-bleed" style="margin-top: var(--spacing-4)"><dc-import name="Tabs" variant="line" done="0,4" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" hrefs="{{segHrefs}}" active="{{ 3 }}" hint-size="100%,48px"></dc-import></div>
+</div>
+<section style="padding: var(--spacing-5) var(--spacing-6) calc(var(--spacing) * 6.5); border-bottom: 1px solid var(--divider)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); margin-bottom: var(--spacing-4)"><h2 class="text-base" style="margin: 0; font-weight: 600">Store photos</h2><p class="text-xs" style="margin: 0; color: var(--muted-foreground)">Your storefront, fuel lanes, parking and entrance. {{photoHint}}.</p></div>
+<input id="lp-photos" type="file" accept="image/jpeg,image/png" multiple onChange="{{addPhotos}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--spacing-3)"><sc-for list="{{photos}}" as="p" hint-placeholder-count="0"><div class="lp-ph" style="position: relative; flex: none; width: calc(var(--spacing) * 28); aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radius-lg); background: var(--muted)"><img src="{{p.src}}" alt="{{p.name}}" style="display: block; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; top: var(--spacing-1); right: var(--spacing-1)"><dc-import name="Button" variant="outline" size="icon-sm" icon="trash-2" label="Remove photo" on-press="{{p.remove}}" hint-size="32px,32px"></dc-import></span><sc-if value="{{p.cover}}" hint-placeholder-val="{{ false }}"><span class="lp-ph-badge">Cover</span></sc-if><sc-if value="{{p.canCover}}" hint-placeholder-val="{{ false }}"><button type="button" class="lp-ph-set" onClick="{{p.setCover}}">Set as Cover</button></sc-if></div></sc-for><sc-if value="{{canAddPhoto}}" hint-placeholder-val="{{ true }}"><label for="lp-photos" onDragOver="{{over}}" onDrop="{{dropPhotos}}" class="lp-drop text-xs" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-2); flex: none; box-sizing: border-box; width: calc(var(--spacing) * 28); aspect-ratio: 1 / 1; border: 1.5px dashed var(--input); border-radius: var(--radius-lg); background: var(--canvas); color: var(--muted-foreground); font-weight: 500; cursor: pointer"><span style="display: inline-flex; color: var(--subtle-foreground)"><dc-import name="Icon" icon="tp-image" size="24" hint-size="24px,24px"></dc-import></span>Add Photo</label></sc-if></div>
+</section>
+
+<sc-if value="{{foodOn}}" hint-placeholder-val="{{ false }}">
+<section style="padding: calc(var(--spacing) * 5.5) var(--spacing-6) calc(var(--spacing) * 6.5); border-bottom: 1px solid var(--divider)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); margin-bottom: var(--spacing-4)"><h2 class="text-base" style="margin: 0; font-weight: 600">Food</h2><p class="text-xs" style="margin: 0; color: var(--muted-foreground)">Show drivers what they can eat here. One dish per photo.</p></div>
+<input id="lp-food" type="file" accept="image/jpeg,image/png" multiple onChange="{{addFoods}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+
+<div class="lp-food" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-4); align-items: start">
+<sc-for list="{{foods}}" as="f" hint-placeholder-count="0">
+<div style="display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--canvas)">
+<div class="lp-ph" style="position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--muted)"><img src="{{f.src}}" alt="{{f.alt}}" style="display: block; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; top: var(--spacing-2); right: var(--spacing-2)"><dc-import name="Button" variant="outline" size="icon-sm" icon="trash-2" label="Remove dish" on-press="{{f.remove}}" hint-size="32px,32px"></dc-import></span></div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-3)">
+<dc-import name="Input" label="Name" value="{{f.name}}" placeholder="e.g. Cheeseburger" type="text" required="{{ true }}" max-length="{{ 35 }}" counter="{{ true }}" on-change="{{f.setName}}" on-focus="{{f.point}}" hint-size="100%,60px"></dc-import>
+<dc-import name="Input" label="Price" value="{{f.price}}" placeholder="0.00" type="text" required="{{ true }}" prefix="$" align="left" format="price" on-change="{{f.setPrice}}" on-focus="{{f.point}}" hint-size="100%,60px"></dc-import>
+</div>
+</div>
+</sc-for>
+<label for="lp-food" onDragOver="{{over}}" onDrop="{{dropFoods}}" class="lp-drop text-xs" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-2); box-sizing: border-box; min-width: 0; aspect-ratio: 4 / 3; border: 1.5px dashed var(--input); border-radius: var(--radius-lg); background: var(--canvas); color: var(--muted-foreground); font-weight: 500; cursor: pointer"><span style="display: inline-flex; color: var(--subtle-foreground)"><dc-import name="Icon" icon="tp-image" size="24" hint-size="24px,24px"></dc-import></span>Add Photo</label>
+</div>
+</section>
+</sc-if>
+<section style="padding: calc(var(--spacing) * 5.5) var(--spacing-6) calc(var(--spacing) * 6.5); border-bottom: 1px solid var(--divider)">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-4); margin-bottom: var(--spacing-4)"><div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: var(--spacing-2)"><h2 class="text-base" style="margin: 0; font-weight: 600">Promotion banners</h2><sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><dc-import name="Badge" variant="tag" label="Publish with Plus" hint-size="64px,20px"></dc-import></sc-if></div><p class="text-xs" style="margin: 0; color: var(--muted-foreground)">A banner on your listing tells drivers why to stop. Let AI make one from your listing, or upload your own.</p></div><sc-if value="{{bOptions}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex: none; align-items: center; gap: var(--spacing-2)"><dc-import name="Button" variant="outline" label="Edit Details" on-press="{{editAi}}" state="{{editState}}" hint-size="104px,36px"></dc-import><dc-import name="Button" icon="tp-ai" label="{{regenLabel}}" on-press="{{regenerate}}" state="{{regenState}}" hint-size="190px,36px"></dc-import></span></sc-if></div><sc-if value="{{pastdue}}" hint-placeholder-val="{{ false }}"><div class="lp-upsell" style="display: flex; align-items: center; gap: var(--spacing-3); margin-bottom: var(--spacing-5); padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-lg); background: var(--warning-muted); color: var(--foreground)"><span class="text-sm" style="flex: 1; min-width: 0; font-weight: 500">Plus stays on for now. Update your card to edit this.</span><span style="flex: none"><dc-import name="Button" size="sm" icon="credit-card" label="Update Card" href="console-billing-modal-card-pastdue.dc.html" hint-size="128px,32px"></dc-import></span></div></sc-if>
+<input id="lp-logo2" type="file" accept="image/png,image/svg+xml" onChange="{{addLogo2}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"><input id="lp-photo2" type="file" accept="image/jpeg,image/png" onChange="{{addPhoto2}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+<sc-if value="{{bComposer}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-4)">
+<div class="lp-cols-2 bn-mode" role="radiogroup" aria-label="How to make your banner" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3)"><dc-import name="RadioGroupItem" variant="card" checked="{{modeGen}}" label="Design It for Me" description="Add a headline, logo and photo. We design a banner for you from your listing." on-select="{{pickGen}}" hint-size="100%,72px"></dc-import><dc-import name="RadioGroupItem" variant="card" checked="{{modeOwn}}" label="Upload My Own Banner" description="Use banners you already have." on-select="{{pickOwn}}" hint-size="100%,72px"></dc-import></div>
+<sc-if value="{{genForm}}" hint-placeholder-val="{{ true }}"><div>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid var(--muted)"><div class="bn-row" style="display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-8) 0; border-top: 1px solid var(--muted)"><div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)"><span class="text-sm" style="font-weight: 600">Headline</span><span class="text-xs" style="color: var(--muted-foreground)">Two lines, printed exactly as you type.</span></div><div style="min-width: 0"><div class="lp-cols-2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3)"><dc-import name="Input" size="lg" label="" value="{{h1}}" placeholder="Line 1, e.g. Clean Showers" type="text" required="{{ false }}" max-length="{{ 16 }}" counter="{{ true }}" on-change="{{setH1}}" hint-size="100%,42px"></dc-import><dc-import name="Input" size="lg" label="" value="{{h2}}" placeholder="Line 2, e.g. Open 24/7" type="text" required="{{ false }}" max-length="{{ 14 }}" counter="{{ true }}" on-change="{{setH2}}" hint-size="100%,42px"></dc-import></div></div></div><div class="bn-row" style="display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-8) 0; border-top: 1px solid var(--muted)"><div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)"><span class="text-sm" style="font-weight: 600">Logo</span><span class="text-xs" style="color: var(--muted-foreground)">Sits at the top of your banner. No logo? We set your business name in bold type instead.</span></div><div style="min-width: 0"><div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-4) var(--spacing-6)"><div style="display: flex; flex-direction: column; gap: var(--spacing-2); flex: 0 1 360px; min-width: 0"><sc-if value="{{noLogo}}" hint-placeholder-val="{{ true }}"><div role="button" onClick="{{pickLogo2}}" onDragOver="{{over}}" onDrop="{{dropLogo}}" class="lp-drop text-xs" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-1); box-sizing: border-box; height: calc(var(--spacing) * 40); padding: var(--spacing-4); border: 1.5px dashed var(--input); border-radius: var(--radius-lg); background: var(--canvas); color: var(--muted-foreground); text-align: center; cursor: pointer"><span style="display: inline-flex; margin-bottom: var(--spacing-2); color: var(--subtle-foreground)"><dc-import name="Icon" icon="tp-image" size="24" hint-size="24px,24px"></dc-import></span><span class="text-sm" style="font-weight: 500; color: var(--foreground)">Drag your logo here or <span style="font-weight: 600; color: var(--brand-hover)">click to upload</span></span><span>PNG or SVG, up to 5 MB</span></div></sc-if>
+<sc-if value="{{hasLogo}}" hint-placeholder-val="{{ false }}"><div style="position: relative; box-sizing: border-box; height: calc(var(--spacing) * 40); padding: var(--spacing-2); border: 1.5px dashed var(--input); border-radius: var(--radius-lg); background: var(--canvas)"><img src="{{logoSrc}}" alt="{{logoName}}" style="display: block; width: 100%; height: 100%; object-fit: contain"><span style="position: absolute; top: var(--spacing-2); right: var(--spacing-2); display: flex; align-items: center; gap: var(--spacing-1)"><dc-import name="Button" variant="outline" size="sm" label="Replace" on-press="{{pickLogo2}}" hint-size="80px,32px"></dc-import><dc-import name="Button" variant="outline" size="icon-sm" icon="trash-2" label="Remove logo" on-press="{{removeLogo}}" hint-size="32px,32px"></dc-import></span></div><span class="text-xs" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-foreground)">{{logoName}}</span></sc-if></div><div style="display: flex; flex-direction: column; gap: var(--spacing-2); flex: 1 1 220px; min-width: 0; padding-top: var(--spacing-1)"><span class="text-xs" style="font-weight: 500; color: var(--foreground)">For the best result</span><span class="text-xs" style="display: flex; align-items: flex-start; gap: var(--spacing-2); color: var(--muted-foreground)"><span aria-hidden="true" style="display: inline-flex; flex: none; margin-top: 1px; color: var(--brand)"><dc-import name="Icon" icon="check" size="14" stroke-width="{{ 2 }}" hint-size="14px,14px"></dc-import></span>A transparent background works best</span><span class="text-xs" style="display: flex; align-items: flex-start; gap: var(--spacing-2); color: var(--muted-foreground)"><span aria-hidden="true" style="display: inline-flex; flex: none; margin-top: 1px; color: var(--brand)"><dc-import name="Icon" icon="check" size="14" stroke-width="{{ 2 }}" hint-size="14px,14px"></dc-import></span>Use the full logo, not a cropped part</span><span class="text-xs" style="display: flex; align-items: flex-start; gap: var(--spacing-2); color: var(--muted-foreground)"><span aria-hidden="true" style="display: inline-flex; flex: none; margin-top: 1px; color: var(--brand)"><dc-import name="Icon" icon="check" size="14" stroke-width="{{ 2 }}" hint-size="14px,14px"></dc-import></span>At least 500 px wide, so it stays sharp</span></div></div></div></div><div class="bn-row" style="display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-8) 0; border-top: 1px solid var(--muted)"><div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)"><span class="text-sm" style="font-weight: 600">Background photo</span><span class="text-xs" style="color: var(--muted-foreground)">Fills one side of your banner. No photo? We create a daytime photo for your service.</span></div><div style="min-width: 0"><div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-4) var(--spacing-6)"><div style="display: flex; flex-direction: column; gap: var(--spacing-2); flex: 0 1 360px; min-width: 0"><sc-if value="{{noPhoto}}" hint-placeholder-val="{{ true }}"><div role="button" onClick="{{pickPhoto2}}" onDragOver="{{over}}" onDrop="{{dropPhoto}}" class="lp-drop text-xs" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-1); box-sizing: border-box; height: calc(var(--spacing) * 40); padding: var(--spacing-4); border: 1.5px dashed var(--input); border-radius: var(--radius-lg); background: var(--canvas); color: var(--muted-foreground); text-align: center; cursor: pointer"><span style="display: inline-flex; margin-bottom: var(--spacing-2); color: var(--subtle-foreground)"><dc-import name="Icon" icon="tp-image" size="24" hint-size="24px,24px"></dc-import></span><span class="text-sm" style="font-weight: 500; color: var(--foreground)">Drag a photo here or <span style="font-weight: 600; color: var(--brand-hover)">click to upload</span></span><span>JPG or PNG, up to 10 MB</span></div></sc-if><sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><div style="position: relative; box-sizing: border-box; height: calc(var(--spacing) * 40); padding: var(--spacing-2); border: 1.5px dashed var(--input); border-radius: var(--radius-lg); background: var(--canvas)"><img src="{{photoSrc}}" alt="{{photoName}}" style="display: block; width: 100%; height: 100%; object-fit: contain"><span style="position: absolute; top: var(--spacing-2); right: var(--spacing-2); display: flex; align-items: center; gap: var(--spacing-1)"><dc-import name="Button" variant="outline" size="sm" label="Replace" on-press="{{pickPhoto2}}" hint-size="80px,32px"></dc-import><dc-import name="Button" variant="outline" size="icon-sm" icon="trash-2" label="Remove photo" on-press="{{removePhoto}}" hint-size="32px,32px"></dc-import></span></div><span class="text-xs" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-foreground)">{{photoName}}</span></sc-if></div><div style="display: flex; flex-direction: column; gap: var(--spacing-2); flex: 1 1 220px; min-width: 0; padding-top: var(--spacing-1)"><span class="text-xs" style="font-weight: 500; color: var(--foreground)">For the best result</span><span class="text-xs" style="display: flex; align-items: flex-start; gap: var(--spacing-2); color: var(--muted-foreground)"><span aria-hidden="true" style="display: inline-flex; flex: none; margin-top: 1px; color: var(--brand)"><dc-import name="Icon" icon="check" size="14" stroke-width="{{ 2 }}" hint-size="14px,14px"></dc-import></span>No text, logos or watermarks on the photo</span><span class="text-xs" style="display: flex; align-items: flex-start; gap: var(--spacing-2); color: var(--muted-foreground)"><span aria-hidden="true" style="display: inline-flex; flex: none; margin-top: 1px; color: var(--brand)"><dc-import name="Icon" icon="check" size="14" stroke-width="{{ 2 }}" hint-size="14px,14px"></dc-import></span>Your store, bay, trucks or products in daylight</span><span class="text-xs" style="display: flex; align-items: flex-start; gap: var(--spacing-2); color: var(--muted-foreground)"><span aria-hidden="true" style="display: inline-flex; flex: none; margin-top: 1px; color: var(--brand)"><dc-import name="Icon" icon="check" size="14" stroke-width="{{ 2 }}" hint-size="14px,14px"></dc-import></span>No people in the shot</span><span class="text-xs" style="display: flex; align-items: flex-start; gap: var(--spacing-2); color: var(--muted-foreground)"><span aria-hidden="true" style="display: inline-flex; flex: none; margin-top: 1px; color: var(--brand)"><dc-import name="Icon" icon="check" size="14" stroke-width="{{ 2 }}" hint-size="14px,14px"></dc-import></span>Landscape, at least 1200 px wide</span></div></div></div></div><div class="bn-row" style="display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-8) 0; border-top: 1px solid var(--muted)"><div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)"><span class="text-sm" style="font-weight: 600">Phone or button</span><span class="text-xs" style="color: var(--muted-foreground)">What drivers tap on the banner.</span></div><div style="min-width: 0"><div role="radiogroup" aria-label="Phone or button" style="display: flex; flex-direction: column; gap: var(--spacing-3)"><dc-import name="RadioGroupItem" variant="default" checked="{{ctaPhone}}" label="Call (209) 555-0142" description="" on-select="{{pickPhone}}" hint-size="220px,20px"></dc-import><dc-import name="RadioGroupItem" variant="default" checked="{{ctaWeb}}" label="Visit Website" description="" on-select="{{pickWeb}}" hint-size="220px,20px"></dc-import><sc-if value="{{ctaWeb}}" hint-placeholder-val="{{ false }}"><div style="max-width: 560px; margin-left: var(--spacing-6)"><dc-import name="Input" size="lg" label="" value="{{webVal}}" placeholder="www.yourbusiness.com" type="text" required="{{ false }}" max-length="{{ 100 }}" helper="Your listing has no website yet. We add this one to Business Info too." on-change="{{setWeb}}" hint-size="100%,64px"></dc-import></div></sc-if><dc-import name="RadioGroupItem" variant="default" checked="{{ctaBtn}}" label="Custom Button" description="" on-select="{{pickBtn}}" hint-size="220px,20px"></dc-import><sc-if value="{{ctaBtn}}" hint-placeholder-val="{{ false }}"><div style="max-width: 560px; margin-left: var(--spacing-6)"><dc-import name="Input" size="lg" label="" value="{{customLabel}}" on-change="{{setCustomLabel}}" placeholder="RESERVE A SPOT" type="text" required="{{ false }}" max-length="{{ 20 }}" counter="{{ true }}" hint-size="100%,42px"></dc-import></div></sc-if></div></div></div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); padding-top: var(--spacing-5)"><dc-import name="Button" size="lg" icon="tp-ai" label="Generate Banner" state="{{generateState}}" on-press="{{generate}}" hint-size="176px,42px"></dc-import></div>
+</div></sc-if>
+
+<sc-if value="{{genResult}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-5); padding-top: var(--spacing-2)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+<span class="text-xs" style="font-weight: 600">Listing banner</span>
+<span class="bn-slot" style="display: block; position: relative; overflow: hidden; width: 100%; max-width: 334px; aspect-ratio: 334 / 120; border-radius: var(--radius-lg); background: var(--muted)"><sc-if value="{{oneReady}}" hint-placeholder-val="{{ true }}"><img src="{{oneSrc}}" alt="Generated banner, listing size" style="display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05)"></sc-if><sc-if value="{{oneBusy}}" hint-placeholder-val="{{ false }}"><span class="bn-loading" role="status"><span class="bn-spin" aria-hidden="true"></span><span class="text-xs">Generating…</span></span></sc-if></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+
+<span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><span class="text-xs" style="font-weight: 600">Web page banner</span><span style="display: inline-flex; flex: none; line-height: 0"><dc-import name="InfoTip" icon="circle-help" size="16" width="sm" title="Where drivers see it" text="At the top of your business page on the Trucker Path website. To see it, open our website and find your business under Services." hint-size="16px,16px"></dc-import></span></span>
+<span class="bn-slot" style="display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 1248 / 150; border-radius: var(--radius-lg); background: var(--muted)"><sc-if value="{{oneReady}}" hint-placeholder-val="{{ true }}"><img src="{{oneSrc}}" alt="Generated banner, web page size" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if><sc-if value="{{oneBusy}}" hint-placeholder-val="{{ false }}"><span class="bn-loading" role="status"><span class="bn-spin" aria-hidden="true"></span><span class="text-xs">Generating…</span></span></sc-if></span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{modeOwn}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: var(--spacing-5); padding-top: var(--spacing-2)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+<span class="text-xs" style="font-weight: 600">Listing banner</span>
+<input id="lp-ownList" type="file" accept="image/jpeg,image/png" onChange="{{add_ownList}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+<sc-if value="{{no_ownList}}" hint-placeholder-val="{{ true }}"><label for="lp-ownList" onDragOver="{{over}}" onDrop="{{drop_ownList}}" class="lp-drop text-xs" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1); box-sizing: border-box; width: 100%; padding: var(--spacing-6); border: 1.5px dashed var(--input); border-radius: var(--radius-lg); background: var(--canvas); color: var(--muted-foreground); text-align: center; cursor: pointer"><span style="display: inline-flex; margin-bottom: var(--spacing-1); color: var(--subtle-foreground)"><dc-import name="Icon" icon="upload" size="24" hint-size="24px,24px"></dc-import></span><span class="text-sm" style="font-weight: 500; color: var(--foreground)">Drag your banner here or <span style="font-weight: 600; color: var(--brand-hover)">click to upload</span></span><span>1002 × 360 px (3x of 334 × 120) · JPG or PNG, up to 10 MB</span></label></sc-if>
+<sc-if value="{{has_ownList}}" hint-placeholder-val="{{ false }}"><span style="display: block; position: relative; overflow: hidden; width: 100%; max-width: 334px; aspect-ratio: 334 / 120; border-radius: var(--radius-lg); background: var(--muted)"><img src="{{src_ownList}}" alt="Listing banner" style="display: block; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; top: var(--spacing-2); right: var(--spacing-2); display: flex; align-items: center; gap: var(--spacing-1)"><dc-import name="Button" variant="outline" size="sm" label="Replace" on-press="{{pick_ownList}}" hint-size="80px,32px"></dc-import><dc-import name="Button" variant="outline" size="icon-sm" icon="trash-2" label="Remove banner" on-press="{{remove_ownList}}" hint-size="32px,32px"></dc-import></span></span></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+<span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><span class="text-xs" style="font-weight: 600">Web page banner</span><span style="display: inline-flex; flex: none; line-height: 0"><dc-import name="InfoTip" icon="circle-help" size="16" width="sm" title="Where drivers see it" text="At the top of your business page on the Trucker Path website. To see it, open our website and find your business under Services." hint-size="16px,16px"></dc-import></span></span>
+<input id="lp-ownWeb" type="file" accept="image/jpeg,image/png" onChange="{{add_ownWeb}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+<sc-if value="{{no_ownWeb}}" hint-placeholder-val="{{ true }}"><label for="lp-ownWeb" onDragOver="{{over}}" onDrop="{{drop_ownWeb}}" class="lp-drop text-xs" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1); box-sizing: border-box; width: 100%; padding: var(--spacing-6); border: 1.5px dashed var(--input); border-radius: var(--radius-lg); background: var(--canvas); color: var(--muted-foreground); text-align: center; cursor: pointer"><span style="display: inline-flex; margin-bottom: var(--spacing-1); color: var(--subtle-foreground)"><dc-import name="Icon" icon="upload" size="24" hint-size="24px,24px"></dc-import></span><span class="text-sm" style="font-weight: 500; color: var(--foreground)">Drag your banner here or <span style="font-weight: 600; color: var(--brand-hover)">click to upload</span></span><span>3744 × 450 px (3x of 1248 × 150) · JPG or PNG, up to 10 MB</span></label></sc-if>
+<sc-if value="{{has_ownWeb}}" hint-placeholder-val="{{ false }}"><span style="display: block; position: relative; overflow: hidden; width: 100%; max-width: none; aspect-ratio: 1248 / 150; border-radius: var(--radius-lg); background: var(--muted)"><img src="{{src_ownWeb}}" alt="Web page banner" style="display: block; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; top: var(--spacing-2); right: var(--spacing-2); display: flex; align-items: center; gap: var(--spacing-1)"><dc-import name="Button" variant="outline" size="sm" label="Replace" on-press="{{pick_ownWeb}}" hint-size="80px,32px"></dc-import><dc-import name="Button" variant="outline" size="icon-sm" icon="trash-2" label="Remove banner" on-press="{{remove_ownWeb}}" hint-size="32px,32px"></dc-import></span></span></sc-if>
+</div>
+</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{bOptions}}" hint-placeholder-val="{{ false }}">
+
+<div style="display: flex; flex-direction: column; gap: var(--spacing-5)">
+<sc-if value="{{hasHist}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+<span class="text-xs" style="font-weight: 600">Generated banners</span>
+<div role="radiogroup" aria-label="Generated banners" style="display: flex; flex-wrap: wrap; gap: var(--spacing-3)">
+<sc-for list="{{hist}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" aria-label="{{o.title}}" onClick="{{o.pick}}" class="bn-opt" style="position: relative; display: block; box-sizing: border-box; width: calc(var(--spacing) * 44); padding: 3px; border: 0; border-radius: var(--radius-lg); background: var(--background); box-shadow: {{o.ring}}; cursor: pointer"><span style="display: block; overflow: hidden; aspect-ratio: 334 / 120; border-radius: var(--radius-md); background: var(--muted)"><img src="{{o.src}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05)"></span><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: calc(var(--spacing) * 1.5); right: calc(var(--spacing) * 1.5); display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: var(--radius-full); background: var(--brand); color: var(--brand-foreground)"><dc-import name="Icon" icon="check" size="12" stroke-width="{{ 2.4 }}" hint-size="12px,12px"></dc-import></span></sc-if></button></sc-for>
+<sc-if value="{{genBusy}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: block; box-sizing: border-box; width: calc(var(--spacing) * 44); padding: 3px"><span style="display: block; position: relative; overflow: hidden; aspect-ratio: 334 / 120; border-radius: var(--radius-md)"><span class="bn-loading" role="status" aria-label="Generating"><span class="bn-spin" aria-hidden="true"></span></span></span></span></sc-if>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+<span class="text-xs" style="font-weight: 600">Listing banner</span>
+<span class="bn-slot" style="display: block; position: relative; overflow: hidden; width: 100%; max-width: 334px; aspect-ratio: 334 / 120; border-radius: var(--radius-lg); background: var(--muted)"><sc-if value="{{genReady}}" hint-placeholder-val="{{ true }}"><img src="{{genSrc}}" alt="Generated banner, listing size" style="display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05)"></sc-if><sc-if value="{{genBusy}}" hint-placeholder-val="{{ false }}"><span class="bn-loading" role="status"><span class="bn-spin" aria-hidden="true"></span><span class="text-xs">Generating…</span></span></sc-if></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+
+<span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><span class="text-xs" style="font-weight: 600">Web page banner</span><span style="display: inline-flex; flex: none; line-height: 0"><dc-import name="InfoTip" icon="circle-help" size="16" width="sm" title="Where drivers see it" text="At the top of your business page on the Trucker Path website. To see it, open our website and find your business under Services." hint-size="16px,16px"></dc-import></span></span>
+<span class="bn-slot" style="display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 1248 / 150; border-radius: var(--radius-lg); background: var(--muted)"><sc-if value="{{genReady}}" hint-placeholder-val="{{ true }}"><img src="{{genSrc}}" alt="Generated banner, web page size" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if><sc-if value="{{genBusy}}" hint-placeholder-val="{{ false }}"><span class="bn-loading" role="status"><span class="bn-spin" aria-hidden="true"></span><span class="text-xs">Generating…</span></span></sc-if></span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{bLive}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-4)">
+<div style="display: flex; align-items: center; gap: var(--spacing-2)"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--success)"></span><span class="text-sm" style="flex: none; font-weight: 600">Live on your listing</span><span class="text-xs" style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-foreground)">{{bannerName}}</span></div>
+
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)"><span class="text-xs" style="font-weight: 600">Listing banner</span><span style="display: block; overflow: hidden; width: 100%; max-width: 334px; aspect-ratio: 334 / 120; border-radius: var(--radius-lg); background: var(--muted)"><img src="{{bannerSrc}}" alt="Banner on your listing" style="display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); filter: {{bannerFilter}}"></span></div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)"><span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><span class="text-xs" style="font-weight: 600">Web page banner</span><span style="display: inline-flex; flex: none; line-height: 0"><dc-import name="InfoTip" icon="circle-help" size="16" width="sm" title="Where drivers see it" text="At the top of your business page on the Trucker Path website. To see it, open our website and find your business under Services." hint-size="16px,16px"></dc-import></span></span><span style="display: block; overflow: hidden; width: 100%; aspect-ratio: 1248 / 150; border-radius: var(--radius-lg); background: var(--muted)"><img src="{{bannerSrc}}" alt="Banner on your web page" style="display: block; width: 100%; height: 100%; object-fit: cover; filter: {{bannerFilter}}"></span></div>
+
+<sc-if value="{{canEdit}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-4)"><dc-import name="Button" variant="outline" label="Change Banner" on-press="{{changeBanner}}" hint-size="140px,36px"></dc-import><span class="lp-danger" style="display: inline-flex"><dc-import name="Button" variant="link" size="sm" label="Remove" on-press="{{removeBanner}}" hint-size="56px,20px"></dc-import></span></div></sc-if>
+</div>
+</sc-if><input id="lp-banner" type="file" accept="image/jpeg,image/png" onChange="{{addBanner}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"><sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><div class="bn-plus" style="position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-6); padding: var(--spacing-6); border: 1px solid var(--border); border-radius: var(--radius-xl); background: linear-gradient(100deg, var(--info-muted) 0%, var(--brand-muted) 100%); color: var(--foreground)">
+
+<div style="display: flex; flex-direction: column; flex: 1 1 280px; min-width: 0">
+<span style="display: flex"><dc-import name="Badge" variant="plus" label="PLUS" hint-size="70px,24px"></dc-import></span>
+<span class="text-3xl" style="margin-top: var(--spacing-4); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; text-wrap: balance">AI banners that bring drivers <span style="color: var(--brand)">to your stop</span></span>
+<span style="display: flex; flex-direction: column; gap: var(--spacing-2); margin-top: var(--spacing-4)"><span class="text-sm" style="display: flex; align-items: center; gap: var(--spacing-2); color: var(--muted-foreground)">{{promoLine}}</span><span class="text-sm" style="display: flex; align-items: center; gap: var(--spacing-2); color: var(--muted-foreground)">Shown first when drivers open your listing</span></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2) var(--spacing-4); margin-top: var(--spacing-5)"><dc-import name="Button" label="{{upsell.cta}}" icon="arrow-right" icon-position="end" href="{{upsell.href}}" hint-size="200px,36px"></dc-import><span class="text-xs" style="color: var(--muted-foreground)">{{upsell.note}}</span></span>
+</div>
+
+
+
+<sc-if value="{{promoFour}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: relative; flex: 0 0 360px; height: 200px">
+<span style="position: absolute; right: 24px; top: 0; width: 150px; height: 150px; border-radius: var(--radius-full); background: var(--brand-vivid); opacity: 0.32; filter: blur(40px)"></span><span style="position: absolute; left: 20px; bottom: 0; width: 130px; height: 130px; border-radius: var(--radius-full); background: var(--info); opacity: 0.2; filter: blur(40px)"></span>
+<span class="bnc-form bn-glass" style="position: absolute; left: 40px; top: 5px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; width: 280px; padding: 14px; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg)"><span style="font-size: 10px; line-height: 12px; font-weight: 500; color: var(--muted-foreground)">Headline</span><span style="display: flex; align-items: center; box-sizing: border-box; height: 28px; padding: 0 var(--spacing-2); border: 1px solid color-mix(in srgb, var(--background) 70%, transparent); border-radius: var(--radius-md); background: color-mix(in srgb, var(--background) 70%, transparent)"><span class="bnc-t1" style="display: inline-block; overflow: hidden; white-space: nowrap; font-size: 11px; line-height: 14px; font-weight: 700; color: var(--foreground)">Fast, Reliable Truck Repair</span></span><span style="display: flex; align-items: center; box-sizing: border-box; height: 28px; padding: 0 var(--spacing-2); border: 1px solid color-mix(in srgb, var(--background) 70%, transparent); border-radius: var(--radius-md); background: color-mix(in srgb, var(--background) 70%, transparent)"><span class="bnc-t2" style="display: inline-block; overflow: hidden; white-space: nowrap; font-size: 10px; line-height: 14px; font-weight: 500; color: var(--foreground)">Expert service to keep your fleet moving.</span></span><span class="bnc-meta" style="display: flex; align-items: center; gap: 8px; margin-top: 12px"><img src="./assets/fdf21b67f6c646185568e1eccddbab8d.svg" alt="" style="display: block; flex: none; width: 22px; height: 28px; margin: -2px 0"><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 11px; line-height: 14px; font-weight: 600; color: var(--foreground); white-space: nowrap">ABC Truck Repair</span><span style="font-size: 10px; line-height: 12px; color: var(--muted-foreground)">Call (888) 555-0147</span></span></span><span class="bnc-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px; align-self: flex-end; height: 26px; margin-top: 2px; padding: 0 10px; border-radius: var(--radius-md); background: var(--brand); color: var(--brand-foreground); font-size: 11px; font-weight: 500"><dc-import name="Icon" icon="sparkles" size="12" stroke-width="{{ 2 }}" hint-size="12px,12px"></dc-import>Generate</span></span>
+<span class="bnc-grid" style="position: absolute; inset: 0; display: flex; align-items: center; perspective: 900px"><span class="bnc-cam" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; transform-origin: 30% 30%"><span class="bnc-c dim" style="position: relative; display: block; aspect-ratio: 2190 / 718"><svg class="bnc-sk" viewBox="0 0 219 72" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; color: var(--brand); background: color-mix(in srgb, var(--background) 60%, transparent); border-radius: var(--radius-md)"><rect x="1" y="1" width="217" height="70" rx="6" pathLength="1"/><circle cx="22" cy="22" r="10" pathLength="1"/><path d="M40 18H110M40 28H95" pathLength="1"/><rect x="14" y="48" width="70" height="12" rx="6" pathLength="1"/><path d="M132 1L112 71" pathLength="1"/></svg><span class="bnc-img" style="position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--shadow-sm)"><img src="./assets/ae86189d0366a31e0873dfdac13c15fc.png" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05)"></span></span><span class="bnc-c pick" style="position: relative; display: block; aspect-ratio: 2190 / 718"><svg class="bnc-sk" viewBox="0 0 219 72" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; color: var(--brand); background: color-mix(in srgb, var(--background) 60%, transparent); border-radius: var(--radius-md)"><rect x="1" y="1" width="217" height="70" rx="6" pathLength="1"/><rect x="12" y="8" width="36" height="12" rx="3" pathLength="1"/><path d="M12 32H92M12 42H80" pathLength="1"/><circle cx="18" cy="58" r="6" pathLength="1"/><path d="M30 58H80M112 1L126 36L112 71" pathLength="1"/></svg><span class="bnc-img" style="position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--shadow-sm)"><img src="./assets/ac0d3d25abd21d42c875ff00553e37f6.png" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05)"></span><span class="bnc-ring" style="position: absolute; inset: -4px; border: 2px solid var(--brand); border-radius: var(--radius-lg)"><span style="position: absolute; right: -9px; top: -9px; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border: 2px solid var(--background); border-radius: var(--radius-full); background: var(--brand); color: var(--brand-foreground)"><dc-import name="Icon" icon="check" size="12" stroke-width="{{ 2.5 }}" hint-size="12px,12px"></dc-import></span></span></span><span class="bnc-c dim" style="position: relative; display: block; aspect-ratio: 2190 / 718"><svg class="bnc-sk" viewBox="0 0 219 72" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; color: var(--brand); background: color-mix(in srgb, var(--background) 60%, transparent); border-radius: var(--radius-md)"><rect x="1" y="1" width="217" height="70" rx="6" pathLength="1"/><path d="M12 14H60M12 32H104M12 42H82" pathLength="1"/><rect x="12" y="52" width="80" height="12" rx="6" pathLength="1"/><path d="M140 71Q170 30 218 20" pathLength="1"/></svg><span class="bnc-img" style="position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--shadow-sm)"><img src="./assets/51d27ab34e0fa5dc4a33d6d6a076dfe1.png" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05)"></span></span><span class="bnc-c dim" style="position: relative; display: block; aspect-ratio: 2190 / 718"><svg class="bnc-sk" viewBox="0 0 219 72" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; color: var(--brand); background: color-mix(in srgb, var(--background) 60%, transparent); border-radius: var(--radius-md)"><rect x="1" y="1" width="217" height="70" rx="6" pathLength="1"/><rect x="12" y="8" width="50" height="14" rx="7" pathLength="1"/><path d="M12 34H82M12 44H72" pathLength="1"/><rect x="12" y="52" width="70" height="12" rx="6" pathLength="1"/><path d="M100 62L218 50" pathLength="1"/></svg><span class="bnc-img" style="position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--shadow-sm)"><img src="./assets/ba678ca845ee9c072ebd12fb74784089.png" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05)"></span></span></span></span>
+</div></sc-if><sc-if value="{{promoTwo}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: relative; flex: 0 0 360px; height: 200px">
+<span style="position: absolute; right: 24px; top: 0; width: 150px; height: 150px; border-radius: var(--radius-full); background: var(--brand-vivid); opacity: 0.32; filter: blur(40px)"></span><span style="position: absolute; left: 20px; bottom: 0; width: 130px; height: 130px; border-radius: var(--radius-full); background: var(--info); opacity: 0.2; filter: blur(40px)"></span>
+<span class="bnc-form bn-glass" style="position: absolute; left: 40px; top: 5px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; width: 280px; padding: 14px; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg)"><span style="font-size: 10px; line-height: 12px; font-weight: 500; color: var(--muted-foreground)">Headline</span><span style="display: flex; align-items: center; box-sizing: border-box; height: 28px; padding: 0 var(--spacing-2); border: 1px solid color-mix(in srgb, var(--background) 70%, transparent); border-radius: var(--radius-md); background: color-mix(in srgb, var(--background) 70%, transparent)"><span class="bnc-t1" style="display: inline-block; overflow: hidden; white-space: nowrap; font-size: 11px; line-height: 14px; font-weight: 700; color: var(--foreground)">Fast, Reliable Truck Repair</span></span><span style="display: flex; align-items: center; box-sizing: border-box; height: 28px; padding: 0 var(--spacing-2); border: 1px solid color-mix(in srgb, var(--background) 70%, transparent); border-radius: var(--radius-md); background: color-mix(in srgb, var(--background) 70%, transparent)"><span class="bnc-t2" style="display: inline-block; overflow: hidden; white-space: nowrap; font-size: 10px; line-height: 14px; font-weight: 500; color: var(--foreground)">Expert service to keep your fleet moving.</span></span><span class="bnc-meta" style="display: flex; align-items: center; gap: 8px; margin-top: 12px"><img src="./assets/fdf21b67f6c646185568e1eccddbab8d.svg" alt="" style="display: block; flex: none; width: 22px; height: 28px; margin: -2px 0"><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 11px; line-height: 14px; font-weight: 600; color: var(--foreground); white-space: nowrap">ABC Truck Repair</span><span style="font-size: 10px; line-height: 12px; color: var(--muted-foreground)">Call (888) 555-0147</span></span></span><span class="bnc-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px; align-self: flex-end; height: 26px; margin-top: 2px; padding: 0 10px; border-radius: var(--radius-md); background: var(--brand); color: var(--brand-foreground); font-size: 11px; font-weight: 500"><dc-import name="Icon" icon="sparkles" size="12" stroke-width="{{ 2 }}" hint-size="12px,12px"></dc-import>Generate</span></span>
+<span class="bnc-grid" style="position: absolute; inset: 0; display: flex; align-items: center; perspective: 900px"><span class="bnc-cam2" style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; transform-origin: 30% 30%"><span class="bnc-c" style="position: relative; display: block; width: 62%; aspect-ratio: 334 / 120"><svg class="bnc-sk" viewBox="0 0 200 72" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; color: var(--brand); background: color-mix(in srgb, var(--background) 60%, transparent); border-radius: var(--radius-md)"><rect x="1" y="1" width="198" height="70" rx="6" pathLength="1"/><rect x="12" y="8" width="36" height="12" rx="3" pathLength="1"/><path d="M12 32H92M12 42H80" pathLength="1"/><circle cx="18" cy="58" r="6" pathLength="1"/><path d="M30 58H80M108 1L122 36L108 71" pathLength="1"/></svg></span><span class="bnc-c" style="position: relative; display: block; width: 100%; aspect-ratio: 1248 / 150"><svg class="bnc-sk" viewBox="0 0 360 43" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; color: var(--brand); background: color-mix(in srgb, var(--background) 60%, transparent); border-radius: var(--radius-md)"><rect x="1" y="1" width="358" height="41" rx="6" pathLength="1"/><rect x="12" y="14" width="34" height="15" rx="3" pathLength="1"/><path d="M58 16H168M58 27H138" pathLength="1"/><rect x="184" y="14" width="62" height="15" rx="7.5" pathLength="1"/><path d="M276 1L290 21.5L276 42" pathLength="1"/></svg></span></span></span>
+</div></sc-if>
+</div></sc-if>
+</section>
+<section style="padding: calc(var(--spacing) * 5.5) var(--spacing-6) calc(var(--spacing) * 6.5)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); margin-bottom: var(--spacing-4)"><div style="display: flex; align-items: center; gap: var(--spacing-2)"><h2 class="text-base" style="margin: 0; font-weight: 600">Video</h2><sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><dc-import name="Badge" variant="tag" label="Plus" hint-size="64px,20px"></dc-import></sc-if></div><p class="text-xs" style="margin: 0; color: var(--muted-foreground)">One short video of your store. Uploading a new one replaces it.</p></div><sc-if value="{{pastdue}}" hint-placeholder-val="{{ false }}"><div class="lp-upsell" style="display: flex; align-items: center; gap: var(--spacing-3); margin-bottom: var(--spacing-5); padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-lg); background: var(--warning-muted); color: var(--foreground)"><span class="text-sm" style="flex: 1; min-width: 0; font-weight: 500">Plus stays on for now. Update your card to edit this.</span><span style="flex: none"><dc-import name="Button" size="sm" icon="credit-card" label="Update Card" href="console-billing-modal-card-pastdue.dc.html" hint-size="128px,32px"></dc-import></span></div></sc-if><sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><div class="lp-upsell" style="display: flex; align-items: center; gap: var(--spacing-3); margin-bottom: var(--spacing-5); padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-lg); background: linear-gradient(100deg, var(--brand-muted) 0%, var(--info-muted) 100%); color: var(--foreground)"><span class="text-sm" style="flex: 1; min-width: 0; font-weight: 500">Add a video to your listing.</span><span style="flex: none"><dc-import name="Button" size="sm" icon="lock" label="Unlock With Plus" href="console-promote.dc.html" hint-size="148px,32px"></dc-import></span></div></sc-if>
+
+<input id="lp-video" type="file" accept="video/mp4,video/quicktime" onChange="{{addVideo}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+<sc-if value="{{noVideo}}" hint-placeholder-val="{{ true }}"><div role="button" aria-disabled="{{videoOff}}" onClick="{{pickVideo}}" onDragOver="{{over}}" onDrop="{{dropVideo}}" class="{{videoDropCls}} text-xs" style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1); box-sizing: border-box; padding: calc(var(--spacing) * 10) var(--spacing-6); border: 1.5px dashed var(--input); border-radius: var(--radius-lg); background: var(--canvas); color: var(--muted-foreground); text-align: center; opacity: {{videoOpacity}}; cursor: {{videoCursor}}"><span style="display: inline-flex; margin-bottom: var(--spacing-2); color: var(--subtle-foreground)"><dc-import name="Icon" icon="video" stroke-width="1.5" size="28" hint-size="28px,28px"></dc-import></span><span class="text-sm" style="font-weight: 500; color: var(--foreground)">Drag a video here or <span style="font-weight: 600; color: var(--brand-hover)">click to upload</span></span><span>MP4 or MOV · up to 60 seconds · up to 200 MB</span></div></sc-if>
+<sc-if value="{{hasVideo}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-4); padding: var(--spacing-3); border: 1px solid var(--border); border-radius: var(--radius-lg)"><span style="position: relative; display: flex; flex: none; align-items: center; justify-content: center; width: calc(var(--spacing) * 40); aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-md); background: var(--inverse); color: var(--inverse-foreground)"><video src="{{videoSrc}}" muted playsinline preload="metadata" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video><span style="position: relative; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--overlay)"><dc-import name="Icon" icon="video" size="16" hint-size="16px,16px"></dc-import></span></span><span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: 1 1 200px; min-width: 0"><span class="text-sm" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500">{{videoName}}</span><span class="text-xs" style="color: var(--muted-foreground)">Shown in Photos &amp; Videos on your listing.</span></span><span style="display: flex; flex: none; align-items: center; gap: var(--spacing-2)"><dc-import name="Button" variant="outline" size="sm" label="Replace" on-press="{{pickVideo}}" hint-size="80px,32px"></dc-import><dc-import name="Button" variant="outline" size="icon-sm" icon="trash-2" label="Remove video" on-press="{{removeVideo}}" hint-size="28px,28px"></dc-import></span></div></sc-if>
+
+</section>
+</div>
+</div>
+<aside class="lp-preview" style="box-sizing: border-box; margin: -1px 0; padding: calc(var(--spacing) * 5.5) calc(var(--spacing) * 5.5) calc(var(--spacing) * 10); border: 1px solid var(--divider); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: var(--card)">
+<h2 class="text-base" style="margin: 0; font-weight: 600">Driver View</h2>
+<p class="text-xs" style="margin: calc(var(--spacing) * 0.75) 0 var(--spacing-1); color: var(--muted-foreground)">How your listing looks in the app.</p>
+<div style="display: flex; justify-content: center; margin-top: calc(var(--spacing) * 10)"><div style="position: sticky; top: calc(56px + var(--spacing-6))"><dc-import name="DriverPhonePreview" focus="{{focus}}" banner="{{pvBanner}}" photos="{{pvPhotos}}" foods="{{pvFoods}}" hint-size="335px,706px"></dc-import></div></div>
+</aside>
+</div>
+<div class="lp-savebar"><dc-import name="Button" size="lg" label="Save" full-width="{{ true }}" on-press="{{save}}" hint-size="100%,44px"></dc-import></div>
+</main>
+</div>
+</div>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div style="position: fixed; z-index: 70; left: 50%; bottom: var(--spacing-6); transform: translateX(-50%)"><dc-import name="Toast" variant="inverse" message="{{toast}}" hint-size="320px,44px"></dc-import></div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"plan":{"editor":"enum","options":["free","ended","starter","pastdue"],"default":"starter"},"food":{"editor":"enum","options":["off","empty","added","filled"],"default":"off"},"view":{"editor":"enum","options":["compose","options","generating","history","own","live"],"default":"compose"},"regen":{"editor":"enum","options":["off","on"],"default":"off"},"form":{"editor":"enum","options":["empty","filled","web","button"],"default":"empty"},"promo":{"editor":"enum","options":["two","four"],"default":"two"},"$preview":{"width":1440,"height":2680}}'>
+class Component extends DCLogic {
+  renderVals() {
+
+
+
+    const planP = this.props.plan ?? 'free';
+    const pastdue = planP === 'pastdue', ended = planP === 'ended';
+    const starter = planP === 'starter' || pastdue;
+    const canEdit = starter && !pastdue;
+    const st = this.state || {};
+
+    const say = (msg) => { this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2500); };
+
+
+
+
+
+    const form0 = this.props.form ?? 'empty';
+    const PRE = form0 === 'empty' ? {} : (this.props.view === 'own'
+      ? { ownListFile: 'banner-1002x360.jpg', ownListSrc: './assets/ac0d3d25abd21d42c875ff00553e37f6.png', ownWebFile: 'banner-3744x450.jpg', ownWebSrc: './assets/ac0d3d25abd21d42c875ff00553e37f6.png' }
+      : { h1: 'Clean Showers', h2: 'Open 24/7', logoFile: 'sierra-pass-logo.svg', logoSrc: './assets/d785cd0d7127fe20f48af9487694492f.svg', photoFile: 'storefront.jpg', photoSrc: './assets/1d8093733130640afa86d1b0272e7356.jpg', cta: form0 === 'web' ? 'web' : form0 === 'button' ? 'btn' : 'phone', web: form0 === 'web' ? 'www.sierrapass.com' : '', customLabel: form0 === 'button' ? 'RESERVE A SPOT' : '' });
+    const a = Object.assign({ logo: 'text', photo: 'ai', cta: 'phone', hours: true }, PRE, st.a || {});
+    const put = (p) => this.setState({ a: Object.assign({}, a, p) });
+    const needFile = (a.logo === 'up' && !a.logoFile) || (a.photo === 'up' && !a.photoFile);
+    const bgs = ['linear-gradient(90deg, var(--inverse) 0 62%, var(--muted-foreground) 62%)', 'linear-gradient(90deg, var(--info) 0 62%, var(--border) 62%)', 'linear-gradient(90deg, var(--muted) 0 62%, var(--subtle-foreground) 62%)', 'linear-gradient(90deg, var(--foreground) 0 58%, var(--warning) 58% 60%, var(--muted-foreground) 60%)'];
+
+
+    const maxPhotos = Infinity; // 2026-11-23 (gan yu): no photo limit on any plan — Free and Plus can both upload several
+    const photos = st.photos || [];
+    const n1 = (st.n || 0) + 1;
+    const okImg = (fl, mb) => /image\/(jpeg|png)/.test(fl.type) && fl.size <= mb * 1024 * 1024;
+    const takePhotos = (list) => {
+      const files = Array.from(list || []);
+      const room = maxPhotos - photos.length;
+      const good = files.filter((fl) => okImg(fl, 10)).slice(0, Math.max(0, room));
+      if (files.length && !good.length) { say(room <= 0 ? 'You can add up to ' + maxPhotos + (maxPhotos === 1 ? ' photo' : ' photos') : 'Use JPG or PNG files up to 10 MB'); return; }
+      if (files.length > good.length) say('Some files were skipped: JPG or PNG up to 10 MB');
+      this.setState({ photos: photos.concat(good.map((fl) => ({ name: fl.name, src: URL.createObjectURL(fl) }))), focus: 'photos#' + n1, n: n1 });
+    };
+    const foodMode = this.props.food ?? 'off';
+    const foodOn = foodMode !== 'off';
+
+    const listingTabs = foodOn
+      ? 'truck-stop-listing-info.dc.html, truck-stop-listing-location.dc.html, truck-stop-listing-hours.dc.html, truck-stop-listing-photos.dc.html, truck-stop-listing-parking.dc.html'
+      : starter
+        ? 'console-listing-info-starter.dc.html, console-listing-location-starter.dc.html, console-listing-hours-starter.dc.html, console-listing-photos.dc.html, console-listing-parking-starter.dc.html'
+        : 'console-listing-info.dc.html, console-listing-location.dc.html, console-listing-hours.dc.html, console-listing-photos-free.dc.html, console-listing-parking.dc.html';
+
+    const FOOD = [['./assets/a833e0f084c637a89ba74b12337ee683.jpg', 'Cheeseburger', '4.99'], ['./assets/abae5cc7845976ab6bdf38015b93c0c3.jpg', 'Bacon Sandwich', '3.99'], ['./assets/6ac5f5a74fdcb862f4d901465540b3ad.jpg', 'Salad', '3.99']];
+    const foods = st.foods || (foodMode === 'filled' ? FOOD.map((x) => ({ src: x[0], name: x[1], price: x[2] })) : foodMode === 'added' ? FOOD.map((x) => ({ src: x[0], name: '', price: '' })) : []);
+    const setFoods = (next) => this.setState({ foods: next });
+    const takeFoods = (list) => {
+      const files = Array.from(list || []);
+      const good = files.filter((fl) => okImg(fl, 5));
+      if (files.length && !good.length) { say('Use JPG or PNG files up to 5 MB'); return; }
+      if (files.length > good.length) say('Some files were skipped: JPG or PNG up to 5 MB');
+      this.setState({ foods: foods.concat(good.map((fl) => ({ src: URL.createObjectURL(fl), name: '', price: '' }))), focus: 'food#' + n1, n: n1 });
+    };
+    const fileOf = (e) => (e && e.target && e.target.files && e.target.files[0]) || null;
+    const clearInput = (e) => { if (e && e.target) e.target.value = ''; };
+    const aiFile = (key, mb) => (e) => { const fl = fileOf(e); clearInput(e); if (!fl) return; if (fl.size > mb * 1024 * 1024) { say('That file is over ' + mb + ' MB'); return; } this.setState({ a: Object.assign({}, st.a || { logo: 'text', photo: 'ai', cta: 'phone', hours: true }, { [key]: fl.name }) }); };
+    const open = (id) => () => { const el = document.getElementById(id); if (el) el.click(); };
+    return {
+
+
+      planCls: 'lp-free', navCls: 'lp-segnav', segHrefs: listingTabs,
+      save: () => say('Listing saved'), toast: st.toast || '', hasToast: !!st.toast,
+
+      photos: photos.map((p, k) => ({ name: p.name, src: p.src, cover: k === 0, canCover: k > 0, setCover: () => { this.setState({ photos: [p].concat(photos.filter((x, j) => j !== k)), focus: 'photos#' + n1, n: n1 }); say('Cover photo updated'); }, remove: () => this.setState({ photos: photos.filter((x, j) => j !== k), focus: 'photos#' + n1, n: n1 }) })),
+      hasPhotos: photos.length > 0, noPhotos: photos.length === 0, canAddPhoto: photos.length < maxPhotos,
+      addPhotos: (e) => { takePhotos(e && e.target ? e.target.files : []); clearInput(e); },
+      over: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      dropPhotos: (e) => { if (e && e.preventDefault) e.preventDefault(); takePhotos(e && e.dataTransfer ? e.dataTransfer.files : []); },
+      pvPhotos: photos.map((p) => p.src),
+      bannerSrc: st.banner ? st.banner.src : '', bannerName: st.banner ? st.banner.name : '', hasBanner: !!st.banner,
+      pvBanner: st.banner ? st.banner.src : '',
+      addBanner: (e) => { const fl = fileOf(e); clearInput(e); if (!fl) return; if (!okImg(fl, 10)) { say('Use a JPG or PNG up to 10 MB'); return; } this.setState({ banner: { name: fl.name, src: URL.createObjectURL(fl) }, focus: 'about#' + n1, n: n1 }); say('Banner added to your listing'); },
+      removeBanner: () => this.setState({ banner: null, focus: 'about#' + n1, n: n1 }),
+      pickVideo: open('lp-video'),
+      addVideo: (e) => { const fl = fileOf(e); clearInput(e); if (!fl) return; if (!/video\/(mp4|quicktime)/.test(fl.type) || fl.size > 200 * 1024 * 1024) { say('Use an MP4 or MOV up to 200 MB'); return; } this.setState({ video: fl.name }); say('Video uploaded. It’s live on your listing'); },
+      hasVideo: !!st.video, videoName: st.video || '', removeVideo: () => { this.setState({ video: '' }); say('Video removed'); }, videoLabel: st.video ? 'Replace Video' : 'Upload a Video',
+      addLogoPick: open('lp-addLogo'), addPhotoPick: open('lp-addPhoto'), addOldPick: open('lp-addOld'),
+      ai: () => this.setState({ aiOpen: true, focus: 'about#' + n1, n: n1 }), upload: open('lp-banner'),
+      focus: st.focus || (foodOn ? 'food#0' : ''),
+
+
+      foodOn, hasFoods: foods.length > 0,
+      foods: foods.map((f, k) => ({
+        src: f.src, name: f.name, price: f.price, alt: f.name || 'Dish photo',
+        setName: (v) => setFoods(foods.map((x, j) => (j === k ? Object.assign({}, x, { name: String(v ?? '').slice(0, 35) }) : x))),
+        setPrice: (v) => setFoods(foods.map((x, j) => (j === k ? Object.assign({}, x, { price: String(v ?? '') }) : x))),
+        point: () => this.setState({ focus: 'food#' + n1, n: n1 }),
+        remove: () => { this.setState({ foods: foods.filter((x, j) => j !== k), focus: 'food#' + n1, n: n1 }); say('Dish removed'); },
+      })),
+      addFoods: (e) => { takeFoods(e && e.target ? e.target.files : []); clearInput(e); },
+      dropFoods: (e) => { if (e && e.preventDefault) e.preventDefault(); takeFoods(e && e.dataTransfer ? e.dataTransfer.files : []); },
+
+      pvFoods: foodOn ? foods.map((f) => ({ src: f.src, name: f.name, price: f.price })) : undefined,
+      aiOpen: starter && (st.aiOpen ?? true),
+
+      promoNote: starter ? '1 Add a logo or photo · 2 Get 4 designs · 3 Pick one' : ended ? 'Basic listings don’t show a banner. Plus adds one, designed for you · $49/month' : 'Basic listings don’t show a banner. Plus adds one, designed for you · $49/month after 7 days free',
+      logoDesc: a.logo === 'up' ? 'PNG or SVG with a transparent background. Used exactly as is.' : 'Your business name is set in bold type instead.',
+      photoDesc: a.photo === 'up' ? 'Your store, trucks, bay or products. No people, no text.' : 'A bright daytime photo that matches your service.',
+
+      moreOpen: !!a.more, toggleMore: () => put({ more: !a.more }), moreRot: a.more ? 'rotate(180deg)' : 'none',
+      moreSummary: 'Sierra Pass Travel Center · Call (209) 555-0142 · hours shown', closeAi: () => this.setState({ aiOpen: false }), editAi: () => this.setState({ aiOpen: true }),
+      always: true,
+      logoUp: a.logo === 'up', logoText: a.logo === 'text', pickLogoUp: () => put({ logo: 'up' }), pickLogoText: () => put({ logo: 'text' }),
+      photoUp: a.photo === 'up', photoAi: a.photo === 'ai', pickPhotoUp: () => put({ photo: 'up' }), pickPhotoAi: () => put({ photo: 'ai' }),
+      logoFile: a.logoFile || 'Upload logo', addLogo: aiFile('logoFile', 5),
+      photoFile: a.photoFile || 'Upload photo', addPhoto: aiFile('photoFile', 10),
+      oldFile: a.oldFile || 'Upload banner', addOld: aiFile('oldFile', 10),
+      setH1: (v) => put({ h1: v }), setH2: (v) => put({ h2: v }), setTwo: (v) => put({ two: !!v }), setHours: (v) => put({ hours: !!v }),
+      ctaPhone: a.cta === 'phone', ctaWeb: a.cta === 'web', ctaBtn: a.cta === 'btn',
+      pickPhone: () => put({ cta: 'phone' }), pickWeb: () => put({ cta: 'web' }), pickBtn: () => put({ cta: 'btn' }),
+      webNote: 'No website on your listing yet. Add one in Business info to use this.',
+      hoursNote: 'From your listing: 6:00 AM – 10:00 PM',
+      genState: needFile ? 'disabled' : 'default',
+      generate: () => { this.setState({ aiOpen: false, gen: true, pick: null }); say('Designing 4 banner options from your listing…'); },
+      hasOptions: !!st.gen,
+      options: [1, 2, 3, 4].map((k) => ({ title: 'Option ' + k, bg: bgs[k - 1], on: st.pick === k, border: st.pick === k ? '2px solid var(--brand)' : '1px solid var(--divider)', pick: () => this.setState({ pick: k }) })),
+      useState: st.pick ? 'default' : 'disabled',
+      useIt: () => { this.setState({ gen: false, banner: { name: 'AI banner · Option ' + st.pick, src: './assets/7629aa0dae71e4a542e599828d3a0217.webp' }, focus: 'about#' + n1, n: n1 }); say('Banner added to your listing'); },
+      free: !starter, starter,
+
+      bnHead: starter ? 'A custom banner for your listing' : 'Get a custom banner.', bnHi: starter ? '' : 'Try Plus free for 7 days.',
+      bnBody: 'Drivers see it first when they open your listing. We design it for you from your name, phone and services.',
+      photoHint: 'JPG or PNG, up to 10 MB each. The cover photo shows first in the app',
+      videoState: starter ? 'default' : 'disabled',
+      ...(() => {
+
+
+
+        const SRC = ['./assets/ae86189d0366a31e0873dfdac13c15fc.png', './assets/ac0d3d25abd21d42c875ff00553e37f6.png', './assets/51d27ab34e0fa5dc4a33d6d6a076dfe1.png', './assets/ba678ca845ee9c072ebd12fb74784089.png'];
+        const view0 = this.props.view ?? 'compose';
+        const banner = ('banner' in st) ? st.banner : (view0 === 'live' ? { name: 'AI banner', src: SRC[1], idx: 1, filter: 'none' } : null);
+
+
+
+        const regenOn = (this.props.regen ?? 'off') === 'on';
+        const stage = st.stage ?? (regenOn ? (view0 === 'generating' || view0 === 'history' ? 'options' : view0 === 'own' ? 'compose' : view0) : (view0 === 'live' ? 'live' : 'compose'));
+
+        const one = regenOn ? 'idle' : (st.one ?? (view0 === 'generating' ? 'busy' : view0 === 'options' || view0 === 'history' ? 'done' : 'idle'));
+        const REGEN = 3; // sample limit: regenerations allowed after the first banner (待定)
+
+
+        const hist = st.hist || (view0 === 'history' ? [1, 2] : view0 === 'generating' ? [] : [1]);
+        const cur = ('cur' in st) ? st.cur : (hist.length ? hist[hist.length - 1] : 1);
+        const left = ('left' in st) ? st.left : REGEN - Math.max(0, hist.length - 1);
+        const busy = ('busy' in st) ? !!st.busy : view0 === 'generating';
+        const startGen = (next, nextLeft) => { this.setState({ stage: 'options', busy: true, left: nextLeft, hist, focus: 'about#' + n1, n: n1 }); clearTimeout(this._g); this._g = setTimeout(() => { this.setState({ busy: false, cur: next, hist: hist.concat([next]) }); say('New banner is on your listing'); }, 2600); };
+        const FIL = ['none', 'hue-rotate(150deg) saturate(1.1)', 'grayscale(0.7) sepia(0.5) hue-rotate(-20deg)', 'hue-rotate(-50deg) saturate(1.2)'];
+        const mode = a.mode || (view0 === 'own' ? 'own' : 'gen');
+        const takeImg = (key, mb, re, fl) => { if (!fl) return; if (!re.test(fl.type) || fl.size > mb * 1024 * 1024) { say('Use a supported image up to ' + mb + ' MB'); return; } put({ [key + 'File']: fl.name, [key + 'Src']: URL.createObjectURL(fl) }); };
+        const takeBanner = (fl) => { if (!fl) return; if (!okImg(fl, 10)) { say('Use a JPG or PNG up to 10 MB'); return; } this.setState({ stage: 'live', banner: { name: fl.name, src: URL.createObjectURL(fl), filter: 'none' }, focus: 'about#' + n1, n: n1 }); say('Banner added to your listing'); };
+        const takeVideo = (fl) => { if (!fl) return; if (!/video\/(mp4|quicktime)/.test(fl.type) || fl.size > 200 * 1024 * 1024) { say('Use an MP4 or MOV up to 200 MB'); return; } this.setState({ video: fl.name, videoSrc: URL.createObjectURL(fl) }); say('Video uploaded. It’s live on your listing'); };
+        return {
+          bComposer: canEdit && (stage === 'compose' || (stage === 'live' && !banner)), bOptions: canEdit && stage === 'options', bLive: starter && (pastdue ? !!banner : stage === 'live' && !!banner), canEdit, pastdue,
+
+        upsell: ended ? { cta: 'Upgrade to Plus', href: 'console-promote-basic-ended.dc.html', note: '$49/month' } : { cta: 'Start 7-Day Free Trial', href: 'console-promote.dc.html', note: 'Then $49/month' },
+
+          ...(() => { const o = {}; [['ownList', 'Listing banner'], ['ownWeb', 'Web page banner']].forEach(([key, nm]) => {
+            const take = (fl) => { if (!fl) return; if (!okImg(fl, 10)) { say('Use a JPG or PNG up to 10 MB'); return; } this.setState({ a: Object.assign({}, a, { [key + 'File']: fl.name, [key + 'Src']: URL.createObjectURL(fl) }), focus: 'about#' + n1, n: n1 }); say(nm + ' uploaded'); };
+            o['add_' + key] = (e) => { const fl = fileOf(e); clearInput(e); take(fl); };
+            o['drop_' + key] = (e) => { if (e && e.preventDefault) e.preventDefault(); take(e && e.dataTransfer ? e.dataTransfer.files[0] : null); };
+            o['pick_' + key] = open('lp-' + key);
+            o['remove_' + key] = () => { put({ [key + 'File']: '', [key + 'Src']: '' }); say(nm + ' removed'); };
+            o['has_' + key] = !!a[key + 'Src']; o['no_' + key] = !a[key + 'Src']; o['src_' + key] = a[key + 'Src'] || '';
+          }); return o; })(),
+          promoFour: (this.props.promo ?? 'two') === 'four', promoTwo: (this.props.promo ?? 'two') !== 'four', promoLine: (this.props.promo ?? 'two') === 'four' ? 'Write one line, get 4 designs to pick from' : 'Write one line and AI designs your banner',
+          modeGen: mode === 'gen', modeOwn: mode === 'own', genForm: mode === 'gen' && one === 'idle', genResult: mode === 'gen' && one !== 'idle', oneBusy: one === 'busy', oneReady: one === 'done', oneSrc: SRC[1], pickGen: () => put({ mode: 'gen' }), pickOwn: () => put({ mode: 'own' }),
+          bannerSrc: banner ? banner.src : '', bannerName: banner ? banner.name : '', bannerFilter: banner ? (banner.filter || 'none') : 'none',
+
+          pvBanner: starter && stage === 'compose' && mode === 'own' && a.ownListSrc ? a.ownListSrc : starter && !regenOn && stage === 'compose' && mode === 'gen' && one !== 'idle' ? (one === 'done' ? SRC[1] : '') : starter && stage === 'options' ? (busy ? '' : SRC[cur]) : (banner ? banner.src : ''),
+          bCanCancel: !!banner || hist.length > 0, cancelCompose: () => this.setState({ stage: hist.length > 0 ? 'options' : 'live' }),
+          ai: () => this.setState({ stage: 'compose' }), editAi: () => this.setState({ stage: 'compose' }),
+
+          changeBanner: () => this.setState({ stage: 'options', busy: false, cur: banner && typeof banner.idx === 'number' ? banner.idx : cur }),
+
+          generate: () => { if (!regenOn) { if (one !== 'idle') return; this.setState({ one: 'busy', focus: 'about#' + n1, n: n1 }); clearTimeout(this._g); this._g = setTimeout(() => { this.setState({ one: 'done' }); say('Banner added to your listing'); }, 2600); return; } if (busy) return; if (hist.length === 0) { startGen(cur, left); return; } if (left <= 0) { say('No regenerations left'); return; } startGen((hist[hist.length - 1] + 1) % SRC.length, left - 1); },
+          regenerate: () => { if (busy || left <= 0) return; startGen((hist[hist.length - 1] + 1) % SRC.length, left - 1); },
+          genBusy: busy, genReady: !busy, genSrc: SRC[cur],
+
+          hasHist: hist.length > 1 || (busy && hist.length > 0),
+          hist: hist.map((x, k) => ({ title: 'Banner ' + (k + 1), src: SRC[x], on: !busy && x === cur, ring: !busy && x === cur ? '0 0 0 2px var(--brand)' : '0 0 0 1px var(--input)', pick: () => { if (busy || x === cur) return; this.setState({ cur: x, focus: 'about#' + n1, n: n1 }); say('Banner updated on your listing'); } })),
+          regenLabel: busy ? 'Generating…' : left > 0 ? 'Regenerate (' + left + ' Left)' : 'No Regenerations Left',
+          regenState: busy || left <= 0 ? 'disabled' : 'default', editState: busy ? 'disabled' : 'default',
+          addBanner: (e) => { const fl = fileOf(e); clearInput(e); takeBanner(fl); },
+          dropBanner: (e) => { if (e && e.preventDefault) e.preventDefault(); takeBanner(e && e.dataTransfer ? e.dataTransfer.files[0] : null); },
+          removeBanner: () => { this.setState({ banner: null, stage: 'compose', focus: 'about#' + n1, n: n1 }); say('Banner removed'); },
+
+          pickLogo2: open('lp-logo2'), pickPhoto2: open('lp-photo2'),
+          addLogo2: (e) => { const fl = fileOf(e); clearInput(e); takeImg('logo', 5, /image\/(png|svg\+xml)/, fl); }, addPhoto2: (e) => { const fl = fileOf(e); clearInput(e); takeImg('photo', 10, /image\/(jpeg|png)/, fl); },
+          dropLogo: (e) => { if (e && e.preventDefault) e.preventDefault(); takeImg('logo', 5, /image\/(png|svg\+xml)/, e && e.dataTransfer ? e.dataTransfer.files[0] : null); }, dropPhoto: (e) => { if (e && e.preventDefault) e.preventDefault(); takeImg('photo', 10, /image\/(jpeg|png)/, e && e.dataTransfer ? e.dataTransfer.files[0] : null); },
+          hasLogo: !!a.logoSrc, noLogo: !a.logoSrc, logoSrc: a.logoSrc || '', logoName: a.logoSrc ? a.logoFile : 'No logo', logoNote: a.logoSrc ? 'Used exactly as is.' : 'We set your business name in bold type.', logoBtn: a.logoSrc ? 'Replace' : 'Upload', removeLogo: () => put({ logoFile: '', logoSrc: '' }),
+          setWeb: (v) => put({ web: String(v ?? '') }), h1: a.h1 || '', h2: a.h2 || '', webVal: a.web || '',
+          customLabel: a.customLabel || '', setCustomLabel: (v) => put({ customLabel: String(v ?? '').slice(0, 20) }),
+          generateState: (a.cta === 'btn' && !a.customLabel?.trim()) || (a.cta === 'web' && !a.web?.trim()) ? 'disabled' : 'default',
+
+          noVideo: !st.video, hasVideo: !!st.video, videoName: st.video || '', videoSrc: st.videoSrc || '',
+          videoOff: canEdit ? 'false' : 'true', videoOpacity: canEdit ? '1' : '0.5', videoCursor: canEdit ? 'pointer' : 'not-allowed', videoDropCls: canEdit ? 'lp-drop' : '', pickVideo: canEdit ? open('lp-video') : () => {},
+          addVideo: (e) => { const fl = fileOf(e); clearInput(e); takeVideo(fl); },
+          dropVideo: (e) => { if (e && e.preventDefault) e.preventDefault(); if (starter) takeVideo(e && e.dataTransfer ? e.dataTransfer.files[0] : null); },
+          removeVideo: () => { this.setState({ video: '', videoSrc: '' }); say('Video removed'); },
+          hasPhoto: !!a.photoSrc, noPhoto: !a.photoSrc, photoSrc: a.photoSrc || '', photoName: a.photoSrc ? a.photoFile : 'No photo', photoNote: a.photoSrc ? 'Used as the banner background.' : 'We create a daytime photo for your service.', photoBtn: a.photoSrc ? 'Replace' : 'Upload', removePhoto: () => put({ photoFile: '', photoSrc: '' }),
+        };
+      })(),
+    };
+  }
+}
+</script>
+</body>
+</html>

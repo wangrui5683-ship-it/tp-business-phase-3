@@ -1,0 +1,403 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Reviews · States</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0}
+a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
+.st-row{display:flex;flex-direction:column;gap:20px}
+.st-h{display:flex;align-items:baseline;gap:var(--spacing-3);height:40px;margin:0;font-weight:700;color:var(--foreground)}
+.st-h small{font-weight:400;color:var(--muted-foreground)}
+.st-grid{display:grid;gap:40px}
+.st-card{position:relative;display:flex;flex-direction:column;gap:var(--spacing-3);box-sizing:border-box;min-width:0;padding:var(--spacing-6);border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--shadow-sm)}
+.st-tag{display:inline-flex;align-self:flex-start;align-items:center;height:24px;padding:0 var(--spacing-2);border-radius:var(--radius-sm);background:var(--accent);color:var(--muted-foreground);font-weight:600}
+.st-note{margin:auto 0 0;padding-top:var(--spacing-3);color:var(--muted-foreground);line-height:1.5}
+.st-chip{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);box-sizing:border-box;height:36px;padding:0 var(--spacing-2) 0 var(--spacing-3);border:1px solid var(--border);border-radius:var(--radius-full);background:var(--card);color:var(--muted-foreground);font-family:var(--font-sans);font-weight:500;white-space:nowrap}
+.st-chip-on{border-color:var(--brand);background:var(--brand-muted);color:var(--brand)}
+.st-chip-icon{display:inline-flex;line-height:0;color:var(--muted-foreground)}
+.st-chip-on .st-chip-icon{color:var(--brand)}
+.st-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;box-sizing:border-box;padding:0 6px;border-radius:var(--radius-full);background:var(--accent);color:var(--muted-foreground);font-family:var(--font-num);font-variant-numeric:tabular-nums;font-weight:600}
+.st-chip-on .st-count{background:var(--brand);color:var(--brand-foreground, #fff)}
+.st-review{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--spacing-4) var(--spacing-8)}
+.st-who{display:flex;align-items:center;align-self:start;gap:calc(var(--spacing) * 3.5)}
+.st-avatar{display:block;flex:none;width:48px;height:48px;border-radius:var(--radius-full);object-fit:cover;background:var(--background);box-shadow:0 0 0 1px var(--border)}
+.st-reply{box-sizing:border-box;max-width:760px;margin-top:var(--spacing-5);padding:var(--spacing-4) var(--spacing-5);border-radius:var(--radius-lg);background:var(--brand-muted)}
+.st-backdrop{display:flex;align-items:center;justify-content:center;flex:1;box-sizing:border-box;padding:var(--spacing-8);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--foreground) 45%, transparent)}
+.st-dialog{display:flex;flex-direction:column;gap:var(--spacing-5);box-sizing:border-box;width:440px;max-width:100%;padding:var(--spacing-6);border-radius:var(--radius-2xl);background:var(--background);box-shadow:var(--shadow-2xl);font-family:var(--font-sans);color:var(--foreground)}
+.st-x{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin:calc(var(--spacing-2) * -1) calc(var(--spacing-2) * -1) 0 0;border:0;border-radius:var(--radius-md);background:transparent;color:var(--muted-foreground);cursor:pointer}
+.st-danger{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:36px;padding:0 var(--spacing-4);border:0;border-radius:var(--radius-md);background:var(--destructive);color:#fff;font-family:var(--font-sans);font-weight:500;cursor:pointer}
+.st-ta{display:block;box-sizing:border-box;width:100%;height:112px;padding:var(--spacing-3);border:1px solid var(--foreground);border-radius:var(--radius-md);background:var(--background);box-shadow:0 0 0 0.5px var(--foreground), var(--shadow-xs);color:var(--foreground);font-family:var(--font-sans);line-height:1.55;resize:none;outline:none}
+.st-ta-empty{border-color:var(--input);box-shadow:var(--shadow-xs);color:var(--subtle-foreground)}
+.st-ta::placeholder{color:var(--placeholder-foreground);opacity:1}
+.st-menu{display:flex;flex-direction:column;box-sizing:border-box;width:200px;padding:var(--spacing-1);border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--popover);box-shadow:var(--shadow-lg)}
+.st-menu span{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 var(--spacing-3);border-radius:var(--radius-md);color:var(--foreground)}
+.st-select{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:200px;height:36px;padding:0 var(--spacing-3);border:1px solid var(--foreground);border-radius:var(--radius-md);background:var(--background);box-shadow:0 0 0 0.5px var(--foreground)}
+.st-search{display:flex;align-items:center;gap:var(--spacing-2);box-sizing:border-box;width:280px;height:36px;padding:0 var(--spacing-3);border:1px solid var(--foreground);border-radius:var(--radius-md);background:var(--background);box-shadow:0 0 0 0.5px var(--foreground);color:var(--foreground)}
+.st-light{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-4);flex:1;box-sizing:border-box;padding:var(--spacing-5) var(--spacing-6) var(--spacing-6);border-radius:var(--radius-lg);background:color-mix(in srgb, #000 82%, transparent);color:#fff}
+.st-nav{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:var(--radius-full);background:color-mix(in srgb, #fff 16%, transparent);color:#fff;cursor:pointer}
+.st-thumb{display:block;width:56px;height:56px;box-sizing:border-box;border-radius:var(--radius-md);object-fit:cover;opacity:.55}
+.st-thumb-on{opacity:1;box-shadow:0 0 0 2px #fff}
+
+.nd-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;padding:var(--spacing-4) 0}
+
+.nd-chart{position:relative;width:188px;margin:0 auto;padding:10px 12px 8px;box-sizing:border-box;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);box-shadow:0 0 0 4px var(--canvas),0 6px 16px color-mix(in srgb,var(--foreground) 6%,transparent)}
+.nd-head{display:flex;align-items:center;gap:12px}
+.nd-chart .nd-ic{width:24px;height:24px;background:var(--muted);color:var(--subtle-foreground)}
+.nd-art{position:relative;width:300px;max-width:100%;padding:12px 0 2px}
+.nd-art::before{content:"";position:absolute;inset:-28px -150px -16px;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;background-position:center;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);pointer-events:none}
+.nd-row{position:relative;display:flex;align-items:center;gap:12px;width:200px;margin:0 auto 8px;padding:8px 12px;box-sizing:border-box;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);box-shadow:0 0 0 4px var(--canvas)}
+.nd-row.on{border-color:color-mix(in srgb,var(--brand) 55%,transparent);box-shadow:0 0 0 4px var(--brand-muted),0 6px 16px color-mix(in srgb,var(--brand) 14%,transparent)}
+.nd-row.dim{width:176px;opacity:.7}
+.nd-ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:var(--radius-md);background:var(--muted);color:var(--subtle-foreground)}
+.nd-av{display:block;flex:none;width:30px;height:30px;border-radius:var(--radius-full);background:var(--muted)}
+.nd-row.on .nd-ic{background:var(--brand-muted);color:var(--brand)}
+.nd-ln{display:flex;flex-direction:column;gap:6px;flex:1}
+.nd-ln i{display:block;height:6px;border-radius:var(--radius-full);background:var(--muted)}
+.nd-row.on .nd-ln i{background:color-mix(in srgb,var(--brand) 22%,var(--muted))}
+.nd-stars{display:flex;gap:4px;color:var(--border)}
+.nd-row.on .nd-stars{color:color-mix(in srgb,var(--brand) 45%,var(--muted))}
+.nd-title{margin-top:var(--spacing-7);font-weight:600}
+.nd-desc{max-width:440px;margin-top:var(--spacing-1);color:var(--muted-foreground)}
+
+.qr-dlg{display:flex;flex-direction:column;gap:var(--spacing-5);box-sizing:border-box;width:760px;max-width:100%;padding:var(--spacing-6);border-radius:var(--radius-2xl);background:var(--background);box-shadow:var(--shadow-2xl);color:var(--foreground);text-align:left}
+.qr-body{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:start}
+.qr-stage{display:flex;justify-content:center;padding:28px;border-radius:var(--radius-lg);background:var(--muted)}
+.qr-pv{container-type:inline-size;width:100%;max-width:300px}
+.qr-side{display:flex;flex-direction:column;gap:var(--spacing-5);min-width:0}
+.qr-lbl{font-weight:500;color:var(--muted-foreground)}
+@container page (width < 48rem){.qr-body{grid-template-columns:minmax(0,1fr)}}
+.rv-x{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin:calc(var(--spacing-2) * -1) calc(var(--spacing-2) * -1) 0 0;border:0;border-radius:var(--radius-md);background:transparent;color:var(--muted-foreground);cursor:pointer}
+.st-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--divider);border-radius:var(--radius-lg)}
+.st-kpis span{display:flex;flex-direction:column;gap:2px;padding:var(--spacing-3) var(--spacing-4)}
+.st-kpis span+span{border-left:1px solid var(--divider)}
+.st-kpis small{font-size:var(--text-xs);font-weight:500;color:var(--muted-foreground)}
+.st-kpis b{font-family:var(--font-num);font-size:var(--text-2xl);font-weight:600}
+.st-kpis em{font-style:normal;font-size:var(--text-xs);color:var(--muted-foreground)}
+</style>
+</helmet>
+
+<div style="display: flex; flex-direction: column; gap: 60px; box-sizing: border-box; width: 5960px; height: 4196px; padding: 60px; background: var(--canvas); font-family: var(--font-sans); color: var(--foreground)">
+
+<header style="display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-2); height: 96px">
+<h1 class="text-3xl" style="margin: 0; font-weight: 700">Reviews · 状态</h1>
+<p class="text-md" style="margin: 0; color: var(--muted-foreground)">Reviews · All 页面上点击 / 悬停后出现的状态。页面本体见上方三张画板，这里只截取变化的部分。</p>
+</header>
+
+
+<section class="st-row">
+<h2 class="st-h text-xl">① 指标说明 <small class="text-sm">悬停或键盘聚焦每个指标标题右侧的 ⓘ，弹出深色说明面板；移开或按 Esc 关闭</small></h2>
+<div class="st-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); height: 360px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div class="st-card">
+<span class="st-tag text-xs">Hover · {{k.label}}</span>
+<span class="text-xs" style="display: inline-flex; align-items: center; gap: var(--spacing-1); font-weight: 500; color: var(--muted-foreground)">{{k.label}}<dc-import name="InfoTip" title="{{k.label}}" text="{{k.text}}" sections="{{k.sections}}" note="" align="start" size="16" open="{{ true }}" hint-size="16px,16px"></dc-import></span>
+<span style="display: flex; align-items: baseline; gap: var(--spacing-1)"><span class="text-4xl" style="font-weight: 600; font-family: var(--font-num)">{{k.value}}</span><span class="text-sm" style="color: var(--muted-foreground)">{{k.unit}}</span></span>
+</div>
+</sc-for>
+</div>
+</section>
+
+
+<section class="st-row">
+<h2 class="st-h text-xl">② 筛选与排序</h2>
+<div class="st-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); height: 440px">
+<div class="st-card">
+<span class="st-tag text-xs">With photos · 选中</span>
+<div style="display: flex; align-items: center; gap: var(--spacing-3)">
+<dc-import name="Tabs" variant="segmented" items="All:18, Needs reply:3, Replied:15" active="0" hint-size="320px,36px"></dc-import>
+<span aria-hidden="true" style="width: 1px; height: 20px; background: var(--divider)"></span>
+<span class="st-chip st-chip-on text-sm"><span class="st-chip-icon"><dc-import name="Icon" icon="tp-image" size="16" hint-size="16px,16px"></dc-import></span><span>With photos</span><span class="st-count text-xs">6</span></span>
+</div>
+<p class="st-note text-sm">列表只显示带照片的评价，可与 All / Needs reply / Replied 叠加；再点一次取消。</p>
+</div>
+<div class="st-card">
+<span class="st-tag text-xs">排序下拉 · 展开</span>
+<span class="st-select text-sm"><span>Newest first</span><dc-import name="Icon" icon="chevron-up" size="16" hint-size="16px,16px"></dc-import></span>
+<div class="st-menu text-sm" role="listbox" aria-label="Sort reviews">
+<span style="background: var(--accent); font-weight: 500">Newest first<dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import></span>
+<span>Lowest rating</span>
+<span>Highest rating</span>
+</div>
+<p class="st-note text-sm">选中项浅灰底 + 对勾；选择后列表按新顺序重排。</p>
+</div>
+<div class="st-card">
+<span class="st-tag text-xs">搜索 · 无结果</span>
+<span class="st-search text-sm"><span style="display: inline-flex; color: var(--muted-foreground)"><dc-import name="Icon" icon="search" size="16" hint-size="16px,16px"></dc-import></span><span style="flex: 1">scale</span><span style="display: inline-flex; color: var(--muted-foreground)"><dc-import name="Icon" icon="x" size="16" hint-size="16px,16px"></dc-import></span></span>
+<div class="nd-empty">
+<div class="nd-art" aria-hidden="true"><div class="nd-chart">
+<div class="nd-head"><span class="nd-ic"><dc-import name="Icon" icon="search" size="14" hint-size="14px,14px"></dc-import></span><span class="nd-ln"><i style="width: 40%"></i><i style="width: 72%"></i></span></div>
+<svg viewBox="0 0 220 96" width="164" height="72" style="display: block; margin-top: 8px; overflow: visible"><rect x="0" y="4" width="18" height="18" rx="5" style="fill: var(--muted)"></rect><rect x="28" y="6" width="56" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="28" y="16" width="120" height="5" rx="2.5" style="fill: var(--muted)"></rect><line x1="0" y1="32" x2="160" y2="32" style="stroke: var(--divider); stroke-dasharray: 3 4"></line><rect x="0" y="36" width="18" height="18" rx="5" style="fill: var(--muted)"></rect><rect x="28" y="38" width="56" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="28" y="48" width="96" height="5" rx="2.5" style="fill: var(--muted)"></rect><line x1="0" y1="64" x2="160" y2="64" style="stroke: var(--divider); stroke-dasharray: 3 4"></line><rect x="0" y="68" width="18" height="18" rx="5" style="fill: var(--muted)"></rect><rect x="28" y="70" width="56" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="28" y="80" width="132" height="5" rx="2.5" style="fill: var(--muted)"></rect><circle cx="176" cy="42" r="24" style="fill: var(--brand-muted); stroke: var(--brand); stroke-width: 4"></circle><line x1="193" y1="59" x2="210" y2="76" style="stroke: var(--brand); stroke-width: 6; stroke-linecap: round"></line><rect x="164" y="35" width="24" height="4" rx="2" style="fill: var(--brand); opacity: .45"></rect><rect x="164" y="45" width="16" height="4" rx="2" style="fill: var(--brand); opacity: .45"></rect></svg>
+</div></div>
+<b class="nd-title text-base">No reviews match “scale”.</b>
+<span style="margin-top: var(--spacing-5)"><dc-import name="Button" variant="outline" label="Clear Search" hint-size="120px,36px"></dc-import></span>
+</div>
+</div>
+</div>
+</section>
+
+
+<section class="st-row">
+<h2 class="st-h text-xl">③ 回复评价 <small class="text-sm">点击 Reply，回复框在评价下方展开</small></h2>
+<div class="st-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); height: 440px">
+
+<div class="st-card">
+<span class="st-tag text-xs">Reply · 刚打开（未输入）</span>
+<div class="st-review">
+<div class="st-who"><img class="st-avatar" src="{{av.d3}}" alt=""><span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 1.5)"><span class="text-base" style="font-weight: 600">TruckerJ</span><dc-import name="Rating" value="1" size="16" hint-size="88px,16px"></dc-import></span></div>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span class="text-sm" style="color: var(--subtle-foreground)">Sep 23, 2026 · 8:42 PM</span>
+<p class="text-md" style="max-width: 760px; margin: calc(var(--spacing) * 1.5) 0 0; font-weight: 500; line-height: 1.6">DEF pump was out of order again. Had to leave and buy jugs down the road.</p>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); max-width: 760px; margin-top: var(--spacing-4)">
+<textarea aria-label="Public reply" class="st-ta st-ta-empty text-sm" placeholder="Write a public reply…"></textarea>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; gap: var(--spacing-2)"><dc-import name="Button" label="Post Reply" state="disabled" hint-size="100px,36px"></dc-import><dc-import name="Button" variant="outline" label="Cancel" hint-size="76px,36px"></dc-import></div>
+<span class="text-xs" style="color: var(--subtle-foreground); font-family: var(--font-num)">0 / 500</span>
+</div>
+</div>
+</div>
+</div>
+<p class="st-note text-sm">未输入时 Post Reply 置灰。</p>
+</div>
+
+<div class="st-card">
+<span class="st-tag text-xs">Reply · 输入中</span>
+<div class="st-review">
+<div class="st-who"><img class="st-avatar" src="{{av.d3}}" alt=""><span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 1.5)"><span class="text-base" style="font-weight: 600">TruckerJ</span><dc-import name="Rating" value="1" size="16" hint-size="88px,16px"></dc-import></span></div>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span class="text-sm" style="color: var(--subtle-foreground)">Sep 23, 2026 · 8:42 PM</span>
+<p class="text-md" style="max-width: 760px; margin: calc(var(--spacing) * 1.5) 0 0; font-weight: 500; line-height: 1.6">DEF pump was out of order again. Had to leave and buy jugs down the road.</p>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); max-width: 760px; margin-top: var(--spacing-4)">
+<textarea aria-label="Public reply" class="st-ta text-sm">Sorry about that. The DEF pump on lane 3 is fixed now, and we’ve added a backup pump so this doesn’t happen again.</textarea>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; gap: var(--spacing-2)"><dc-import name="Button" label="Post Reply" hint-size="100px,36px"></dc-import><dc-import name="Button" variant="outline" label="Cancel" hint-size="76px,36px"></dc-import></div>
+<span class="text-xs" style="color: var(--subtle-foreground); font-family: var(--font-num)">112 / 500</span>
+</div>
+</div>
+</div>
+</div>
+<p class="st-note text-sm">输入框获得焦点时黑色描边；右下角显示字数。</p>
+</div>
+
+<div class="st-card">
+<span class="st-tag text-xs">Reply · 已发布</span>
+<div class="st-review">
+<div class="st-who"><img class="st-avatar" src="{{av.d3}}" alt=""><span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 1.5)"><span class="text-base" style="font-weight: 600">TruckerJ</span><dc-import name="Rating" value="1" size="16" hint-size="88px,16px"></dc-import></span></div>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span class="text-sm" style="color: var(--subtle-foreground)">Sep 23, 2026 · 8:42 PM</span>
+<p class="text-md" style="max-width: 760px; margin: calc(var(--spacing) * 1.5) 0 0; font-weight: 500; line-height: 1.6">DEF pump was out of order again. Had to leave and buy jugs down the road.</p>
+<div class="st-reply" style="margin-top: var(--spacing-4)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3)">
+<span class="text-label" style="color: var(--subtle-foreground)">Response from Sierra Pass Travel Center</span>
+<span class="text-label" style="display: inline-flex; gap: var(--spacing-1); color: var(--subtle-foreground)"><span>Posted just now</span><span aria-hidden="true">·</span><span style="font-weight: 500; color: var(--brand)">Edit</span><span aria-hidden="true">·</span><span style="font-weight: 500; color: var(--muted-foreground)">Delete</span></span>
+</div>
+<p class="text-sm" style="margin: calc(var(--spacing) * 1.5) 0 0; font-weight: 500; line-height: 1.6">Sorry about that. The DEF pump on lane 3 is fixed now, and we’ve added a backup pump so this doesn’t happen again.</p>
+</div>
+<div class="text-sm" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-2) var(--spacing-4); margin-top: var(--spacing-3)"><span style="display: inline-flex; align-items: center; gap: var(--spacing-2); color: var(--success)"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import><span style="color: var(--foreground)">Reply posted. Drivers can see it under this review in the app.</span></span><span style="display: inline-flex; align-items: center; gap: var(--spacing-1); font-weight: 500; color: var(--brand)">Reply To Next Review<dc-import name="Icon" icon="arrow-right" size="16" hint-size="16px,16px"></dc-import></span></div>
+</div>
+</div>
+<p class="st-note text-sm">发布后回复框收起，回复下显示 “Posted just now · Edit · Delete”，下方一行确认和 Reply To Next Review（没有待回复的了就显示 All caught up）。Needs reply 数字 −1；在 Needs reply 页签里，这条评价保留到切换页签或筛选为止。不弹 Toast。</p>
+</div>
+</div>
+</section>
+
+
+<section class="st-row">
+<h2 class="st-h text-xl">④ 编辑 / 删除回复 <small class="text-sm">Edit 在原位编辑；Delete 弹出确认窗口；操作后底部居中出现 Toast，3 秒后消失</small></h2>
+<div class="st-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); height: 480px">
+
+<div class="st-card">
+<span class="st-tag text-xs">Edit · 原位编辑</span>
+<div class="st-review">
+<div class="st-who"><img class="st-avatar" src="{{av.d2}}" alt=""><span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 1.5)"><span class="text-base" style="font-weight: 600">BigRigMike</span><dc-import name="Rating" value="5" size="16" hint-size="88px,16px"></dc-import></span></div>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span class="text-sm" style="color: var(--subtle-foreground)">Sep 18, 2026 · 6:30 AM</span>
+<p class="text-md" style="max-width: 760px; margin: calc(var(--spacing) * 1.5) 0 0; font-weight: 500; line-height: 1.6">New location, very clean restrooms and the dog park is a nice touch for us drivers with pets.</p>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); max-width: 760px; margin-top: var(--spacing-4)">
+<textarea aria-label="Edit your reply" class="st-ta text-sm">Thanks! The dog park is new, glad your pup liked it.</textarea>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; gap: var(--spacing-2)"><dc-import name="Button" label="Post Reply" hint-size="100px,36px"></dc-import><dc-import name="Button" variant="outline" label="Cancel" hint-size="76px,36px"></dc-import></div>
+<span class="text-xs" style="color: var(--subtle-foreground); font-family: var(--font-num)">52 / 500</span>
+</div>
+</div>
+</div>
+</div>
+<p class="st-note text-sm">浅绿回复块原地变成输入框（预填当前回复），按钮仍是 Post Reply；内容没改时置灰；保存后变回回复块，右上显示「Posted just now · Edit · Delete」，不弹 Toast。</p>
+</div>
+
+<div class="st-card">
+<span class="st-tag text-xs">Delete · 确认窗口</span>
+<div class="st-backdrop">
+<div class="st-dialog" role="alertdialog" aria-modal="true" aria-labelledby="st-del-title">
+<div style="display: flex; align-items: flex-start; gap: var(--spacing-3)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0">
+<h3 id="st-del-title" class="text-lg" style="margin: 0; font-weight: 600">Delete Your Reply?</h3>
+<p class="text-sm" style="margin: 0; line-height: 1.5; color: var(--muted-foreground)">Your reply to BigRigMike will be removed from Trucker Path. Drivers will no longer see it under this review.</p>
+<ul class="text-sm" style="display: flex; flex-direction: column; gap: var(--spacing-2); margin: var(--spacing-3) 0 0; padding: 0; list-style: none; color: var(--foreground)"><li style="display: flex; gap: var(--spacing-2)"><span aria-hidden="true" style="display: inline-flex; flex: none; margin-top: 2px; color: var(--muted-foreground)"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import></span>The review itself stays on your listing.</li><li style="display: flex; gap: var(--spacing-2)"><span aria-hidden="true" style="display: inline-flex; flex: none; margin-top: 2px; color: var(--muted-foreground)"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import></span>The review stays in Replied. It does not go back to Needs reply.</li></ul>
+</div>
+<button type="button" class="st-x" aria-label="Close"><dc-import name="Icon" icon="x" size="22" hint-size="22px,22px"></dc-import></button>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: var(--spacing-2)"><dc-import name="Button" variant="outline" label="Cancel" hint-size="76px,36px"></dc-import><button type="button" class="st-danger text-sm">Delete Reply</button></div>
+</div>
+</div>
+<p class="st-note text-sm">删除后 Toast「Reply deleted」；评价留在 Replied，不回到 Needs reply，Needs reply 数字不变。回复块消失，评价下方重新出现 Reply 按钮，可以再写一条新回复。</p>
+</div>
+
+<div class="st-card">
+<span class="st-tag text-xs">Toast</span>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-4)">
+<dc-import name="Toast" variant="light" message="Reply deleted" hint-size="180px,48px"></dc-import>
+</div>
+<p class="st-note text-sm">页面底部居中，3 秒后自动消失。</p>
+</div>
+</div>
+</section>
+
+
+<section class="st-row">
+<h2 class="st-h text-xl">⑤ 空状态 · 照片预览</h2>
+<div class="st-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); height: 820px">
+<div class="st-card">
+<span class="st-tag text-xs">Needs reply · 全部已回复</span>
+<div class="nd-empty">
+<div class="nd-art" aria-hidden="true"><div class="nd-chart">
+<div class="nd-head"><span class="nd-ic"><dc-import name="Icon" icon="message-circle" size="14" hint-size="14px,14px"></dc-import></span><span class="nd-ln"><i style="width: 40%"></i><i style="width: 72%"></i></span></div>
+<svg viewBox="0 0 220 96" width="164" height="72" style="display: block; margin-top: 8px; overflow: visible"><rect x="0" y="4" width="18" height="18" rx="5" style="fill: var(--muted)"></rect><rect x="28" y="6" width="56" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="28" y="16" width="120" height="5" rx="2.5" style="fill: var(--muted)"></rect><rect x="28" y="34" width="168" height="50" rx="8" style="fill: var(--brand-muted)"></rect><rect x="40" y="45" width="84" height="5" rx="2.5" style="fill: var(--brand); opacity: .45"></rect><rect x="40" y="57" width="128" height="5" rx="2.5" style="fill: var(--brand); opacity: .22"></rect><rect x="40" y="68" width="96" height="5" rx="2.5" style="fill: var(--brand); opacity: .22"></rect><circle cx="196" cy="34" r="16" style="fill: var(--brand)"></circle><path d="M188 34.5l5.5 5.5 10-11" style="fill: none; stroke: var(--card); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round"></path></svg>
+</div></div>
+<b class="nd-title text-base">No reviews here — you’re all caught up.</b>
+</div>
+<p class="st-note text-sm">Needs reply 或 Replied 页签为空时显示（PRD 文案）。</p>
+</div>
+<div class="st-card">
+<span class="st-tag text-xs">还没有评价</span>
+<div class="st-kpis" role="list" aria-label="Metrics with no reviews">
+<span role="listitem"><small>Average rating</small><b>—</b><em>No reviews yet</em></span>
+<span role="listitem"><small>Needs reply</small><b>0</b><em>Replying shows drivers you care</em></span>
+<span role="listitem"><small>Low ratings</small><b>0</b><em>Rated 1–2★ · last 30 days</em></span>
+<span role="listitem"><small>New this period</small><b>—</b><em>Last 30 days</em></span>
+</div>
+<div class="nd-empty">
+<div class="nd-art" aria-hidden="true"><div class="nd-chart">
+<div class="nd-head"><span class="nd-ic"><dc-import name="Icon" icon="star" size="14" hint-size="14px,14px"></dc-import></span><span class="nd-ln"><i style="width: 40%"></i><i style="width: 72%"></i></span></div>
+<svg viewBox="0 0 220 96" width="164" height="72" style="display: block; margin-top: 8px; overflow: visible"><path transform="translate(2,0) scale(1.9)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" style="fill: var(--brand-muted); stroke: var(--brand); stroke-width: 1.4; stroke-linejoin: round"></path><path transform="translate(58,12) scale(1.05)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" style="fill: var(--muted); stroke: var(--border); stroke-width: 1.3; stroke-linejoin: round"></path><path transform="translate(88,12) scale(1.05)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" style="fill: var(--muted); stroke: var(--border); stroke-width: 1.3; stroke-linejoin: round"></path><path transform="translate(118,12) scale(1.05)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" style="fill: var(--muted); stroke: var(--border); stroke-width: 1.3; stroke-linejoin: round"></path><path transform="translate(148,12) scale(1.05)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" style="fill: var(--muted); stroke: var(--border); stroke-width: 1.3; stroke-linejoin: round"></path><rect x="0" y="56" width="8" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="16" y="56" width="204" height="5" rx="2.5" style="fill: var(--muted)"></rect><rect x="0" y="66" width="8" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="16" y="66" width="204" height="5" rx="2.5" style="fill: var(--muted)"></rect><rect x="0" y="76" width="8" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="16" y="76" width="204" height="5" rx="2.5" style="fill: var(--muted)"></rect><rect x="0" y="86" width="8" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="16" y="86" width="204" height="5" rx="2.5" style="fill: var(--muted)"></rect></svg>
+</div></div>
+<b class="nd-title text-base">No reviews yet. When drivers review your stop, they’ll show here.</b>
+<span style="margin-top: var(--spacing-5)"><dc-import name="Button" variant="outline" label="Get More Reviews" icon="qr-code" hint-size="160px,36px"></dc-import></span>
+</div>
+<p class="st-note text-sm">门店还没有任何评价时：Needs reply、Low ratings 显示 0，Average rating、New this period 显示「—」；页签数字都是 0；列表区显示此空状态，Get More Reviews 打开二维码贴纸弹窗。</p>
+</div>
+<div class="st-card">
+<span class="st-tag text-xs">照片预览 · 点击缩略图</span>
+<div class="st-light">
+<div style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+<span class="text-sm" style="font-weight: 500">BigRigMike · Sep 18, 2026</span>
+<span style="display: flex; align-items: center; gap: var(--spacing-4)"><span class="text-sm" style="font-family: var(--font-num)">2 / 5</span><button type="button" class="st-nav" aria-label="Close photo"><dc-import name="Icon" icon="x" size="20" hint-size="20px,20px"></dc-import></button></span>
+</div>
+<div style="display: flex; align-items: center; gap: var(--spacing-4)">
+<button type="button" class="st-nav" aria-label="Previous photo"><dc-import name="Icon" icon="chevron-left" size="22" hint-size="22px,22px"></dc-import></button>
+<img src="{{photos.dog}}" alt="Dog park, photo uploaded by the driver" style="display: block; width: 620px; height: 420px; border-radius: var(--radius-lg); object-fit: cover">
+<button type="button" class="st-nav" aria-label="Next photo"><dc-import name="Icon" icon="chevron-right" size="22" hint-size="22px,22px"></dc-import></button>
+</div>
+<div style="display: flex; gap: var(--spacing-2)">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="5"><img class="{{t.cls}}" src="{{t.src}}" alt=""></sc-for>
+</div>
+</div>
+<p class="st-note text-sm">深色遮罩，左右箭头 / 键盘 ← → 切换，Esc 或点遮罩关闭。</p>
+</div>
+</div>
+</section>
+
+
+<section class="st-row">
+<h2 class="st-h text-xl">⑥ Get More Reviews · 二维码贴纸弹窗 <small class="text-sm">点击页头 Get More Reviews 打开；Style 在 Square / Round 之间切换，预览跟着变；生成后在本次页面访问期间保留，离开页面或刷新后可重新生成</small></h2>
+<div class="st-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); height: 720px">
+<sc-for list="{{qrStates}}" as="c" hint-placeholder-count="4">
+<div class="st-card">
+<span class="st-tag text-xs">{{c.tag}}</span>
+<div class="st-backdrop">
+<div class="qr-dlg" role="dialog" aria-modal="true" aria-labelledby="qr-title-{{c.id}}">
+<div style="display: flex; align-items: flex-start; gap: var(--spacing-3)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0">
+<h2 id="qr-title-{{c.id}}" class="text-xl" style="margin: 0; font-weight: 600">Your Review QR Sticker</h2>
+<p class="text-sm" style="margin: 0; color: var(--muted-foreground)">Drivers scan it to leave a review for Sierra Pass Travel Center on Trucker Path.</p>
+</div>
+<button type="button" class="rv-x" aria-label="Close"><dc-import name="Icon" icon="x" size="22" hint-size="22px,22px"></dc-import></button>
+</div>
+<div class="qr-body">
+<div class="qr-stage"><div class="qr-pv" role="img" aria-label="{{c.qrAlt}}"><dc-import name="ReviewSticker" round="{{c.qrRd}}" phase="{{c.qrPhase}}" hint-size="300px,300px"></dc-import></div></div>
+<div class="qr-side">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)"><span class="qr-lbl text-xs">Style</span><dc-import name="Tabs" variant="segmented" items="Square, Round" active="{{c.qrStyleIdx}}" hint-size="180px,36px"></dc-import></div>
+<sc-if value="{{c.qrNotMade}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-4)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)"><b class="text-sm" style="font-weight: 600">Create a QR code for your listing</b><span class="text-sm" style="line-height: 1.5; color: var(--muted-foreground)">It links straight to the review page for Sierra Pass Travel Center. Generate it once, then download it in the size you need.</span></div>
+<dc-import name="Button" label="{{c.qrGenLabel}}" state="{{c.qrGenState}}" full-width="{{ true }}" hint-size="100%,36px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{c.qrReady}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-5)">
+<dc-import name="Select" label="Print size" value="{{c.qrSize}}" options="4 × 4 in, 6 × 6 in, 8 × 8 in" required="{{ false }}" hint-size="100%,58px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)">
+<dc-import name="Button" label="Download PNG" icon="download" full-width="{{ true }}" hint-size="100%,36px"></dc-import>
+<dc-import name="Button" variant="outline" label="Download Print-Ready PDF" icon="download" full-width="{{ true }}" hint-size="100%,36px"></dc-import>
+<span style="align-self: flex-start; margin-top: var(--spacing-3)"><dc-import name="Button" variant="link" size="sm" label="Copy Review Link" icon="copy" hint-size="130px,20px"></dc-import></span>
+</div>
+<p class="text-xs" style="margin: 0; line-height: 1.5; color: var(--muted-foreground)">Put it where drivers wait — the counter, the fuel island or the restroom door.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+<p class="st-note text-sm">{{c.note}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":5960,"height":4196}}'>
+class Component extends DCLogic {
+  renderVals() {
+
+
+
+    const A = id => ['1965f1f3f66ee04f432a99e068fd6c9f','c03e68c1852dee158d591ffd54130f0a','bcf90603c38dae9fb0e044de3a9cc23d','96ce9ed595b0f123a0237bbe4cec34f4'].includes(id) ? 'assets/preview-profile.svg' : 'assets/preview-photo.svg';
+    const ph = { rest: 'f70b87b5e171223c72b71ca2e0e54181', dog: 'e87c2a37dcf541628d4a9cab2da5ed08', front: '42c68a0bb5bb19a69df3dd86d9356816', sign: '143261988c116f7e70315253c24747ef', air1: '72793bb643ac4e848441fee83a906e94' };
+    const src = [];
+    const qrVals = (id, tag, note, style, phase) => ({ id, tag, note, qrPhase: phase, qrSq: style !== 'rd', qrRd: style === 'rd', qrStyleIdx: style === 'rd' ? 1 : 0,
+      qrNew: phase === 'new', qrBusy: phase === 'busy', qrReady: phase === 'ready', qrNotMade: phase !== 'ready',
+      qrImgCls: phase === 'ready' ? '' : 'blur', qrGenLabel: phase === 'busy' ? 'Generating…' : 'Generate QR Code', qrGenState: phase === 'busy' ? 'disabled' : 'default',
+      qrSize: '4 × 4 in', qrAlt: (style === 'rd' ? 'Round' : 'Square') + ' review sticker preview' });
+    return {
+      qrStates: [
+        qrVals('q1', '打开 · 未生成（Square）', '二维码模糊 + “Your QR code”；右侧说明 + Generate QR Code。', 'sq', 'new'),
+        qrVals('q2', '生成中', '点击后按钮变 Generating…（置灰），二维码位置转圈，约 1 秒后完成。', 'sq', 'busy'),
+        qrVals('q3', '已生成 · Square', '二维码清晰，中间品牌标；右侧 Print size（4 × 4 / 6 × 6 / 8 × 8 in）、Download PNG、Download Print-Ready PDF、Copy Review Link。下载 / 复制后出 Toast。', 'sq', 'ready'),
+        qrVals('q4', '已生成 · Round', 'Style 切到 Round：圆形贴纸，蓝色描边，底部 WWW.TRUCKERPATH.COM；其余操作同 Square。', 'rd', 'ready'),
+      ],
+      av: { d3: A('bcf90603c38dae9fb0e044de3a9cc23d'), d2: A('c03e68c1852dee158d591ffd54130f0a') },
+      photos: { dog: A(ph.dog) },
+      thumbs: ['rest', 'dog', 'front', 'sign', 'air1'].map((k) => ({ src: A(ph[k]), cls: k === 'dog' ? 'st-thumb st-thumb-on' : 'st-thumb' })),
+      kpis: [
+        { label: 'Average rating', value: '4.3', unit: '/ 5', text: 'Overall score from every driver review of this location.', sections: src },
+        { label: 'Needs reply', value: '3', unit: '', text: 'Reviews that don’t have your public reply yet.', sections: src },
+        { label: 'Low ratings', value: '8', unit: '', text: 'Reviews rated 1 or 2 stars in the last 30 days.', sections: src },
+        { label: 'New this period', value: '3', unit: '', text: 'Reviews drivers posted in the last 30 days.', sections: src },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

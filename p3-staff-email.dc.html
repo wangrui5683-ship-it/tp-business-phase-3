@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 3 · Staff access emails</title>
+<script src="_runtime/react.js"></script>
+<script src="_runtime/react-dom.js"></script>
+<script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+<script src="p3-invitation.js?v=20261214-2"></script>
+</head>
+<body style="margin:0">
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0;background:var(--canvas)}
+.staff-email{container:email / inline-size;box-sizing:border-box;width:680px;max-width:100%;min-height:100vh;margin:0 auto;padding:40px 40px 48px;background:var(--canvas);display:flex;flex-direction:column;gap:24px;font-family:var(--font-sans);color:var(--foreground)}
+.staff-email-card{box-sizing:border-box;width:100%;max-width:600px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;display:flex;flex-direction:column}
+.staff-email-body{display:flex;flex-direction:column;gap:12px;padding:28px 32px}
+.staff-email-body p{margin:0;font-size:14px;line-height:22px;font-weight:400;color:var(--muted-foreground)}
+.staff-email-details{margin:0;display:flex;flex-direction:column;background:var(--canvas);border:1px solid var(--divider);border-radius:var(--radius-xl);overflow:hidden}
+.staff-email-row{display:flex;align-items:baseline;gap:12px;padding:9px 20px;font-size:14px;line-height:22px}
+.staff-email-row+.staff-email-row{border-top:1px solid var(--divider)}
+.staff-email-row dt{flex:none;width:160px;font-weight:400;color:var(--muted-foreground)}
+.staff-email-row dd{margin:0;min-width:0;overflow-wrap:anywhere;font-weight:600;color:var(--foreground)}
+@container email (width < 32rem){.staff-email-body{padding:24px}.staff-email-row{padding:9px 16px;gap:8px}.staff-email-row dt{width:72px}}
+@media(max-width:600px){.staff-email{padding:24px 16px 32px}}
+</style>
+</helmet>
+<div class="staff-email">
+<dc-import name="StaffEmailEnvelope" subject="{{subject}}" preheader="{{preview}}" to="{{to}}" date="Dec 2, 2026" sender="Trucker Path Business" sender-email="" sender-icon="assets/c696642fd938bec4d47916d2f74bbbb3.svg" hint-size="100%,190px"></dc-import>
+<div class="staff-email-card">
+<dc-import name="EmailHeader" hint-size="100%,70px"></dc-import>
+<div class="staff-email-body">
+<p>Hi <strong style="font-weight:600;color:var(--foreground)">{{hi}}</strong>,</p>
+<p>{{line}}</p>
+<sc-if value="{{isRequest}}" hint-placeholder-val="{{ true }}">
+<dl class="staff-email-details">
+<div class="staff-email-row"><dt>Name</dt><dd>Maria Lopez</dd></div>
+<div class="staff-email-row"><dt>Role</dt><dd>General manager</dd></div>
+<div class="staff-email-row"><dt>Email</dt><dd>maria.lopez@sierrapass.com</dd></div>
+<div class="staff-email-row"><dt>Phone</dt><dd>(209) 555-0186</dd></div>
+</dl>
+</sc-if>
+<sc-if value="{{next}}"><p>{{next}}</p></sc-if>
+<sc-if value="{{hasCta}}"><div style="display:flex;padding:4px 0"><dc-import name="Button" variant="default" size="lg" label="{{cta}}" href="{{ctaHref}}" on-press="{{selectApprovedLocation}}" hint-size="180px,40px"></dc-import></div></sc-if>
+</div>
+<dc-import name="StaffEmailFooter" notice-only="{{ true }}" notice="{{fine}}" hint-size="100%,120px"></dc-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["owner-request","staff-approved","staff-declined"],"default":"owner-request"},"$preview":{"width":1000,"height":900}}'>
+class Component extends DCLogic {
+
+
+  renderVals() {
+    let k = this.props.kind ?? 'owner-request';
+    try { const q = new URLSearchParams(location.search).get('kind'); if (q) k = q; } catch (_) {}
+    const params = new URLSearchParams(location.search);
+    const transfer = params.get('cause') === 'transfer';
+    const emails = {
+      'owner-request': { to: 'Owner of Sierra Pass Travel Center', hi: 'Maria', subject: 'Maria Lopez asked for staff access', preview: 'Approve or decline in Trucker Path Business.',
+        line: 'Someone who works at Sierra Pass Travel Center in Lodi, CA asked you for staff access:',
+        cta: 'Review Request', ctaHref: 'p3-owner-review-popup.dc.html?req=1',
+        fine: 'You get this email because you own Sierra Pass Travel Center on Trucker Path Business. If you don’t know this person, decline the request.' },
+      'staff-approved': { to: 'maria.lopez@sierrapass.com', hi: 'Maria', subject: 'You have staff access to Sierra Pass Travel Center', preview: 'The owner approved your request.',
+        line: 'The owner approved your request. You can now update the listing, reply to reviews and see how Sierra Pass Travel Center is doing.',
+        cta: 'Go To Dashboard', ctaHref: 'console-home-merge.dc.html?role=staff',
+        fine: 'You get this email because you asked for staff access on Trucker Path Business.' },
+      'staff-declined': { to: 'maria.lopez@sierrapass.com', hi: 'Maria', subject: 'Your access request was declined', preview: 'You can send a new request after Dec 9, 2026.',
+        line: 'The owner of Sierra Pass Travel Center declined your staff access request. You can send a new request after Dec 9, 2026.',
+        cta: 'View Request', ctaHref: 'p3-staff-request-status.dc.html?status=declined&revision=20261214-verify',
+        fine: 'You get this email because you asked for staff access on Trucker Path Business.' },
+      'staff-invite': { to: 'maria.lopez@sierrapass.com', hi: 'Maria', subject: 'You’re invited to join Sierra Pass Travel Center', preview: 'Maria Garcia invited you as staff. Your invite works for 7 days.',
+        line: 'Maria Garcia invited you to join Sierra Pass Travel Center in Lodi, CA as staff on Trucker Path Business.',
+        cta: 'Accept Invite', ctaHref: window.staffInvitation?.href || 'p1-sign-in.dc.html?resume=invite',
+        fine: 'You get this email because the owner of Sierra Pass Travel Center invited you to their team on Trucker Path Business.' },
+      'staff-removed': { to: 'maria.lopez@sierrapass.com', hi: 'Maria', subject: 'You no longer have access to Sierra Pass Travel Center',
+        preview: transfer ? 'The location changed owners on Trucker Path.' : 'The account owner removed your staff access.',
+        line: transfer ? 'Sierra Pass Travel Center changed owners on Trucker Path, so the team that managed it no longer has access.' : 'The account owner removed your staff access to Sierra Pass Travel Center. You no longer have access to this location on Trucker Path Business.',
+        next: transfer ? 'If you still work there, ask the new account owner to add you.' : 'If you think this is a mistake or still need access, talk to the account owner directly.',
+        fine: 'You get this email because you had staff access to Sierra Pass Travel Center on Trucker Path Business.' },
+    };
+    const E = emails[k] || emails["owner-request"];
+    let fl = false; try { fl = new URLSearchParams(location.search).has('flow'); } catch (_) {}
+    if (!fl && k === 'staff-declined' && params.get('acct') === 'staff') E.ctaHref += '&acct=staff';
+    if (fl) E.ctaHref = { 'owner-request': 'p3-owner-review-popup.dc.html?flow', 'staff-approved': 'console-home-merge.dc.html?role=staff&flow', 'staff-declined': 'p3-staff-request-status.dc.html?flow&revision=20261214-verify' }[k] || E.ctaHref;
+    if (fl && k === 'owner-request') {
+      try {
+        const decision = JSON.parse(localStorage.getItem('p3flow') || 'null')?.status;
+        if (['approved','declined'].includes(decision)) E.ctaHref = 'p3-team.dc.html?flow&dialog=history&request=reviewed';
+      } catch (_) {}
+    }
+    if (fl && k === 'staff-invite' && window.staffInvitation?.member) {
+      const {name, city, member} = window.staffInvitation;
+      E.hi = member.name.split(' ')[0];
+      E.to = member.email;
+      E.subject = 'You’re invited to join ' + name;
+      E.line = 'Maria Garcia invited you to join ' + name + (city ? ' in ' + city : '') + ' as staff on Trucker Path Business.';
+      E.fine = 'You get this email because the owner of ' + name + ' invited you to their team on Trucker Path Business.';
+    }
+
+    const selectApprovedLocation = () => {
+      if (k !== 'staff-approved') return;
+      try {
+        const request = fl ? JSON.parse(localStorage.getItem('p3flow') || 'null') : null;
+        const name = request?.locationName || 'Sierra Pass Travel Center';
+        sessionStorage.setItem('tp-staff-location', name);
+        sessionStorage.setItem('tp-staff-city', request?.city || (name === 'Sierra Pass Travel Center' ? 'Lodi, CA' : ''));
+      } catch (_) {}
+    };
+    return Object.assign({}, E, { selectApprovedLocation, hasCta: !!E.cta, isRequest: k === 'owner-request' });
+  }
+}
+</script>
+</body>
+</html>

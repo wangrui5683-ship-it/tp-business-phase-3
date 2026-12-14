@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Phase 3 · Staff requests access</title>
+<script src="_runtime/react.js"></script>
+<script src="_runtime/react-dom.js"></script>
+<script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body style="margin: 0">
+<x-dc>
+<dc-import name="RequestAccessForm" application="{{application}}" hint-size="100%,100%"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"path":{"editor":"enum","options":["staff","owner"],"default":"staff"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    let path0 = this.props.path ?? 'staff'; try { const qp = new URLSearchParams(location.search).get('path'); if (qp) path0 = qp; } catch (_) {}
+    const params = new URLSearchParams(location.search);
+    const acct = params.get('acct') || 'new';
+    const owner = ['owner', 'pending-owner'].includes(acct);
+    const path = owner ? 'owner' : acct === 'staff' ? 'staff' : st.path ?? path0;
+    const name = params.get('name') || 'Sierra Pass Travel Center';
+    const address = params.get('addr') || '1250 S Cherokee Ln, Lodi, CA 95240';
+    const details = new URLSearchParams({acct, name, addr: address});
+    const phone = st.phone ?? '(209) 555-0186';
+    const tried = !!st.tried;
+    const digits = phone.replace(/\D/g, '');
+    const phoneOk = digits.length === 10 || (digits.length === 11 && digits.startsWith('1'));
+    const application = {
+      ownerNote: st.ownerNote ?? '',
+      setOwnerNote: (ownerNote) => this.setState({ ownerNote }),
+      verifyState: phoneOk ? 'default' : 'disabled',
+      verify: () => {
+        if (path !== 'owner' || !phoneOk) return;
+        const request = { name, address, phone, note: st.ownerNote ?? '' };
+        try { sessionStorage.setItem('tp-owner-verification', JSON.stringify(request)); } catch (_) {}
+        const query = new URLSearchParams(details);
+        query.set('state', 'transfer');
+        query.set('from', 'owner-request');
+        window.location.href = 'p1-confirm.dc.html?' + query;
+      },
+      name, address, showConnectionChoice: !owner && acct !== 'staff',
+      sendState: phoneOk && (st.role ?? 'General manager') ? 'default' : 'disabled',
+      backHref: 'p1-find-business.dc.html?state=typing&acct=' + encodeURIComponent(acct),
+      isStaff: path === 'staff', isOwner: path === 'owner',
+      pickStaff: () => this.setState({ path: 'staff' }),
+      pickOwner: () => this.setState({ path: 'owner' }),
+      role: st.role ?? 'General manager', setRole: (v) => this.setState({ role: v }),
+      phone, setPhone: (v) => this.setState({ phone: v }),
+      phoneErr: tried && !phoneOk ? 'Enter a 10-digit US phone number, with an optional +1 country code.' : '',
+      phoneState: tried && !phoneOk ? 'error' : 'default',
+      note: st.note ?? 'I run the day shift and keep the parking status up to date.', setNote: (v) => this.setState({ note: v }),
+      send: () => { if (path !== 'staff' || !phoneOk || !(st.role ?? 'General manager')) { this.setState({ tried: true }); return; }
+
+        if (params.has('flow')) {
+          try {
+            const previous = JSON.parse(localStorage.getItem('p3flow') || 'null');
+            const history = previous?.history || [];
+            if (['approved', 'declined'].includes(previous?.status)) {
+              const {locationName, city, role, phone, note, status, decided} = previous;
+              history.unshift({locationName, city, role, phone, note, status, decided});
+            }
+            const request = {
+              status:'pending', accountRole:acct, locationName:name, address, history,
+              city:address.split(', ').slice(-2).join(', ').replace(/\s+\d{5}(-\d{4})?$/, ''),
+              role:st.role ?? 'General manager', phone, note:application.note, sent:Date.now()
+            };
+            localStorage.setItem('p3flow', JSON.stringify(request));
+            window.dispatchEvent(new Event('p3flow'));
+          } catch (_) {}
+          window.location.href = 'p3-staff-request-status.dc.html?flow&' + details;
+          return;
+        }
+        window.location.href = 'p3-staff-request-status.dc.html?status=pending&' + details; },
+    };
+    return { application };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Checkout</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0}
+a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
+</style>
+</helmet>
+<div style="container: page / inline-size; display: flex; flex-wrap: wrap; min-height: 100vh; background: var(--canvas); font-family: var(--font-sans); color: var(--foreground)">
+<dc-import name="AppSidebar" phase2="{{ true }}" active="promotions" hint-size="260px,900px"></dc-import>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="SiteHeader" title="Checkout" parent="Promote your business" parent-href="console-promote.dc.html" hint-size="100%,56px"></dc-import>
+
+
+<main style="flex: 1; box-sizing: border-box; width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--spacing-16) var(--spacing-8) var(--spacing-20)">
+<div style="display: flex; align-items: flex-start; gap: calc(var(--spacing) * 12)">
+
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); margin: 0 0 var(--spacing-6); padding-bottom: var(--spacing-6); border-bottom: 1px solid var(--divider)">
+<h1 class="text-title-lg" style="margin: 0; font-weight: 700; letter-spacing: -0.025em">{{title}}</h1>
+<p class="text-sm" style="margin: 0; line-height: 20px; color: var(--muted-foreground)">{{sub}}</p>
+</div>
+
+
+<sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><div style="margin-bottom: var(--spacing-6)"><dc-import name="Alert" variant="destructive" icon="info" title="Your card was declined. Try another card." message="Nothing was charged and Sierra Pass Travel Center stays on Basic." hint-size="100%,72px"></dc-import></div></sc-if>
+
+
+<sc-if value="{{onFile}}" hint-placeholder-val="{{ false }}">
+<h2 class="text-md" style="margin: 0; font-weight: 600">Confirm your payment method</h2>
+<div style="display: flex; align-items: center; gap: var(--spacing-4); margin-top: var(--spacing-4); padding: var(--spacing-4) var(--spacing-5); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card)">
+<span class="text-xs" style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 32px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-weight: 700; letter-spacing: 0.04em; color: var(--foreground)">VISA</span>
+<span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: 1; min-width: 0"><b class="text-sm" style="font-weight: 600">Visa •••• 4242 · Expires 08 / 28</b><span class="text-label" style="color: var(--muted-foreground)">Card on file · used for all your Plus locations</span></span>
+<dc-import name="Button" variant="link" size="sm" label="Use a Different Card" href="console-checkout-upgrade-new.dc.html" hint-size="140px,20px"></dc-import>
+</div>
+</sc-if>
+
+
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
+<h2 class="text-md" style="margin: 0; font-weight: 600">Payment</h2>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-4); margin-top: var(--spacing-4)">
+<dc-import name="Input" size="lg" label="Name on card" placeholder="Name on card" value="{{v.name}}" type="text" hint-size="100%,68px"></dc-import>
+<dc-import name="Input" size="lg" label="Card number" placeholder="1234 1234 1234 1234" value="{{v.num}}" type="text" state="{{numState}}" hint-size="100%,68px"></dc-import>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3)">
+<dc-import name="Input" size="lg" label="Expiry" placeholder="MM / YY" value="{{v.exp}}" type="text" hint-size="100%,68px"></dc-import>
+<dc-import name="Input" size="lg" label="CVC" placeholder="123" value="{{v.cvc}}" type="text" hint-size="100%,68px"></dc-import>
+</div>
+<span class="text-label" style="display: inline-flex; align-items: center; gap: var(--spacing-1); color: var(--muted-foreground)"><dc-import name="Icon" icon="lock" size="14" hint-size="14px,14px"></dc-import>Secure checkout. Card details are stored by our payment provider.</span>
+</div>
+
+<h2 class="text-md" style="margin: var(--spacing-8) 0 0; font-weight: 600">Billing address</h2>
+<p class="text-label" style="margin: var(--spacing-1) 0 0; color: var(--muted-foreground)">Used to calculate sales tax.</p>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-4); margin-top: var(--spacing-4)">
+<dc-import name="Input" size="lg" label="Street address" placeholder="Street address" value="2150 E Kettleman Ln" type="text" hint-size="100%,68px"></dc-import>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3)">
+<dc-import name="Input" size="lg" label="City" placeholder="City" value="Lodi" type="text" hint-size="100%,68px"></dc-import>
+<dc-import name="Select" size="lg" label="State" value="California" options="{{states}}" hint-size="100%,68px"></dc-import>
+<dc-import name="Input" size="lg" label="ZIP code" placeholder="95240" value="95240" type="text" hint-size="100%,68px"></dc-import>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: calc(var(--spacing) * 3.5); margin-top: var(--spacing-7)">
+<div style="align-self: stretch"><dc-import name="Button" size="lg" text-size="md" state="{{payState}}" label="{{payLabel}}" full-width="{{ true }}" href="{{payHref}}" hint-size="100%,42px"></dc-import></div>
+<dc-import name="Button" variant="link" tone="muted" icon="arrow-left" label="Back" href="{{backHref}}" hint-size="56px,20px"></dc-import>
+</div>
+</div>
+
+<aside style="flex: none; display: flex; flex-direction: column; box-sizing: border-box; width: 400px; padding: var(--spacing-6); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm)">
+<h2 class="text-lg" style="margin: 0 0 var(--spacing-4); font-weight: 700; line-height: 1.45; letter-spacing: -0.01em">Order summary</h2>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-3); padding: calc(var(--spacing) * 5.5); border-radius: var(--radius-xl); background: var(--canvas)">
+<span class="text-4xl" style="font-family: var(--font-num); font-weight: 700; line-height: 1; color: var(--brand)">{{due}}</span>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); min-width: 0">
+<span class="text-sm" style="font-weight: 600; line-height: 1.2; color: var(--strong-foreground)">Due today</span>
+<span class="text-label" style="color: var(--muted-foreground)">{{dueNote}}</span>
+</div>
+</div>
+<dl style="display: flex; flex-direction: column; margin: var(--spacing-5) 0 0">
+<sc-for list="{{lines}}" as="ln" hint-placeholder-count="4"><div class="text-sm" style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacing-3); padding: var(--spacing-3) 0; border-top: 1px solid var(--divider)"><dt style="color: var(--muted-foreground)">{{ln.k}}</dt><dd style="margin: 0; font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; text-align: right">{{ln.v}}</dd></div></sc-for>
+</dl>
+
+<sc-if value="{{trial}}" hint-placeholder-val="{{ true }}">
+<ol style="display: flex; flex-direction: column; gap: var(--spacing-3); margin: var(--spacing-4) 0 0; padding: var(--spacing-4) 0 0; border-top: 1px solid var(--divider); list-style: none">
+<sc-for list="{{steps}}" as="sp" hint-placeholder-count="4"><li style="display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: var(--spacing-3); align-items: start"><span aria-hidden="true" style="width: 8px; height: 8px; margin-top: 6px; border-radius: var(--radius-full); background: {{sp.dot}}"></span><span style="display: flex; flex-direction: column; gap: 1px"><b class="text-sm" style="font-weight: 600">{{sp.when}}</b><span class="text-label" style="color: var(--muted-foreground)">{{sp.what}}</span></span></li></sc-for>
+</ol>
+</sc-if>
+<p class="text-label" style="margin: var(--spacing-5) 0 0; line-height: 1.5; color: var(--muted-foreground)">{{auth}}</p>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["default","filled","paying","upgrade","upgrade-new","upgrade-failed","upgrading"],"default":"default"},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+
+
+
+
+    const st = this.props.state ?? 'default';
+    const trial = ['default', 'filled', 'paying'].indexOf(st) >= 0;
+    const onFile = st === 'upgrade' || st === 'upgrading';
+    const filled = st === 'filled' || st === 'paying' || st === 'upgrade-failed';
+    return {
+      trial, onFile, showForm: !onFile, failed: st === 'upgrade-failed',
+      title: trial ? 'Start your Plus free trial' : 'Upgrade Sierra Pass Travel Center to Plus',
+      sub: trial ? '7 days free, then $49/month + tax. Cancel anytime.' : 'Plus is $49/month + tax for this location, starting today. Cancel anytime.',
+      v: filled ? { name: 'Maria Garcia', num: '4242 4242 4242 4242', exp: '08 / 28', cvc: '123' } : { name: '', num: '', exp: '', cvc: '' },
+      numState: st === 'upgrade-failed' ? 'error' : 'default',
+      states: 'Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii, Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, New York, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin, Wyoming',
+      due: trial ? '$0.00' : '$53.04',
+      dueNote: trial ? 'Then $49.00 / month + tax after the 7-day trial.' : 'Then $49.00 / month + tax, renewing on the 24th of each month.',
+      lines: trial
+        ? [{ k: 'Location', v: 'Sierra Pass Travel Center' }, { k: 'Plus plan', v: '$49.00 / mo' }, { k: 'Free trial', v: '7 days' }, { k: 'Tax', v: 'Calculated at billing' }]
+        : [{ k: 'Location', v: 'Sierra Pass Travel Center' }, { k: 'Plus plan', v: '$49.00 / mo' }, { k: 'Est. tax (Avalara)', v: '$4.04' }, { k: 'Due today', v: '$53.04' }],
+      steps: [
+        { when: 'Today', what: 'Card saved. Nothing is charged.', dot: 'var(--brand)' },
+        { when: 'Claim verified', what: 'Your 7-day free trial starts.', dot: 'var(--border)' },
+        { when: 'Day 4', what: 'We email you a reminder.', dot: 'var(--border)' },
+        { when: 'Day 7', what: 'First charge: $49.00 + tax.', dot: 'var(--border)' },
+      ],
+      auth: trial
+        ? 'By starting your trial, you authorize Trucker Path to charge this card $49.00 + tax every month once your 7-day free trial ends, until you cancel. Your trial starts when your claim is verified. Cancel anytime from Billing before your trial ends and you won’t be charged.'
+        : 'By continuing, you authorize Trucker Path to charge this card $49.00 + tax today and $49.00 + tax every month on this location’s billing date, until you cancel. Tax is estimated by Avalara and finalized on each invoice. Cancel anytime from Billing.',
+      payState: st === 'paying' || st === 'upgrading' ? 'disabled' : 'default',
+      payLabel: st === 'paying' ? 'Starting your trial…' : st === 'upgrading' ? 'Upgrading…' : trial ? 'Start 7-Day Free Trial' : 'Pay $53.04 and Upgrade',
+      payHref: st === 'paying' || st === 'upgrading' ? undefined : trial ? 'console-promote-member-pending.dc.html' : 'console-promote-member-active.dc.html',
+      backHref: trial ? 'console-promote.dc.html' : 'console-promote-basic-ended.dc.html',
+    };
+  }
+}
+</script>
+</body>
+</html>

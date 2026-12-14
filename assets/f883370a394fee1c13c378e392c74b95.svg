@@ -1,0 +1,20 @@
+<svg width="34" height="45" viewBox="0 0 34 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_15496_1250)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3 17.3133C3 27.6733 17 40.5 17 40.5C17 40.5 31 27.6733 31 17.3133C31 9.67653 24.74 3.5 17 3.5C9.26 3.5 3 9.67653 3 17.3133Z" fill="white"></path>
+</g>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5 16.9467C5 25.9067 17 37 17 37C17 37 29 25.9067 29 16.9467C29 10.3419 23.6343 5 17 5C10.3657 5 5 10.3419 5 16.9467Z" fill="#323337"></path>
+<circle cx="17" cy="17" r="11" fill="white"></circle>
+<path d="M17 5C23.6274 5 29 10.3726 29 17C29 23.6274 23.6274 29 17 29C10.3726 29 5 23.6274 5 17C5 10.3726 10.3726 5 17 5ZM17 7C11.4772 7 7 11.4772 7 17C7 22.5228 11.4772 27 17 27C22.5228 27 27 22.5228 27 17C27 11.4772 22.5228 7 17 7Z" fill="#323337"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.0552 16.3974C14.4422 14.8125 14.7827 12.952 16.0767 11.6427C17.4388 10.2645 19.482 9.98891 21.1165 10.7469L18.188 13.71L20.2312 15.7772L23.2278 12.8142C24.0451 14.468 23.7045 16.5352 22.3424 17.9134C21.0484 19.2226 19.2096 19.5672 17.6432 18.947L13.1178 23.46C12.8454 23.7356 12.4368 23.7356 12.1644 23.46L10.5979 21.8751C10.2574 21.5994 10.2574 21.1171 10.5298 20.9103L15.0552 16.3974Z" fill="#323337"></path>
+<defs>
+<filter id="filter0_d_15496_1250" x="0" y="1.5" width="34" height="43" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+<feOffset dy="1"></feOffset>
+<feGaussianBlur stdDeviation="1.5"></feGaussianBlur>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"></feColorMatrix>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_15496_1250"></feBlend>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_15496_1250" result="shape"></feBlend>
+</filter>
+</defs>
+</svg>

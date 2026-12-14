@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Staff location picker</title>
+<script src="_runtime/react.js"></script>
+<script src="_runtime/react-dom.js"></script>
+<script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body style="margin:0">
+<x-dc>
+<helmet>
+<style>
+.slp-list{display:grid;gap:var(--spacing-2);max-height:calc(var(--spacing) * 70);overflow-y:auto;box-sizing:border-box;font-family:var(--font-sans)}
+.slp-row{box-sizing:border-box;display:flex;align-items:center;row-gap:var(--spacing-2);width:100%;padding:var(--spacing-2) var(--spacing-3);border:0;border-radius:var(--radius-lg);background:var(--canvas);color:var(--foreground);font:inherit;text-align:left}
+.slp-pin,.slp-check{margin-inline-end:var(--slp-leading-gap,var(--spacing-2))}
+.slp-actions,.slp-assigned{margin-inline-start:var(--spacing-2)}
+.slp-option{cursor:pointer}
+.slp-pin{display:inline-flex;flex:none;color:var(--subtle-foreground)}
+.slp-actions{flex:none;display:flex;align-items:center;gap:var(--spacing-2)}
+@media(max-width:540px){.slp-managed{align-items:flex-start;flex-wrap:wrap}.slp-actions{margin-left:auto;padding-left:var(--spacing-2)}.slp-managed .slp-copy{flex-basis:60%}}
+.slp-option:hover{background:var(--accent)}
+.slp-option[aria-checked="true"]{background:var(--brand-muted)}
+.slp-option:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+.slp-option:disabled{cursor:not-allowed}
+.slp-option:disabled .slp-check{--brand:var(--disabled);--brand-foreground:var(--disabled-foreground)}
+.slp-check{display:grid;place-items:center;width:var(--spacing-4);min-width:0;flex:0 0 var(--spacing-4);pointer-events:none}
+.slp-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:0}
+.slp-copy strong{font-weight:500;overflow-wrap:anywhere}
+.slp-address{color:var(--muted-foreground);overflow-wrap:anywhere}
+.slp-assigned{flex:none;color:var(--brand);font-weight:500}
+</style>
+</helmet>
+<div class="slp-list">
+<sc-for list="{{rows}}" as="loc">
+<sc-if value="{{loc.toggleMenu}}">
+<div class="slp-row slp-managed">
+<span class="slp-pin" aria-hidden="true"><dc-import name="Icon" icon="map-pin" size="20" hint-size="20px,20px"></dc-import></span>
+<span class="slp-copy"><strong class="text-sm">{{loc.name}}</strong><span class="slp-address text-sm">{{loc.address}}</span></span>
+<div class="slp-actions">
+<dc-import name="Badge" label="{{loc.status}}" variant="{{loc.variant}}"></dc-import>
+<button type="button" class="tm-ghost tm-more" aria-label="{{loc.moreLabel}}" aria-expanded="{{loc.expanded}}" data-menu-key="{{loc.menuKey}}" onClick="{{loc.toggleMenu}}"><span class="tm-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{loc.selectable}}">
+<button type="button" role="checkbox" class="slp-row slp-option" aria-label="{{loc.accessibleName}}" aria-checked="{{loc.checked}}" disabled="{{loc.disabled}}" onClick="{{loc.toggle}}">
+<span class="slp-check" aria-hidden="true"><dc-import name="Checkbox" variant="default" label="" checked="{{loc.checked}}" hint-size="16px,16px"></dc-import></span>
+<span class="slp-copy"><strong class="text-sm">{{loc.name}}</strong><span class="slp-address text-sm">{{loc.address}}</span></span>
+<sc-if value="{{loc.assigned}}"><span class="slp-assigned text-xs">Assigned</span></sc-if>
+<sc-if value="{{loc.reserved}}"><dc-import name="Badge" label="{{loc.status}}" variant="{{loc.variant}}"></dc-import></sc-if>
+</button>
+</sc-if>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"options":{"editor":null},"onChange":{"editor":null},"$preview":{"width":472,"height":164}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {rows: (this.props.options || []).map(loc => ({
+      ...loc,
+      selectable: !loc.toggleMenu,
+      checked: !!loc.checked,
+      assigned: loc.disabled && !loc.reserved,
+      disabled: !!loc.disabled,
+      accessibleName: loc.name + ', ' + loc.address + (loc.reserved ? ', ' + loc.status : loc.disabled ? ', already assigned' : ''),
+      toggle: () => { if (!loc.disabled && typeof this.props.onChange === 'function') this.props.onChange(loc.id, !loc.checked); },
+    }))};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Insights · Prototype Items</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0}
+a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
+
+.in-trend > *{display:block;height:100%}
+
+
+.in-chip{display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);flex:none;height:30px;padding:0 var(--spacing-2);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card);font-family:var(--font-sans);color:var(--foreground);white-space:nowrap;cursor:pointer;transition:background-color .15s}
+.in-chip:hover{background:var(--accent)}
+.in-chip:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.in-chip .sw{flex:none;width:9px;height:9px;border-radius:var(--radius-xs)}
+.in-chip[aria-pressed="false"]{background:var(--canvas);border-style:dashed;color:var(--disabled-foreground)}
+.in-chip[aria-pressed="false"] .sw{background:var(--disabled)!important}
+.in-chip[aria-pressed="false"] .d{color:var(--disabled-foreground)!important}
+
+
+
+.rk-row{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;column-gap:var(--spacing-2);height:40px;padding:0 var(--spacing-4) 0 var(--spacing-3);border-radius:var(--radius-md);overflow:hidden}
+.rk-row > *{position:relative}
+.rk-row > .rk-fill{position:absolute;left:0;top:0;bottom:0;min-width:6px;border-radius:var(--radius-md)}
+
+@container page (width < 60rem){.rk-grid{grid-template-columns:minmax(0,1fr)!important}.rk-cell{padding-left:0!important;padding-right:0!important;border-right:0!important;border-bottom:1px solid var(--divider)!important}
+.rk-vline{display:none!important}}
+
+.nd-art{position:relative;width:300px;max-width:100%;padding:12px 0 2px}
+.nd-art::before{content:"";position:absolute;inset:-28px -150px -16px;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;background-position:center;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);pointer-events:none}
+.nd-chart{position:relative;width:188px;margin:0 auto;padding:10px 12px 8px;box-sizing:border-box;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);box-shadow:0 0 0 4px var(--canvas),0 6px 16px color-mix(in srgb,var(--foreground) 6%,transparent)}
+.nd-head{display:flex;align-items:center;gap:12px}
+.nd-ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:var(--radius-md);background:var(--muted);color:var(--subtle-foreground)}
+.nd-ln{display:flex;flex-direction:column;gap:6px;flex:1}
+.nd-ln i{display:block;height:6px;border-radius:var(--radius-full);background:var(--muted)}
+
+.in-trends-kl > *{flex:1 1 auto;display:flex;flex-direction:column}
+@container page (width < 60rem){.in-trends{grid-template-columns:minmax(0,1fr)!important}.in-trends-kl{border-right:0!important;border-bottom:1px solid var(--divider)}}
+</style>
+</helmet>
+<div style="container: page / inline-size; display: flex; flex-wrap: wrap; min-height: 100vh; background: var(--canvas); font-family: var(--font-sans); color: var(--foreground)">
+<dc-import name="AppSidebar" phase2="{{sidebarPhase2}}" phase3="{{sidebarPhase3}}" active="insights" hint-size="260px,900px"></dc-import>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="SiteHeader" title="Insights" hint-size="100%,56px"></dc-import>
+
+<main style="box-sizing: border-box; width: 100%; max-width: 1660px; margin: 0 auto; padding: var(--spacing-8) var(--spacing-7) calc(var(--spacing) * 45)">
+<div style="margin-bottom: var(--spacing-7)">
+<dc-import name="PageHeader" title="Insights" description="Sierra Pass Travel Center · Lodi, CA" action="date-range" range="Last 7 Days" range-locked="{{locked}}" hint-size="100%,64px"></dc-import>
+</div>
+
+<div style="position: relative">
+<div aria-hidden="{{lock.hidden}}" style="display: flex; flex-direction: column; gap: var(--spacing-5); filter: {{lock.filter}}; opacity: {{lock.opacity}}; pointer-events: {{lock.pointer}}; user-select: {{lock.pointer}}">
+
+
+<section class="in-trends" style="display: grid; grid-template-columns: 300px minmax(0, 1fr); box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm); overflow: hidden">
+
+<div class="in-trends-kl" style="position: relative; z-index: 2; display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--divider)">
+<dc-import name="KpiStrip" orientation="vertical" items="{{kpis}}" active="{{metric}}" on-select="{{pickMetric}}" hint-size="300px,100%"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; min-width: 0; padding: var(--spacing-6) var(--spacing-8)">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--spacing-3) var(--spacing-5); margin-bottom: var(--spacing-5)">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)">
+<h2 class="text-base" style="margin: 0; font-weight: 600">{{m.title}}</h2>
+<p class="text-xs" style="margin: 0; color: var(--muted-foreground)">{{m.sub}}</p>
+</div>
+<sc-if value="{{hasData}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: var(--spacing-5)">
+<sc-if value="{{showSplit}}" hint-placeholder-val="{{ false }}"><dc-import name="Switch" state="{{compareState}}" label="Compare to prior period" on-change="{{setCompare}}" hint-size="200px,24px"></dc-import></sc-if>
+<dc-import name="Tabs" variant="segmented" items="{{viewItems}}" active="{{viewIdx}}" on-select="{{pickView}}" hint-size="180px,36px"></dc-import>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{showTotal}}" hint-placeholder-val="{{ true }}">
+<div class="in-trend" style="height: 300px"><dc-import name="Chart" legend="{{ false }}" fill="{{ true }}" data="{{trend}}" hint-size="100%,300px"></dc-import></div>
+</sc-if>
+
+<sc-if value="{{showSplit}}" hint-placeholder-val="{{ false }}">
+<div role="img" aria-label="{{sp.aria}}" style="position: relative; height: 300px">
+
+<div onMouseMove="{{sp.move}}" onMouseLeave="{{sp.leave}}" style="position: absolute; left: 44px; right: 18px; top: 12px; bottom: 30px; cursor: crosshair">
+<svg viewBox="0 0 1000 100" preserveAspectRatio="none" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible">
+<path d="{{sp.grid}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: var(--chart-grid); stroke-width: 1"></path>
+<path d="{{sp.p0}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: {{sp.c0}}; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .55"></path>
+<path d="{{sp.p1}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: {{sp.c1}}; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .55"></path>
+<path d="{{sp.p2}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: {{sp.c2}}; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .55"></path>
+<path d="{{sp.p3}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: {{sp.c3}}; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .55"></path>
+<path d="{{sp.l0}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: {{sp.c0}}; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round"></path>
+<path d="{{sp.l1}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: {{sp.c1}}; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round"></path>
+<path d="{{sp.l2}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: {{sp.c2}}; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round"></path>
+<path d="{{sp.l3}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: {{sp.c3}}; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round"></path>
+</svg>
+<sc-if value="{{sp.hv.on}}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="position: absolute; left: {{sp.hv.x}}; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--subtle-foreground); pointer-events: none"></span>
+<sc-for list="{{sp.hv.dots}}" as="d" hint-placeholder-count="3"><span aria-hidden="true" style="position: absolute; left: {{sp.hv.x}}; top: {{d.y}}; box-sizing: border-box; width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 2px solid {{d.color}}; border-radius: var(--radius-full); background: var(--card); pointer-events: none"></span></sc-for>
+<div role="tooltip" style="position: absolute; left: {{sp.hv.x}}; top: var(--spacing-2); z-index: 5; transform: {{sp.hv.shift}}; box-sizing: border-box; width: {{sp.hv.w}}; padding: var(--spacing-3) var(--spacing-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); box-shadow: 0 8px 24px color-mix(in srgb, var(--foreground) 12%, transparent); pointer-events: none">
+<b class="text-xs" style="display: block; font-weight: 600; color: var(--muted-foreground)">{{sp.hv.date}}</b>
+<div style="display: flex; flex-direction: column; gap: {{sp.hv.gap}}; margin-top: var(--spacing-3)">
+<sc-for list="{{sp.hv.rows}}" as="r" hint-placeholder-count="3">
+
+<div class="text-sm" style="display: flex; align-items: flex-start; gap: var(--spacing-3); color: var(--foreground)">
+<span aria-hidden="true" style="flex: none; width: 12px; height: 3px; margin-top: 9px; border-radius: var(--radius-full); background: {{r.color}}"></span>
+<span style="flex: 1; min-width: 0; white-space: nowrap">{{r.label}}</span>
+<span style="display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: calc(var(--spacing) * 0.5); font-family: var(--font-num); font-variant-numeric: tabular-nums; text-align: right"><b style="font-weight: 600">{{r.value}}</b><sc-if value="{{r.hasPrior}}" hint-placeholder-val="{{ false }}"><span class="text-xs" style="color: var(--muted-foreground)">{{r.prior}}</span></sc-if></span>
+</div>
+</sc-for>
+</div>
+<div class="text-sm" style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacing-3); margin-top: var(--spacing-3); padding-top: var(--spacing-3); border-top: 1px solid var(--divider)"><span style="color: var(--muted-foreground)">{{sp.hv.totalLabel}}</span><b style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--foreground)">{{sp.hv.total}}</b></div>
+</div>
+</sc-if>
+</div>
+<sc-for list="{{sp.yl}}" as="l" hint-placeholder-count="4">
+<span class="text-xs" style="position: absolute; left: 34px; top: {{l.top}}; transform: translate(-100%, -50%); font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--chart-axis); white-space: nowrap">{{l.text}}</span>
+</sc-for>
+<sc-for list="{{sp.xl}}" as="l" hint-placeholder-count="5">
+<span class="text-xs" style="position: absolute; left: {{l.left}}; bottom: 0; transform: translateX({{l.shift}}); font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--chart-axis); white-space: nowrap">{{l.text}}</span>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{noData}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; min-height: 300px; padding: var(--spacing-5) 0">
+<div class="nd-art" aria-hidden="true"><div class="nd-chart">
+<div class="nd-head"><span class="nd-ic"><dc-import name="Icon" icon="chart-line" size="14" hint-size="14px,14px"></dc-import></span><span class="nd-ln"><i style="width: 40%"></i><i style="width: 72%"></i></span></div>
+<svg viewBox="0 0 220 96" width="164" height="72" style="display: block; margin-top: 8px; overflow: visible">
+<line x1="0" y1="24" x2="220" y2="24" style="stroke: var(--divider); stroke-dasharray: 3 4"></line>
+<line x1="0" y1="56" x2="220" y2="56" style="stroke: var(--divider); stroke-dasharray: 3 4"></line>
+<line x1="0" y1="88" x2="220" y2="88" style="stroke: var(--border)"></line>
+<path d="M0 76 C 22 72, 34 64, 52 66 S 84 74, 104 58 S 140 50, 160 40 S 196 26, 220 18 L 220 88 L 0 88 Z" style="fill: var(--muted)"></path>
+<path d="M0 80 C 30 78, 52 74, 80 72 S 130 66, 160 62 S 200 58, 220 56" style="fill: none; stroke: var(--border); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round"></path>
+<path d="M0 76 C 22 72, 34 64, 52 66 S 84 74, 104 58 S 140 50, 160 40 S 196 26, 220 18" style="fill: none; stroke: var(--subtle-foreground); stroke-width: 2.5; stroke-linecap: round"></path>
+<circle cx="104" cy="58" r="7" style="fill: var(--muted)"></circle>
+<circle cx="104" cy="58" r="4" style="fill: var(--card); stroke: var(--brand); stroke-width: 2"></circle>
+</svg>
+</div></div>
+<b class="text-base" style="margin-top: var(--spacing-7); font-weight: 600">No driver activity in this period yet.</b>
+</div>
+</sc-if>
+
+<sc-if value="{{showKey}}" hint-placeholder-val="{{ true }}">
+<div class="text-xs" style="display: flex; align-items: center; gap: var(--spacing-5); min-height: 30px; margin-top: var(--spacing-4); color: var(--muted-foreground)">
+<span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><span aria-hidden="true" style="width: 14px; height: 2px; border-radius: var(--radius-full); background: var(--chart-1)"></span>Last 7 days</span>
+<span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><span aria-hidden="true" style="width: 14px; border-top: 2px dotted var(--chart-4)"></span>Prior period</span>
+</div>
+</sc-if>
+<sc-if value="{{showSplit}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: calc(var(--spacing) * 1.5); min-height: 30px; margin-top: var(--spacing-2); padding-top: var(--spacing-2); border-top: 1px solid var(--divider)">
+<sc-for list="{{sp.chips}}" as="c" hint-placeholder-count="3">
+<button type="button" class="in-chip text-xs" aria-pressed="{{c.pressed}}" onClick="{{c.toggle}}" title="{{c.title}}"><span aria-hidden="true" class="sw" style="background: {{c.color}}"></span><span style="font-weight: 500">{{c.label}}</span><b style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 700">{{c.value}}</b><span class="d" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: {{c.deltaColor}}">{{c.delta}}</span></button>
+</sc-for>
+<sc-if value="{{compare}}" hint-placeholder-val="{{ false }}"><span class="text-xs" style="display: inline-flex; flex: none; align-items: center; gap: calc(var(--spacing) * 1.5); margin-left: auto; white-space: nowrap; color: var(--muted-foreground)"><span aria-hidden="true" style="width: 16px; border-top: 2px dashed var(--subtle-foreground)"></span>Dashed = prior period</span></sc-if>
+</div>
+</sc-if>
+</div>
+</section>
+
+
+<div style="display: flex; flex-direction: column; gap: var(--spacing-5)">
+
+<section style="display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--spacing) * 5.5) var(--spacing-6); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm)">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-3)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1)">
+<h2 class="text-base" style="margin: 0; font-weight: 600">Local Market</h2>
+<p class="text-sm" style="margin: 0; color: var(--muted-foreground)">{{lmSub}}</p>
+</div>
+
+</div>
+<sc-if value="{{hasNearby}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; flex: 1; margin-top: var(--spacing-5); padding-top: var(--spacing-5); border-top: 1px solid var(--divider)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1)">
+<span class="text-sm" style="color: var(--muted-foreground)">Your rank</span>
+<span style="display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--spacing-1) var(--spacing-3)"><span style="display: inline-flex; align-items: baseline; gap: var(--spacing-2)"><span class="text-4xl" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: {{lmRankColor}}">{{lmRank}}</span><span class="text-base" style="font-weight: 500; color: var(--muted-foreground)">of 17</span></span><span class="text-sm" style="color: var(--muted-foreground)">By location views among nearby stops</span></span>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: flex-end; flex: 1; min-width: 0; margin-top: var(--spacing-6)">
+<dc-import name="Chart" variant="compare" data="{{market}}" hint-size="100%,220px"></dc-import>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{noNearby}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; flex: 1; padding: calc(var(--spacing) * 10) 0 calc(var(--spacing) * 8)">
+<div class="nd-art" aria-hidden="true"><div class="nd-chart">
+<div class="nd-head"><span class="nd-ic"><dc-import name="Icon" icon="chart-column" size="14" hint-size="14px,14px"></dc-import></span><span class="nd-ln"><i style="width: 40%"></i><i style="width: 72%"></i></span></div>
+<svg viewBox="0 0 220 96" width="164" height="72" style="display: block; margin-top: 8px; overflow: visible">
+<line x1="0" y1="24" x2="220" y2="24" style="stroke: var(--divider); stroke-dasharray: 3 4"></line>
+<line x1="0" y1="56" x2="220" y2="56" style="stroke: var(--divider); stroke-dasharray: 3 4"></line>
+<rect x="6" y="30" width="18" height="58" rx="3" style="fill: var(--subtle-foreground); opacity: .55"></rect><rect x="28" y="48" width="18" height="40" rx="3" style="fill: var(--muted)"></rect><rect x="62" y="44" width="18" height="44" rx="3" style="fill: var(--subtle-foreground); opacity: .55"></rect><rect x="84" y="36" width="18" height="52" rx="3" style="fill: var(--muted)"></rect><rect x="118" y="18" width="18" height="70" rx="3" style="fill: var(--subtle-foreground); opacity: .55"></rect><rect x="140" y="42" width="18" height="46" rx="3" style="fill: var(--muted)"></rect><rect x="174" y="52" width="18" height="36" rx="3" style="fill: var(--subtle-foreground); opacity: .55"></rect><rect x="196" y="58" width="18" height="30" rx="3" style="fill: var(--muted)"></rect>
+<line x1="0" y1="88" x2="220" y2="88" style="stroke: var(--border)"></line>
+<circle cx="127" cy="18" r="7" style="fill: var(--muted)"></circle>
+<circle cx="127" cy="18" r="4" style="fill: var(--card); stroke: var(--brand); stroke-width: 2"></circle>
+</svg>
+</div></div>
+<b class="text-base" style="margin-top: var(--spacing-7); font-weight: 600">No similar stops within 50 miles</b>
+</div>
+</sc-if>
+</section>
+
+<section style="display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--spacing) * 5.5) var(--spacing-6); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm)">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--spacing-3) var(--spacing-5)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1)">
+<h2 class="text-base" style="margin: 0; font-weight: 600">How You Rank Nearby</h2>
+<p class="text-sm" style="margin: 0; color: var(--muted-foreground)">{{rkSub}}</p>
+</div>
+</div>
+<sc-if value="{{hasNearby}}" hint-placeholder-val="{{ true }}">
+
+
+<div class="rk-grid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: var(--spacing-5); border-top: 1px solid var(--divider)">
+<sc-for list="{{ranks}}" as="g" hint-placeholder-count="4">
+
+
+<div class="rk-cell" style="position: relative; display: flex; flex-direction: column; gap: var(--spacing-5); min-width: 0; padding: {{g.pad}}; border-bottom: {{g.bb}}">
+<sc-if value="{{g.vline}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="rk-vline" style="position: absolute; right: 0; top: 0; bottom: {{g.vlineBottom}}; width: 1px; background: var(--divider)"></span></sc-if>
+<div style="display: flex; align-items: center; gap: var(--spacing-3)">
+<span aria-hidden="true" style="display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--brand-muted); color: var(--brand)"><sc-if value="{{g.plainIcon}}" hint-placeholder-val="{{ true }}"><dc-import name="Icon" icon="{{g.icon}}" size="20" hint-size="20px,20px"></dc-import></sc-if><sc-if value="{{g.spark}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 16 16" width="28" height="28" style="display: block; fill: none; stroke: currentColor; stroke-width: 0.95; stroke-linejoin: round"><path d="M6.22223 9.46412L3.341 8.47708C3.07752 8.38682 2.93709 8.10005 3.02736 7.83656C3.07785 7.68918 3.19362 7.57341 3.341 7.52292L6.22223 6.53588C6.36961 6.48539 6.48539 6.36961 6.53588 6.22223L7.52292 3.341C7.61318 3.07752 7.89995 2.93709 8.16344 3.02736C8.31082 3.07785 8.42659 3.19362 8.47708 3.341L9.46412 6.22223C9.51461 6.36961 9.63039 6.48539 9.77777 6.53588L12.659 7.52292C12.9225 7.61318 13.0629 7.89995 12.9726 8.16344C12.9222 8.31082 12.8064 8.42659 12.659 8.47708L9.77777 9.46412C9.63039 9.51461 9.51461 9.63039 9.46412 9.77777L8.47708 12.659C8.38682 12.9225 8.10005 13.0629 7.83656 12.9726C7.68918 12.9222 7.57341 12.8064 7.52292 12.659L6.53588 9.77777C6.48539 9.63039 6.36961 9.51461 6.22223 9.46412Z"></path></svg></sc-if></span>
+<div style="display: flex; flex: 1; flex-direction: column; gap: calc(var(--spacing) * 0.5); min-width: 0">
+<span class="text-base" style="font-weight: 600">{{g.title}}</span>
+<span class="text-sm" style="color: var(--muted-foreground)">{{g.youLabel}} <b style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: {{g.youColor}}">{{g.you}}</b> · Nearby median <b style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--foreground)">{{g.med}}</b></span>
+</div>
+
+<span style="display: inline-flex; flex: none; align-items: baseline; gap: var(--spacing-2)"><span class="text-3xl" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: {{g.rankColor}}">{{g.rank}}</span><span class="text-sm" style="font-weight: 500; color: var(--muted-foreground)">of 17</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2); margin-left: calc(40px + var(--spacing-3))">
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="5">
+<sc-if value="{{r.slot}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 24px; height: 12px; margin-left: var(--spacing-3); opacity: {{r.dots}}"><span style="width: 3px; height: 3px; border-radius: var(--radius-full); background: var(--subtle-foreground)"></span><span style="width: 3px; height: 3px; border-radius: var(--radius-full); background: var(--subtle-foreground)"></span><span style="width: 3px; height: 3px; border-radius: var(--radius-full); background: var(--subtle-foreground)"></span></div></sc-if>
+<div class="rk-row" style="background: {{r.bg}}">
+<span aria-hidden="true" class="rk-fill" style="width: {{r.w}}; background: {{r.fill}}"></span>
+<span class="text-sm" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: {{r.rankColor}}">{{r.rank}}</span>
+<span style="display: flex; align-items: baseline; gap: var(--spacing-2); min-width: 0"><span class="text-sm" style="font-weight: {{r.nameWeight}}; color: {{r.nameColor}}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.name}}</span><sc-if value="{{r.other}}" hint-placeholder-val="{{ true }}"><span class="text-xs" style="flex: none; color: var(--subtle-foreground); white-space: nowrap">{{r.dist}}</span></sc-if></span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{noNearby}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; flex: 1; padding: calc(var(--spacing) * 10) 0 calc(var(--spacing) * 8)">
+<div class="nd-art" aria-hidden="true"><div class="nd-chart">
+<div class="nd-head"><span class="nd-ic"><dc-import name="Icon" icon="map-pin" size="14" hint-size="14px,14px"></dc-import></span><span class="nd-ln"><i style="width: 40%"></i><i style="width: 72%"></i></span></div>
+<svg viewBox="0 0 220 96" width="164" height="72" style="display: block; margin-top: 8px; overflow: visible">
+<rect x="0" y="4" width="220" height="16" rx="5" style="fill: var(--muted)"></rect><rect x="8" y="9" width="70" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="0" y="27" width="168" height="16" rx="5" style="fill: var(--muted)"></rect><rect x="8" y="32" width="56" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect><rect x="0" y="50" width="132" height="16" rx="5" style="fill: var(--muted)"></rect><rect x="8" y="55" width="64" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .7"></rect><rect x="0" y="73" width="96" height="16" rx="5" style="fill: var(--muted)"></rect><rect x="8" y="78" width="48" height="5" rx="2.5" style="fill: var(--subtle-foreground); opacity: .35"></rect>
+<circle cx="132" cy="58" r="7" style="fill: var(--muted)"></circle>
+<circle cx="132" cy="58" r="4" style="fill: var(--card); stroke: var(--brand); stroke-width: 2"></circle>
+</svg>
+</div></div>
+<b class="text-base" style="margin-top: var(--spacing-7); font-weight: 600">No similar stops within 50 miles</b>
+</div>
+</sc-if>
+</section>
+
+</div>
+</div>
+
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+
+<div style="position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 160px">
+<div style="position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%; max-width: 420px; padding: 0 var(--spacing-1)">
+<div style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+<dc-import name="Badge" variant="plus" label="PLUS" hint-size="82px,28px"></dc-import>
+<span aria-label="Locked" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--background); box-shadow: var(--shadow-sm), 0 0 0 4px color-mix(in srgb, var(--background) 55%, transparent); color: var(--foreground)"><dc-import name="Icon" icon="lock" size="18" stroke-width="2" hint-size="18px,18px"></dc-import></span>
+</div>
+
+<b class="text-base" style="margin-top: var(--spacing-4); font-weight: 600; letter-spacing: -0.01em">Unlock Insights</b>
+<span class="text-sm" style="margin-top: var(--spacing-1); color: var(--muted-foreground)">See how drivers find this stop and how you compare with similar stops nearby.</span>
+<span class="text-sm" style="margin-top: var(--spacing-3); font-weight: 500; color: var(--foreground)">Included in Plus · $49/month per location</span>
+<span style="margin-top: var(--spacing-5)"><dc-import name="Button" label="View Details" href="console-promote.dc.html" hint-size="120px,36px"></dc-import></span>
+</div>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phase2":{"editor":"boolean","default":true},"data":{"editor":"enum","options":["ok","none","nonearby"],"default":"ok"},"metric":{"editor":"int","min":0,"max":2,"default":0},"view":{"editor":"enum","options":["total","split"],"default":"total"},"compare":{"editor":"boolean","default":false},"rank":{"editor":"int","min":0,"max":3,"default":0},"place":{"editor":"enum","options":["sample","mix","top","middle","bottom"],"default":"sample"},"locked":{"editor":"boolean","default":false},"$preview":{"width":1920,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; }
+  renderVals() {
+
+
+
+
+    const st = this.state || {};
+    const bool = (v) => v === true || v === 'true';
+    const data = this.props.data ?? 'ok';
+    const none = data === 'none', nonearby = data === 'nonearby';
+    const locked = bool(this.props.locked);
+    const metric = Number(st.metric ?? this.props.metric ?? 0);
+    const split = !none && (st.view ?? this.props.view ?? 'total') === 'split';
+    const compare = split && (st.compare ?? bool(this.props.compare));
+    const rankIdx = Number(st.rank ?? this.props.rank ?? 0);
+    const hide = st.hide || {};
+    const fmt = (v) => Math.round(v).toLocaleString('en-US');
+
+
+
+    const N = 7, K = 7 / 30;
+    const WK = [1.0, 1.08, 1.12, 1.06, 0.98, 0.84, 0.8]; // Mon..Sun; Sep 17, 2026 is a Thursday
+    const series = (total, seed, trend) => {
+      let s = seed; const raw = [];
+      for (let i = 0; i < N; i++) { s = (s * 9301 + 49297) % 233280; raw.push(WK[(i + 3) % 7] * (1 + trend * (i / (N - 1) - 0.5)) * (0.9 + 0.2 * (s / 233280))); }
+      const sum = raw.reduce((a, x) => a + x, 0);
+      return raw.map((x) => (x / sum) * total);
+    };
+    const alloc = (total, w) => { // split one day's whole-number total by weight; parts add up exactly
+      const T = Math.round(total), sw = w.reduce((a, x) => a + x, 0) || 1;
+      const raw = w.map((x) => (x / sw) * T), out = raw.map(Math.floor);
+      let rem = T - out.reduce((a, x) => a + x, 0);
+      raw.map((x, j) => [x - Math.floor(x), j]).sort((a, b) => b[0] - a[0]).slice(0, rem).forEach((x) => { out[x[1]]++; });
+      return out;
+    };
+    const M = [
+      { label: 'Location Views', title: 'Location Views', value: 12480, prior: 11143, delta: '+12%', seed: 11, splitName: 'By Source',
+        sub: 'Times your listing appeared in search and on the map', splitSub: 'Where drivers saw your listing',
+        tip: 'Times your listing appeared to drivers in search and on the map.',
+
+        rows: [['Map', 7240, 14, 'Your pin on the home map'], ['During navigation', 1120, 8, 'Shown along the route while navigating or cruising, and in exit lists'], ['Search', 4120, 10, 'Search results and search picks']] },
+      { label: 'Detail Views', title: 'Detail Views', value: 1860, prior: 1722, delta: '+8%', seed: 17, splitName: 'By Source',
+        sub: 'Times drivers opened your listing', splitSub: 'Where drivers opened your listing from',
+        tip: 'Times drivers opened your listing to see details.',
+
+        rows: [['Pin card', 1020, 9, 'Opened from your pin card'], ['Search list', 610, 6, 'Opened from the search list'], ['Nearby & suggestions', 170, 11, 'Opened from nearby stops and recommendations'], ['Other', 60, 3, 'Notifications, links, the timeline and other entries']] },
+      { label: 'Driver Actions', title: 'Driver Actions', value: 282, prior: 269, delta: '+5%', seed: 23, splitName: 'By Action',
+        sub: 'Navigate, add to trip, call and save taps from your listing', splitSub: 'What drivers did after opening your listing',
+        tip: 'Navigate, add to trip, call and save taps. Add to trip counts as Navigate.',
+
+        rows: [['Navigate', 198, 6, 'Navigate and Add to trip taps'], ['Call', 56, -4, ''], ['Save to favorites', 28, 10, '']] },
+    ];
+    M.forEach((x) => { x.value = Math.round(x.value * K); x.prior = Math.round(x.prior * K); x.rows = x.rows.map((r) => [r[0], Math.round(r[1] * K), r[2], r[3]]); });
+    const m = M[metric] || M[0];
+    const cur = series(m.value, m.seed, 0.14).map(Math.round), prev = series(m.prior, m.seed + 6, 0).map(Math.round);
+    const labels = [[0, 'Sep 17'], [1, 'Sep 18'], [2, 'Sep 19'], [3, 'Sep 20'], [4, 'Sep 21'], [5, 'Sep 22'], [6, 'Sep 23']];
+
+
+    const COL = ['var(--chart-1)', 'var(--chart-3)', 'var(--hero-orange)', 'var(--avatar)'];
+    const tot = m.rows.reduce((a, r) => a + r[1], 0);
+    const shC = m.rows.map((r) => r[1] / tot);
+    let shP = m.rows.map((r) => r[1] / (1 + r[2] / 100)); const sp0 = shP.reduce((a, x) => a + x, 0); shP = shP.map((x) => x / sp0);
+    const wig = (i, j, k) => 1 + 0.08 * Math.sin(i * 1.3 + j * 2.1 + k) + 0.04 * Math.cos(i * 2.7 + j);
+    const sc = m.rows.map(() => []), spv = m.rows.map(() => []);
+    cur.forEach((v, i) => alloc(v, shC.map((s, j) => s * wig(i, j, 0))).forEach((x, j) => sc[j].push(x)));
+    prev.forEach((v, i) => alloc(v, shP.map((s, j) => s * wig(i, j, 1.7))).forEach((x, j) => spv[j].push(x)));
+    const vis = m.rows.map((r, j) => !hide[metric + '-' + j]);
+    let shown = [];
+    sc.forEach((s, j) => { if (vis[j]) { shown = shown.concat(s); if (compare) shown = shown.concat(spv[j]); } });
+    const niceMax = (v) => { const p = Math.pow(10, Math.floor(Math.log10(Math.max(v, 1)))); return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 8, 10].find((s) => s * p >= v) * p; };
+
+    const smax = niceMax((Math.max(...(shown.length ? shown : [1])) * 1.08) / 3) * 3;
+    const X = (i) => (1000 * i) / (N - 1), Y = (v) => 100 - (v / smax) * 100;
+    const line = (a) => a.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(2)).join(' ');
+    const sp = { aria: m.title + ' ' + m.splitName.toLowerCase() + ', Sep 17 to Sep 23', grid: [0, 1, 2, 3].map((k) => 'M0,' + (100 - k * 100 / 3).toFixed(2) + ' H1000').join(' ') };
+    [0, 1, 2, 3].forEach((j) => {
+      const on = j < sc.length && vis[j];
+      sp['c' + j] = COL[j];
+      sp['l' + j] = on ? line(sc[j]) : '';
+      sp['p' + j] = on && compare ? line(spv[j]) : '';
+    });
+
+
+    const DOW = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed']; // Sep 17, 2026 is a Thursday
+    const hi = split && st.hoverI != null ? Math.max(0, Math.min(N - 1, st.hoverI)) : -1;
+    const hvRows = hi < 0 ? [] : m.rows.map((r, j) => ({ j, label: r[0], color: COL[j], v: sc[j][hi], p: spv[j][hi] })).filter((r) => vis[r.j]);
+    sp.hv = { on: hi >= 0, x: hi < 0 ? '0%' : ((hi / (N - 1)) * 100).toFixed(2) + '%',
+      shift: hi > (N - 1) / 2 ? 'translateX(calc(-100% - 14px))' : 'translateX(14px)',
+      date: hi < 0 ? '' : DOW[hi % 7] + ', ' + labels[hi][1],
+      dots: hvRows.map((r) => ({ color: r.color, y: Y(r.v).toFixed(2) + '%' })),
+      rows: hvRows.map((r) => ({ color: r.color, label: r.label, value: fmt(r.v), hasPrior: compare, prior: compare ? 'Prior ' + fmt(r.p) : '' })),
+      w: compare ? '280px' : '240px', gap: compare ? 'var(--spacing-3)' : 'var(--spacing-2)',
+      totalLabel: hvRows.length === m.rows.length ? 'Total' : 'Total shown', total: fmt(hvRows.reduce((a, r) => a + r.v, 0)) };
+    sp.move = (e) => { const b = e.currentTarget.getBoundingClientRect(); const i = Math.max(0, Math.min(N - 1, Math.round(((e.clientX - b.left) / b.width) * (N - 1)))); if (i !== (this.state || {}).hoverI) this.setState({ hoverI: i }); };
+    sp.leave = () => { if ((this.state || {}).hoverI != null) this.setState({ hoverI: null }); };
+    sp.yl = [0, 1, 2, 3].map((k) => ({ text: fmt((smax * k) / 3), top: 'calc(12px + (100% - 42px) * ' + (1 - k / 3).toFixed(4) + ')' }));
+    sp.xl = labels.map(([i, t]) => ({ text: t, left: 'calc(44px + (100% - 62px) * ' + (i / (N - 1)).toFixed(4) + ')', shift: i === 0 ? '0' : i === N - 1 ? '-100%' : '-50%' }));
+
+    const sumC = sc.map((x) => x.reduce((p, q) => p + q, 0)), sumP = spv.map((x) => x.reduce((p, q) => p + q, 0)), sumAll = sumC.reduce((p, q) => p + q, 0) || 1;
+    sp.chips = m.rows.map((r, j) => {
+      const d = sumP[j] ? Math.round((sumC[j] / sumP[j] - 1) * 100) : 0;
+      const last = vis[j] && vis.filter(Boolean).length === 1;
+      return { label: r[0], color: COL[j], pressed: vis[j] ? 'true' : 'false',
+        value: fmt(sumC[j]), delta: (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d) + '%',
+        deltaColor: d > 0 ? 'var(--success)' : d < 0 ? 'var(--destructive)' : 'var(--muted-foreground)',
+        title: (r[3] ? r[3] + ' · ' : '') + Math.round((sumC[j] / sumAll) * 100) + '% of total · ' + (last ? 'at least one line stays on' : 'click to show or hide'),
+        toggle: () => { if (last) return; const h = Object.assign({}, (this.state || {}).hide || {}); h[metric + '-' + j] = !h[metric + '-' + j]; this.setState({ hide: h }); } };
+    });
+
+
+    const MKT = [['Pilot Travel Center #179', '4.2 mi', 41200, 13.1, 22.4, 4.2], ['Love’s Travel Stop #682', '9.3 mi', 33900, 12.6, 23.8, 4.0], ['TA Travel Center #213', '1.8 mi', 29400, 13.4, 19.6, 3.7], ['Pilot Travel Center #150', '11.0 mi', 27700, 12.9, 21.0, 4.4], ['Flying J #722', '21.4 mi', 15800, 11.2, 18.3, 3.1],
+      ['Sheetz #893', '17.6 mi', 11900, 12.0, 20.1, 4.6], ['AC & T Travel Center', '6.1 mi', 10300, 11.7, 19.4, 4.1], ['Petro Stopping Center', '23.9 mi', 9600, 10.8, 17.9, 3.4], ['Speedway #4410', '8.7 mi', 9100, 11.4, 18.8, 3.9], ['Bosselman Travel Center', '27.2 mi', 8400, 10.9, 17.2, 4.2], ['Kwik Trip #1088', '14.5 mi', 7700, 12.2, 19.9, 4.5], ['Roady’s Truck Stop', '31.0 mi', 6900, 10.1, 16.4, 3.6],
+      ['Love’s Travel Stop #412', '33.1 mi', 6200, 10.4, 17.0, 4.1], ['TA Express #88', '38.6 mi', 5400, 9.8, 16.1, 3.8], ['Pilot Travel Center #602', '41.2 mi', 4800, 10.9, 18.2, 4.0], ['Truck Stop 59', '46.0 mi', 3900, 9.5, 15.3, 3.5]];
+    const RK = [['Location Views', 'location views', 9200], ['Detail Views', 'detail views', 1240], ['Driver Actions', 'driver actions', 260], ['Rating', 'rating', 4.0]];
+    const n = 5; // 2026-11-23 Ria: always 5 rows; the 5 / 10 switch is gone
+
+
+    const place = none ? 'sample' : (this.props.place ?? 'sample');
+    const PLACE = { mix: [3, 8, 14, 17], top: [3, 1, 2, 5], middle: [9, 8, 10, 11], bottom: [15, 14, 16, 17] }[place];
+
+
+    const ranks = RK.map(([title, rkName, rkMed], idx) => {
+      const rt = idx === 3;
+      const val = (r) => { const r2 = Math.round(r[2] * K); const lv = Math.round((r2 * r[3]) / 100); return [r2, lv, Math.round((lv * r[4]) / 100), r[5]][idx]; };
+      const meV = [none ? 0 : Math.round(12480 * K), none ? 0 : Math.round(1860 * K), none ? 0 : Math.round(282 * K), 4.3][idx];
+      const others = MKT.map((r) => ({ name: r[0], dist: r[1], v: val(r) })).sort((a, b) => b.v - a.v);
+      if (PLACE) {
+        const above = PLACE[idx] - 1; // stops ranked ahead of you
+        others.forEach((o, i) => {
+          if (rt) o.v = i < above ? Math.min(5, Math.round((meV + Math.max(0.1, (0.7 * (above - i)) / above)) * 10) / 10) : Math.max(1, Math.round((meV - 0.1 * (i - above + 1)) * 10) / 10);
+          else o.v = Math.round(i < above ? meV * (1 + 0.15 * (above - i)) : meV * (1 - 0.05 * (i - above + 1)));
+        });
+      }
+      const sv = others.map((o) => o.v).sort((a, b) => b - a);
+      const medV = PLACE ? (rt ? Math.round(((sv[7] + sv[8]) / 2) * 10) / 10 : Math.round((sv[7] + sv[8]) / 2)) : rkMed;
+      const all = others.concat([{ name: 'Sierra Pass Travel Center', dist: 'You', v: meV, me: true }]);
+      all.sort((a, b) => b.v - a.v || (b.me ? 1 : 0) - (a.me ? 1 : 0));
+      all.forEach((r, i) => { r.rk = i + 1; });
+      const me = all.find((r) => r.me), total = all.length;
+
+
+
+      const k = n - 1, meI = me.rk - 1;
+
+      const start = me.rk <= n ? 1 : Math.max(1, Math.min(total - k, meI - Math.floor((k - 1) / 2)));
+      const rows = [all[0]].concat(all.slice(start, start + k));
+      const skipped = start > 1;
+
+      const wmx = all[0].v || 1;
+      const mx = rt ? 5 : all[0].v || 1;
+      const fv = (v) => (rt ? v.toFixed(1) : fmt(v));
+      const meOff = none && !rt;
+      const good = me.v >= medV;
+      return {
+        title, icon: ['map-pin', 'eye', 'navigation', 'star'][idx], spark: rt, plainIcon: !rt, // Rating uses the Trucker Path rating spark (same shape as the Rating component), not the outline star rank: meOff ? '—' : '#' + me.rk,
+
+        pad: (idx < 2 ? 'var(--spacing-6)' : 'var(--spacing-6)') + ' ' + (idx % 2 ? '0' : 'var(--spacing-6)') + ' ' + (idx < 2 ? 'var(--spacing-6)' : 'var(--spacing-2)') + ' ' + (idx % 2 ? 'var(--spacing-6)' : '0'),
+        vline: idx % 2 === 0, vlineBottom: idx < 2 ? '-1px' : '0', bb: idx < 2 ? '1px solid var(--divider)' : '0',
+        rankColor: meOff ? 'var(--disabled-foreground)' : 'var(--foreground)',
+        note: meOff ? 'No ' + rkName + ' in this period yet' : me.rk <= 3 ? 'Top 3 nearby' : good ? 'Above the nearby median' : 'Below the nearby median',
+        noteColor: meOff ? 'var(--muted-foreground)' : good ? 'var(--success)' : 'var(--warning)',
+        youLabel: 'You', you: meOff ? '0' : fv(me.v), youColor: meOff ? 'var(--disabled-foreground)' : 'var(--foreground)',
+        med: fv(medV), medV, rk: me.rk,
+        rows: rows.map((r, i) => ({
+          rank: r.rk, name: r.name, other: !r.me, dist: r.dist,
+
+          slot: i === 1 && skipped, dots: 1,
+          w: (Math.max(0, Math.min(1, r.v / wmx)) * 100).toFixed(1) + '%',
+
+          bg: 'transparent',
+          fill: r.me ? 'var(--brand-muted)' : 'color-mix(in srgb, var(--muted) 65%, var(--card))',
+          rankColor: r.me ? 'var(--status-active-foreground)' : 'var(--subtle-foreground)',
+          nameWeight: r.me ? 700 : 400, nameColor: r.me ? 'var(--foreground)' : 'var(--muted-foreground)', // 2026-11-23 Ria: other stops' names one step darker
+        })),
+      };
+    });
+
+
+
+    const LM = [['Location Views', none ? 0 : Math.round(12480 * K), ranks[0].medV, 'pct'], ['Detail Views', none ? 0 : Math.round(1860 * K), ranks[1].medV, 'pct'], ['Driver Actions', none ? 0 : Math.round(282 * K), ranks[2].medV, 'pct'], ['Rating', 4.3, ranks[3].medV, 'pts']];
+
+    const market = { legendYou: 'You', legendNearby: 'Nearby median', barHeight: 140, barWidth: 48, nearbyColor: 'color-mix(in srgb, var(--chart-5) 50%, var(--card))', aria: 'You compared with the nearby median on four metrics',
+      groups: LM.map(([label, you, med, k]) => {
+        const d = k === 'pts' ? Math.round((you - med) * 10) / 10 : Math.round((you / med - 1) * 100);
+        const off = none && k !== 'pts';
+        return { label, you, nearby: med, youText: k === 'pts' ? you.toFixed(1) : fmt(you), nearbyText: k === 'pts' ? med.toFixed(1) : fmt(med),
+          delta: off ? '' : (d > 0 ? '+' : d < 0 ? '−' : '') + (k === 'pts' ? Math.abs(d).toFixed(1) : Math.abs(d) + '%'), up: d >= 0 };
+      }) };
+
+    return {
+      sidebarPhase2: this.props.phase2 !== false && this.props.phase2 !== 'false',
+      sidebarPhase3: this.props.phase2 === false || this.props.phase2 === 'false',
+      locked,
+      lock: { hidden: locked ? 'true' : 'false', filter: locked ? 'blur(12px) saturate(0.35)' : 'none', opacity: locked ? 0.3 : 1, pointer: locked ? 'none' : 'auto' },
+      metric, m: { title: m.title, sub: split ? m.splitSub : m.sub },
+      kpis: M.map((k) => {
+
+        const parts = alloc(k.value, k.rows.map((r) => r[1]));
+        return {
+ label: k.label, value: none ? '0' : fmt(k.value), delta: none ? '' : k.delta, sub: none ? '— vs prior period' : 'vs prior period', empty: none, tip: k.tip,
+          hover: none ? undefined : { title: k.title + ' · ' + k.splitName, period: 'Sep 17 – Sep 23',
+            rows: k.rows.map((r, j) => ({ color: COL[j], label: r[0], value: fmt(parts[j]) })),
+            total: fmt(k.value), prior: fmt(k.prior), delta: k.delta } };
+      }),
+
+      pickMetric: (i) => this.setState({ metric: i, view: 'total', compare: false, hide: {} }),
+      hasData: !none, noData: none, showTotal: !none && !split, showSplit: split, showKey: !split && !none,
+      viewItems: 'Total, ' + m.splitName, viewIdx: split ? 1 : 0,
+
+      pickView: (i) => this.setState({ view: i === 1 ? 'split' : 'total', compare: false, hide: {} }),
+      compare, compareState: compare ? 'on' : 'off', setCompare: (on) => this.setState({ compare: !!on }),
+      trend: { current: cur, prior: prev, labels, start: 'Sep 17', legendCurrent: 'Last 7 days', legendPrior: 'Prior period', tipLabels: ['Last 7 days', 'Prior period'], aria: m.title + ' per day, Sep 17 to Sep 23, with the prior period' },
+      sp,
+      hasNearby: !nonearby, noNearby: nonearby,
+      lmSub: nonearby ? 'Similar stops within 50 miles' : 'Compared with 16 similar stops within 50 miles.',
+      lmRank: none ? '—' : '#' + ranks[0].rk, lmRankColor: none ? 'var(--disabled-foreground)' : 'var(--foreground)',
+      market,
+      rkSub: nonearby ? 'Similar stops within 50 miles' : 'Among 17 similar stops within 50 miles · #1 and the stops around you · other stops’ numbers aren’t shown',
+      ranks,
+    };
+  }
+}
+</script>
+</body>
+</html>

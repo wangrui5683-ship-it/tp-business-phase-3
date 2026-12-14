@@ -1,0 +1,276 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Chart</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-3); width: 100%; height: {{rootH}}; font-family: var(--font-sans); color: var(--foreground)">
+
+<sc-if value="{{v.line}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{showLegend}}" hint-placeholder-val="{{ true }}">
+<div class="text-xs" style="display: flex; align-items: center; gap: var(--spacing-4); color: var(--muted-foreground)">
+<span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--chart-1)"></span>{{legendCurrent}}</span>
+<sc-if value="{{hasPrior}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--chart-4)"></span>{{legendPrior}}</span></sc-if>
+</div>
+</sc-if>
+<div role="img" aria-label="{{aria}}" data-chart-box="{{cid}}" style="position: relative; width: 100%; aspect-ratio: {{ratio}}; flex: {{boxFlex}}; min-height: 0">
+<svg viewBox="{{viewBox}}" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible">
+<defs><linearGradient id="tpb-chart-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--chart-1); stop-opacity: 0.1"></stop><stop offset="1" style="stop-color: var(--chart-1); stop-opacity: 0"></stop></linearGradient></defs>
+<path d="{{grid}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: var(--chart-grid); stroke-width: 1"></path>
+<path d="{{area}}" style="fill: url(#tpb-chart-area); stroke: none"></path>
+<path d="{{prior}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: var(--chart-4); stroke-width: 2; stroke-dasharray: 0.5 5; stroke-linecap: round"></path>
+<path d="{{cur}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: var(--chart-1); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round"></path>
+<circle cx="{{endX}}" cy="{{endY}}" r="{{dotR}}" vector-effect="non-scaling-stroke" style="fill: var(--chart-1); stroke: var(--background); stroke-width: 2"></circle>
+<sc-if value="{{hv.on}}" hint-placeholder-val="{{ false }}">
+<line x1="{{hv.x}}" x2="{{hv.x}}" y1="{{hv.top}}" y2="{{hv.bottom}}" vector-effect="non-scaling-stroke" style="stroke: var(--chart-axis); stroke-width: 1.25; stroke-dasharray: 1 4; stroke-linecap: round"></line>
+<sc-if value="{{hv.hasPrior}}" hint-placeholder-val="{{ false }}"><circle cx="{{hv.x}}" cy="{{hv.y1}}" r="{{hv.r1}}" vector-effect="non-scaling-stroke" style="fill: var(--chart-4); stroke: var(--background); stroke-width: 2"></circle></sc-if>
+<circle cx="{{hv.x}}" cy="{{hv.y0}}" r="{{hv.rh}}" style="fill: var(--chart-1); opacity: 0.16"></circle>
+<circle cx="{{hv.x}}" cy="{{hv.y0}}" r="{{hv.r0}}" vector-effect="non-scaling-stroke" style="fill: var(--chart-1); stroke: var(--background); stroke-width: 2"></circle>
+</sc-if>
+</svg>
+<sc-if value="{{hoverable}}" hint-placeholder-val="{{ true }}"><div onMouseMove="{{onHover}}" onMouseLeave="{{onLeave}}" style="position: absolute; inset: 0 0 var(--spacing-6) 0; cursor: crosshair"></div></sc-if>
+<sc-if value="{{hv.on}}" hint-placeholder-val="{{ false }}">
+<div role="status" class="text-sm" style="position: absolute; left: {{hv.left}}; top: {{hv.tipTop}}; transform: translate({{hv.shift}}, -100%); z-index: 5; display: flex; flex-direction: column; gap: var(--spacing-2); box-sizing: border-box; min-width: 220px; padding: var(--spacing-4) var(--spacing-5); border: 1px solid var(--border); border-radius: var(--radius-xl); background: color-mix(in srgb, var(--popover) 94%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--popover-foreground); box-shadow: var(--shadow-lg); line-height: 1.45; pointer-events: none; white-space: nowrap">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4); margin-bottom: var(--spacing-1)"><span style="font-weight: 600; color: var(--foreground)">{{hv.date}}</span><sc-if value="{{hv.hasChange}}" hint-placeholder-val="{{ false }}"><dc-import name="Badge" variant="{{hv.changeVariant}}" label="{{hv.change}}" hint-size="48px,20px"></dc-import></sc-if></span>
+<sc-for list="{{hv.rows}}" as="r" hint-placeholder-count="2">
+<span style="display: flex; align-items: center; gap: var(--spacing-2)"><span style="flex: none; width: 10px; height: 10px; border-radius: var(--radius-full); background: {{r.color}}"></span><span style="flex: 1; color: var(--muted-foreground)">{{r.label}}</span><span class="text-base" style="margin-left: var(--spacing-6); font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--foreground)">{{r.value}}</span></span>
+</sc-for>
+</div>
+</sc-if>
+<sc-for list="{{yLabels}}" as="l" hint-placeholder-count="4">
+<span class="text-xs" style="position: absolute; left: {{l.left}}; top: {{l.top}}; transform: translate(-100%, -50%); font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--chart-axis); white-space: nowrap">{{l.text}}</span>
+</sc-for>
+<sc-for list="{{xLabels}}" as="l" hint-placeholder-count="5">
+<span class="text-xs" style="position: absolute; left: {{l.left}}; bottom: 0; transform: translateX({{l.shift}}); font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--chart-axis); white-space: nowrap">{{l.text}}</span>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{v.compare}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{showLegend}}" hint-placeholder-val="{{ true }}">
+<div class="text-xs" style="display: flex; justify-content: flex-end; gap: calc(var(--spacing) * 3.5); color: var(--muted-foreground)">
+<span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--chart-1)"></span>{{legendYou}}</span>
+<span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: {{nearbyColor}}"></span>{{legendNearby}}</span>
+</div>
+</sc-if>
+<div role="img" aria-label="{{compareAria}}" style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(var(--spacing) * 2.5); padding-top: var(--spacing-1)">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; align-items: center; gap: calc(var(--spacing) * 1.5); min-width: 0">
+<div style="display: flex; align-items: flex-end; justify-content: center; gap: var(--spacing-2); box-sizing: border-box; width: 100%; height: {{barsH}}; padding-top: calc(var(--spacing) * 5.5); border-bottom: 1px solid var(--border)">
+<span style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1)"><span class="text-xs" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--foreground)">{{g.youText}}</span><span style="display: block; width: {{barW}}; height: {{g.youH}}; border-radius: var(--radius-xs) var(--radius-xs) 0 0; background: var(--chart-1)"></span></span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1)"><span class="text-xs" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--foreground)">{{g.nearbyText}}</span><span style="display: block; width: {{barW}}; height: {{g.nearbyH}}; border-radius: var(--radius-xs) var(--radius-xs) 0 0; background: {{nearbyColor}}"></span></span>
+</div>
+<sc-if value="{{g.hasLabel}}" hint-placeholder-val="{{ true }}"><span class="text-xs" style="font-weight: 500; color: var(--muted-foreground); text-align: center">{{g.label}}</span></sc-if>
+<sc-if value="{{g.hasDelta}}" hint-placeholder-val="{{ true }}"><span class="text-xs" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: {{g.deltaColor}}"><span class="text-2xs">{{g.arrow}}</span> {{g.delta}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{v.funnel}}" hint-placeholder-val="{{ false }}">
+<div role="img" aria-label="{{funnelAria}}" style="display: grid; grid-template-columns: {{funnelCols}}; border-bottom: 1px solid var(--border)">
+<sc-for list="{{funnel}}" as="f" hint-placeholder-count="5">
+<sc-if value="{{f.isStep}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 2.5); min-width: 0">
+<div style="display: flex; flex-direction: column; align-items: center; height: 80px; text-align: center">
+<span class="text-xs" style="font-weight: 500; color: var(--muted-foreground)">{{f.label}}</span>
+<span class="text-lg" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.01em">{{f.value}}</span>
+<span class="text-2xs" style="line-height: 1.25; color: var(--subtle-foreground)">{{f.sub}}</span>
+</div>
+<div style="position: relative; height: 90px; margin: 0 calc(var(--spacing) * 4.5); border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--muted)"><span style="position: absolute; left: 0; right: 0; bottom: 0; height: {{f.fill}}; border-radius: var(--radius-xs) var(--radius-xs) 0 0; background: var(--chart-1)"></span></div>
+</div>
+</sc-if>
+<sc-if value="{{f.isLink}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 2.5); min-width: 0">
+<div style="height: 80px"></div>
+<div style="position: relative; height: 90px; margin: 0 calc(var(--spacing) * -4.5)">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><polygon points="{{f.poly}}" style="fill: var(--success-muted)"></polygon></svg>
+<span style="position: absolute; left: 0; right: 0; bottom: var(--spacing-2); display: flex; flex-direction: column; align-items: center"><span class="text-sm" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--brand)">{{f.rate}}</span><span class="text-2xs" style="font-weight: 500; white-space: nowrap; color: var(--muted-foreground)">{{f.rateSub}}</span></span>
+</div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["line","compare","funnel"],"default":"line"},"legend":{"editor":"boolean","default":true},"empty":{"editor":"boolean","default":false},"fill":{"editor":"boolean","default":false},"data":{"editor":null,"default":null},"hover":{"editor":"int","min":-1,"max":60,"default":-1},"$preview":{"width":760,"height":300}}'>
+class Component extends DCLogic {
+
+
+  componentDidMount() {
+    if (!(this.props.fill === true || this.props.fill === 'true') || typeof ResizeObserver === 'undefined') return;
+    this._cid = this._cid || ('c' + Math.random().toString(36).slice(2, 9));
+    const attach = () => {
+      const el = document.querySelector('[data-chart-box="' + this._cid + '"]');
+      if (!el) { this._tries = (this._tries || 0) + 1; if (this._tries < 20) this._t = setTimeout(attach, 50); return; }
+      this._ro = new ResizeObserver(([e]) => { const r = e.contentRect; if (r.width > 0 && r.height > 0) { const fh = Math.round(900 * r.height / r.width); if (Math.abs(fh - ((this.state || {}).fh || 0)) > 1) this.setState({ fh }); } });
+      this._ro.observe(el);
+    };
+    attach();
+  }
+  componentWillUnmount() { if (this._ro) this._ro.disconnect(); clearTimeout(this._t); }
+  renderVals() {
+    const variant = this.props.variant ?? 'line';
+    const empty = this.props.empty === true || this.props.empty === 'true';
+
+
+
+    const sample = {
+      current: [372, 390, 405, 398, 420, 441, 430, 412, 425, 448, 462, 455, 438, 446, 470, 482, 466, 451, 459, 474, 490, 486, 468, 477, 495, 508, 492, 480, 497, 512],
+      prior: [350, 361, 372, 368, 380, 392, 388, 371, 379, 395, 401, 398, 384, 390, 404, 410, 398, 389, 396, 405, 414, 409, 397, 402, 415, 421, 410, 401, 412, 420],
+      labels: [[0, 'Aug 26'], [7, 'Sep 2'], [14, 'Sep 9'], [21, 'Sep 16'], [29, 'Sep 24']],
+      max: 600,
+    };
+    const d = this.props.data && Array.isArray(this.props.data.current) ? this.props.data : sample;
+    const W = 900, L = 44, R = 18, T = 12, B = 30;
+    const fill = this.props.fill === true || this.props.fill === 'true';
+    this._cid = this._cid || ('c' + Math.random().toString(36).slice(2, 9));
+    const h = fill && (this.state || {}).fh ? (this.state || {}).fh : Number(d.height ?? 230);
+    const cur = d.current, prior = Array.isArray(d.prior) ? d.prior : null;
+    const n = cur.length;
+    const niceMax = (m) => {
+      const p = Math.pow(10, Math.floor(Math.log10(m)));
+      const step = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 8, 10].find((s) => s * p >= m);
+      return step * p;
+    };
+    const max = d.max ?? niceMax(Math.max(...cur, ...(prior || [0])) * 1.08);
+    const X = (i) => L + ((W - L - R) * i) / (n - 1);
+    const Y = (v) => T + (h - T - B) * (1 - v / max);
+    const pts = (arr) => arr.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ');
+
+    const curve = (arr) => {
+      const p = arr.map((v, i) => [X(i), Y(v)]);
+      let d = 'M' + p[0][0].toFixed(1) + ',' + p[0][1].toFixed(1);
+      for (let i = 0; i < p.length - 1; i++) {
+        const a = p[i - 1] || p[i], b = p[i], q = p[i + 1], r = p[i + 2] || q;
+        d += ' C' + (b[0] + (q[0] - a[0]) / 6).toFixed(1) + ',' + (b[1] + (q[1] - a[1]) / 6).toFixed(1) + ' ' + (q[0] - (r[0] - b[0]) / 6).toFixed(1) + ',' + (q[1] - (r[1] - b[1]) / 6).toFixed(1) + ' ' + q[0].toFixed(1) + ',' + q[1].toFixed(1);
+      }
+      return d;
+    };
+    const ticks = [0, max / 3, (2 * max) / 3, max];
+    const pct = (a, b) => ((a / b) * 100).toFixed(2) + '%';
+    const fmt = (v) => Math.round(v).toLocaleString('en-US');
+    const labels = d.labels || [];
+
+    const raw = this.props.data || {};
+    const sampleGroups = [
+      { label: 'Listing views', you: 1860, nearby: 1336, youText: '1,860', nearbyText: '1,336', delta: '+39%', up: true },
+      { label: 'Pages per visitor', you: 1.6, nearby: 3.7, delta: '−57%', up: false },
+      { label: 'Rating', you: 4.3, nearby: 3.2, delta: '+1.1', up: true },
+    ];
+
+    const barMax = Number(raw.barHeight) > 0 ? Number(raw.barHeight) : 62;
+
+    const barW = (Number(raw.barWidth) > 0 ? Number(raw.barWidth) : 26) + 'px';
+    const nearbyColor = raw.nearbyColor || 'var(--chart-5)';
+    const groups = (Array.isArray(raw.groups) ? raw.groups : sampleGroups).map((g) => {
+      const top = Math.max(g.you, g.nearby) || 1;
+      return {
+        label: g.label || '', hasLabel: !!g.label, hasDelta: !!g.delta,
+        youText: g.youText ?? String(g.you),
+        nearbyText: g.nearbyText ?? String(g.nearby),
+        youH: Math.round((barMax * g.you) / top) + 'px',
+        nearbyH: Math.round((barMax * g.nearby) / top) + 'px',
+        delta: g.delta || '',
+        arrow: g.up === false ? '▼' : '▲',
+        deltaColor: g.up === false ? 'var(--destructive)' : 'var(--success)',
+      };
+    });
+
+    const steps = Array.isArray(raw.steps) ? raw.steps : [['Impressions', '38,420', 'Times drivers saw your pin', 38420], ['Taps', '1,156', '3.0% of impressions', 1156], ['Navigations', '214', 'Started from your pin', 214]];
+    const rates = Array.isArray(raw.rates) ? raw.rates : [['3.0%', 'of impressions'], ['18.5%', 'of taps']];
+    const fills = steps.map((st) => Math.pow(st[3] / steps[0][3], 0.25) * 100);
+    const funnel = [];
+    steps.forEach((st, i) => {
+      if (i > 0) {
+        const l = fills[i - 1], r = fills[i];
+        funnel.push({ isLink: true, isStep: false, poly: '0,' + (100 - l).toFixed(1) + ' 100,' + (100 - r).toFixed(1) + ' 100,100 0,100', rate: (rates[i - 1] || [])[0] || '', rateSub: (rates[i - 1] || [])[1] || '' });
+      }
+      funnel.push({ isStep: true, isLink: false, label: st[0], value: st[1], sub: st[2], fill: fills[i].toFixed(1) + '%' });
+    });
+
+
+    const st = this.state || {};
+
+    const hi0 = typeof st.hi === 'number' ? st.hi : Number(this.props.hover ?? -1);
+    const hi = hi0 < n ? hi0 : -1;
+    const start = d.start ?? (labels[0] ? labels[0][1] : 'Sep 1');
+    const tl = d.tipLabels || [d.legendCurrent ?? 'This period', d.legendPrior ?? 'Previous period'];
+    const fv = (x) => (x < 20 ? String(Math.round(x * 10) / 10) : Math.round(x).toLocaleString('en-US'));
+    let hv = { on: false };
+    if (hi >= 0 && !empty && variant === 'line') {
+      const dt = new Date(start + ', 2026');
+      dt.setDate(dt.getDate() + hi);
+      const xr = X(hi) / W;
+
+      const fd = (d0) => d0.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const pd = new Date(dt); pd.setDate(pd.getDate() - n);
+      const rows = [{ label: tl[0], value: fv(cur[hi]), date: fd(dt), color: 'var(--chart-1)', dot: 'var(--brand-vivid)' }];
+      if (prior) rows.push({ label: tl[1], value: fv(prior[hi]), date: fd(pd), color: 'var(--chart-4)', dot: 'var(--chart-2)' });
+      hv = {
+        on: true, x: X(hi).toFixed(1), top: T, bottom: h - B, y0: Y(cur[hi]).toFixed(1), y1: prior ? Y(prior[hi]).toFixed(1) : 0, hasPrior: !!prior,
+        date: dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }),
+
+        hasChange: !!prior && prior[hi] > 0, change: prior && prior[hi] > 0 ? (cur[hi] >= prior[hi] ? '+' : '−') + Math.abs(Math.round(((cur[hi] - prior[hi]) / prior[hi]) * 100)) + '%' : '', changeVariant: prior && cur[hi] < prior[hi] ? 'negative' : 'positive',
+        rows,
+
+
+        r0: (5 * (st.k || 1)).toFixed(2), r1: (4 * (st.k || 1)).toFixed(2), rh: (10 * (st.k || 1)).toFixed(2),
+
+        left: pct(X(hi), W), shift: xr > 0.72 ? 'calc(-100% - 14px)' : '14px', tipTop: 'max(0px, calc(' + pct(Y(cur[hi]), h) + ' - 12px))',
+      };
+    }
+    const onHover = (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * W;
+      const i = Math.max(0, Math.min(n - 1, Math.round(((x - L) / (W - L - R)) * (n - 1))));
+      if (i !== (this.state || {}).hi) this.setState({ hi: i, k: W / r.width });
+    };
+    const onLeave = () => this.setState({ hi: -1 });
+    const v = {};
+    v[variant] = true;
+    return {
+      v,
+      hv, onHover, onLeave, hoverable: !empty,
+      showLegend: !empty && this.props.legend !== false && this.props.legend !== 'false',
+      legendCurrent: d.legendCurrent ?? 'This period',
+      legendPrior: d.legendPrior ?? 'Previous period',
+      hasPrior: !!prior,
+      groups, barsH: (barMax + 42) + 'px', barW, nearbyColor,
+      legendYou: raw.legendYou ?? 'You',
+      legendNearby: raw.legendNearby ?? 'Nearby average',
+      compareAria: raw.aria ?? 'You compared with the nearby average',
+      aria: d.aria ?? 'Trend chart',
+      ratio: fill ? 'auto' : W + ' / ' + h, rootH: fill ? '100%' : 'auto', boxFlex: fill ? '1 1 0%' : '0 0 auto', cid: this._cid,
+      viewBox: '0 0 ' + W + ' ' + h,
+      grid: ticks.map((t) => 'M' + L + ' ' + Y(t).toFixed(1) + 'H' + (W - R)).join(''),
+      area: empty ? '' : curve(cur) + ' L' + X(n - 1).toFixed(1) + ',' + Y(0).toFixed(1) + ' L' + X(0).toFixed(1) + ',' + Y(0).toFixed(1) + ' Z',
+      cur: empty ? '' : curve(cur),
+      prior: prior && !empty ? curve(prior) : '',
+      endX: X(n - 1).toFixed(1),
+      endY: Y(cur[n - 1]).toFixed(1),
+      dotR: empty ? 0 : 5,
+      yLabels: empty ? [] : ticks.map((t) => ({ text: fmt(t), left: pct(34, W), top: pct(Y(t), h) })),
+      xLabels: empty ? [] : labels.map(([i, text], k) => ({ text, left: pct(X(i), W), shift: k === 0 ? '0' : k === labels.length - 1 ? '-100%' : '-50%' })),
+      funnel,
+      funnelCols: steps.map(() => 'minmax(0, 1fr)').join(' minmax(0, 0.7fr) '),
+      funnelAria: steps.map((st) => st[0] + ' ' + st[1]).join(', '),
+    };
+  }
+}
+</script>
+</body>
+</html>

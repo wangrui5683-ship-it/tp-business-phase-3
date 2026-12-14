@@ -1,0 +1,231 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Home · All locations</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0}
+a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
+
+
+.hm-top{position:sticky;top:0;z-index:50}
+
+
+.hm-side{position:relative;z-index:40}
+@media (min-width: 48rem){
+.hm-side{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;flex:none}
+.hm-side > *{height:100%}
+.hm-side aside{min-height:0!important;height:100%!important}
+}
+
+.pf-tile{transition:background-color 120ms, border-color 120ms}
+.pf-tile:hover{background:var(--accent)!important}
+.pf-tile[aria-selected="true"]:hover{background:var(--background)!important}
+.pf-tile:focus-visible{outline:none;box-shadow:0 0 0 2px var(--ring)!important}
+
+.yl-table th{font-weight:500;text-transform:uppercase;letter-spacing:0.06em;border-top:1px solid var(--divider);border-bottom:1px solid var(--divider);white-space:nowrap;vertical-align:middle}
+.yl-table td{font-weight:500;vertical-align:middle}
+.yl-table th:first-child,.yl-table td:first-child{padding-left:0!important}
+.yl-table th:last-child,.yl-table td:last-child{padding-right:0!important}
+.yl-sub{font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:400;color:var(--muted-foreground)}
+.yl-table tbody tr:hover{background:var(--accent)}
+
+.hm-root span[style*="width: 14px; height: 14px"],.hm-root span[style*="width: 13px; height: 13px"]{width:16px!important;height:16px!important}
+.hm-root svg[width="14"],.hm-root svg[width="13"],.hm-root svg[width="12"]{width:16px;height:16px}
+</style>
+</helmet>
+<div class="hm-root" style="display: flex; flex-wrap: wrap; min-height: 100vh; background: var(--canvas); font-family: var(--font-sans); color: var(--foreground)">
+<div class="hm-side"><dc-import name="AppSidebar" active="home" multi="{{ true }}" collapsed="{{collapsed}}" location-open="{{locOpen}}" hint-size="{{sideHint}}"></dc-import></div>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div class="hm-top"><dc-import name="SiteHeader" title="Home" sidebar-collapsed="{{collapsed}}" hint-size="100%,56px"></dc-import></div>
+
+<main style="box-sizing: border-box; width: 100%; max-width: 1660px; margin: 0 auto; padding: var(--spacing-8) var(--spacing-7) calc(var(--spacing) * 45)">
+<div style="margin-bottom: var(--spacing-7)">
+<dc-import name="PageHeader" title="Business Overview" description="All locations · 10 locations" action="date-range" range="Last 30 Days" hint-size="100%,64px"></dc-import>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: var(--spacing-5)">
+<dc-import name="KpiStrip" items="{{kpis}}" hint-size="100%,128px"></dc-import>
+
+<section style="display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--spacing) * 5.5) var(--spacing-6); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm)">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-3)">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)">
+<h2 class="text-base" style="margin: 0; font-weight: 600">Performance Across All Locations</h2>
+<p class="text-xs" style="margin: 0; color: var(--muted-foreground)">All 10 locations combined · Sep 1 – Sep 30 vs Aug 2 – Aug 31</p>
+</div>
+<dc-import name="Button" variant="link" size="sm" label="View Analysis" href="{{analysisHref}}" hint-size="84px,20px"></dc-import>
+</div>
+<div role="tablist" aria-label="Metric" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-3); margin: var(--spacing-5) 0 var(--spacing-6)">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+<div role="tab" tabindex="0" aria-selected="{{t.sel}}" onClick="{{t.pick}}" class="pf-tile" style="display: flex; flex-direction: column; gap: var(--spacing-2); box-sizing: border-box; padding: var(--spacing-4); border: 1px solid {{t.bd}}; border-radius: var(--radius-lg); background: {{t.bg}}; box-shadow: {{t.sh}}; cursor: pointer">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2)">
+<span class="text-sm" style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5); font-weight: 500; color: {{t.labelFg}}">{{t.label}}<dc-import name="InfoTip" title="{{t.label}}" text="{{t.desc}}" size="16" width="sm" hint-size="16px,16px"></dc-import></span>
+<dc-import name="Badge" variant="{{t.badge}}" label="{{t.delta}}" hint-size="44px,20px"></dc-import>
+</span>
+<span style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3)">
+<span class="text-2xl" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.02em; color: var(--foreground)">{{t.value}}</span>
+<svg viewBox="0 0 96 32" width="96" height="32" aria-hidden="true" style="display: block; flex: none; overflow: visible"><polyline points="{{t.priorPts}}" style="fill: none; stroke: var(--chart-4); stroke-width: 1.4; stroke-dasharray: 0.5 3; stroke-linecap: round"></polyline><polyline points="{{t.pts}}" style="fill: none; stroke: {{t.lineColor}}; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round"></polyline></svg>
+</span>
+<span class="text-xs" style="font-weight: 500; color: var(--muted-foreground)">Previous 30 days · {{t.prev}}</span>
+</div>
+</sc-for>
+</div>
+<dc-import name="Chart" data="{{metric.trend}}" hint-size="100%,340px"></dc-import>
+</section>
+
+<section style="display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--spacing) * 5.5) var(--spacing-6); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm)">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-4); flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)">
+<h2 class="text-base" style="margin: 0; font-weight: 600">Your Locations</h2>
+<p class="text-xs" style="margin: 0; color: var(--muted-foreground)">{{tableSub}}</p>
+</div>
+<div style="display: flex; align-items: center; gap: var(--spacing-3); flex-wrap: wrap">
+<div style="width: 280px; max-width: 100%"><dc-import name="Input" label="" value="" placeholder="Search by name or city" type="text" icon="search" required="{{ false }}" on-change="{{search}}" hint-size="100%,36px"></dc-import></div>
+<dc-import name="Tabs" variant="segmented" items="{{sorts}}" active="0" on-select="{{pickSort}}" hint-size="420px,36px"></dc-import>
+</div>
+</div>
+<sc-if value="{{hasAttention}}" hint-placeholder-val="{{ true }}"><div class="text-sm" style="display: flex; align-items: center; gap: var(--spacing-2); margin: var(--spacing-6) 0 var(--spacing-3); font-weight: 500; color: var(--warning)"><dc-import name="Icon" icon="triangle-alert-solid" size="16" hint-size="16px,16px"></dc-import><span><b style="font-weight: 600">8 of 10</b> locations need attention</span></div></sc-if>
+<sc-if value="{{noAttention}}" hint-placeholder-val="{{ false }}"><div style="height: var(--spacing-5)"></div></sc-if>
+<div class="yl-table" style="overflow-x: auto">
+<table style="width: 100%; min-width: 980px; border-collapse: collapse">
+<thead>
+<tr class="text-2xs" style="color: var(--muted-foreground)">
+<th scope="col" style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: left">Location</th>
+<sc-if value="{{starter}}" hint-placeholder-val="{{ false }}"><th scope="col" style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: left">Trend · 30 days</th></sc-if>
+<th scope="col" style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: right">Seen by drivers</th>
+<sc-if value="{{starter}}" hint-placeholder-val="{{ false }}"><th scope="col" style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: right">vs previous</th></sc-if>
+<sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><th scope="col" style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: right">Location views</th><th scope="col" style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: right">Driver actions</th></sc-if>
+<th scope="col" style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: left">Rating</th>
+<th scope="col" style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: left">Needs attention</th>
+<th scope="col" style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: left">Action</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{locations}}" as="l" hint-placeholder-count="10">
+<tr class="text-sm" style="border-bottom: {{l.rule}}">
+<td style="padding: calc(var(--spacing) * 3.5) var(--spacing-2)"><span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)"><a href="console-home.dc.html" title="Open {{l.name}}" style="width: fit-content; font-weight: 600; color: var(--foreground)">{{l.name}}</a><span class="yl-sub">{{l.city}}</span></span></td>
+<sc-if value="{{starter}}" hint-placeholder-val="{{ false }}"><td style="padding: calc(var(--spacing) * 3.5) var(--spacing-2)"><svg viewBox="0 0 120 30" width="120" height="30" aria-hidden="true" style="display: block; overflow: visible"><polyline points="{{l.spark}}" style="fill: none; stroke: {{l.trendColor}}; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round"></polyline><circle cx="{{l.lastX}}" cy="{{l.lastY}}" r="2.6" style="fill: {{l.trendColor}}"></circle></svg></td></sc-if>
+<td style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: right">{{l.seen}}</td>
+<sc-if value="{{starter}}" hint-placeholder-val="{{ false }}"><td style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: right; color: {{l.trendColor}}">{{l.chgLabel}}</td></sc-if>
+<sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><td style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: right">{{l.views}}</td><td style="padding: calc(var(--spacing) * 3.5) var(--spacing-2); text-align: right">{{l.actions}}</td></sc-if>
+<td style="padding: calc(var(--spacing) * 3.5) var(--spacing-2)"><span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5); white-space: nowrap"><span style="display: inline-flex; flex: none; line-height: 0"><dc-import name="Rating" value="{{l.ratingNum}}" count="1" size="16" hint-size="16px,16px"></dc-import></span><span>{{l.rating}}</span><span class="yl-sub">· {{l.count}} Reviews</span></span></td>
+<td style="padding: calc(var(--spacing) * 3.5) var(--spacing-2)"><span style="display: flex; flex-direction: column; gap: var(--spacing-2)"><sc-for list="{{l.issues}}" as="i" hint-placeholder-count="1"><span style="display: grid; grid-template-columns: 6px minmax(0, 1fr); column-gap: var(--spacing-2); row-gap: calc(var(--spacing) * 0.5); align-items: center"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: var(--radius-full); background: {{i.dot}}"></span><span>{{i.text}}</span><span></span><span class="yl-sub">{{i.sub}}</span></span></sc-for><sc-if value="{{l.clear}}" hint-placeholder-val="{{ false }}"><span style="color: var(--subtle-foreground)">—</span></sc-if></span></td>
+<td style="padding: calc(var(--spacing) * 3.5) var(--spacing-2)"><span style="display: flex; justify-content: flex-start"><sc-if value="{{l.hasAction}}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="link" size="sm" label="{{l.action}}" href="{{l.href}}" hint-size="96px,20px"></dc-import></sc-if></span></td>
+</tr>
+</sc-for>
+<sc-if value="{{noMatch}}" hint-placeholder-val="{{ false }}"><tr><td colspan="8" class="text-sm" style="padding: var(--spacing-6); text-align: center; color: var(--muted-foreground)">No locations match “{{q}}”</td></tr></sc-if>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"collapsed":{"editor":"boolean","default":false},"locationOpen":{"editor":"boolean","default":false},"plan":{"editor":"enum","options":["free","starter"],"default":"free"},"attention":{"editor":"enum","options":["some","none"],"default":"some"},"$preview":{"width":1920,"height":1940}}'>
+class Component extends DCLogic {
+  renderVals() {
+
+
+    const starter = (this.props.plan ?? 'free') === 'starter';
+    const none = (this.props.attention ?? 'some') === 'none';
+    const R = 'console-reviews.dc.html', L = 'console-listing-info.dc.html', I = starter ? 'console-insights.dc.html' : 'console-plans.dc.html';
+
+    const data = [
+      ['Kettleman Plaza', 'Kettleman City, CA', '15,210', '2,310', '351', '4.1', 64, 3, ['9 reviews waiting for a reply'], ['9 reviews waiting for a reply'], 'Reply', 'Reply', R, R],
+      ['Sierra Pass · Bakersfield', 'Bakersfield, CA', '13,608', '1,785', '122', '3.9', 58, -12, ['8 reviews waiting for a reply', 'Seen by fewer drivers'], ['8 reviews waiting for a reply', 'Seen by drivers down 12%'], 'Reply', 'Reply', R, R],
+      ['Sierra Pass · Reno', 'Reno, NV', '8,185', '1,642', '359', '4.4', 65, 3, ['Listing 46% complete'], ['Listing 46% complete'], 'Finish Listing', 'Finish Listing', L, L],
+      ['Sierra Pass · Las Vegas', 'Las Vegas, NV', '11,042', '1,499', '276', '3.3', 72, -13, ['Seen by fewer drivers'], ['Seen by drivers down 13%'], 'See Why', 'View Insights', I, I],
+      ['Fresno Truck Stop', 'Fresno, CA', '11,230', '1,490', '228', '3.6', 41, -11, ['Seen by fewer drivers', 'Listing 54% complete'], ['Seen by drivers down 11%', 'Listing 54% complete'], 'See Why', 'View Insights', I, I],
+      ['Sierra Pass · Dallas', 'Dallas, TX', '14,910', '927', '124', '3.7', 100, -10, ['Seen by fewer drivers', '5 reviews waiting for a reply'], ['Seen by drivers down 10%', '5 reviews waiting for a reply'], 'See Why', 'View Insights', I, I],
+      ['Sierra Pass · Flagstaff', 'Flagstaff, AZ', '8,476', '1,213', '170', '4.3', 86, -9, ['Seen by fewer drivers'], ['Seen by drivers down 9%'], 'See Why', 'View Insights', I, I],
+      ['Sierra Pass · El Paso', 'El Paso, TX', '12,053', '1,070', '147', '3.2', 93, 6, ['Listing 54% complete'], ['Listing 54% complete'], 'Finish Listing', 'Finish Listing', L, L],
+      ['Sierra Pass Travel Center', 'Lodi, CA', '12,480', '1,860', '282', '4.3', 86, 8, [], [], '', '', '', ''],
+      ['Sierra Pass · Phoenix', 'Phoenix, AZ', '14,619', '1,356', '253', '3.8', 79, 2, [], [], '', '', '', ''],
+    ];
+
+    const order = none ? [8, 0, 4, 1, 2, 3, 9, 6, 7, 5] : data.map((_, i) => i);
+    const rows = order.map((k) => data[k]).map((r) => [r[0], r[1], r[2], r[3], r[4], r[5], r[6], none ? '' : (starter ? r[9] : r[8])[0] || '', none ? '' : (starter ? r[9] : r[8])[1] || '', none ? '' : (starter ? r[11] : r[10]), none ? '' : (starter ? r[13] : r[12]), r[7]]);
+
+    const spark = (chg, seed) => {
+      let v = seed; const pts = [];
+      for (let i = 0; i < 30; i++) { v = (v * 9301 + 49297) % 233280; pts.push(1 + (chg / 100) * (i / 29 - 0.5) + 0.025 * (v / 233280 - 0.5)); }
+      const mx = Math.max(...pts), mn = Math.min(...pts), rg = (mx - mn) || 1;
+      return pts.map((p, i) => [(2 + 116 * i / 29).toFixed(1), (3 + 24 * (1 - (p - mn) / rg)).toFixed(1)]);
+    };
+
+
+    const st = this.state || {};
+    const METRICS = {sa: { value: '121,813', delta: '−4%', badge: 'negative', prev: '126,627', desc: "Times any of your locations was shown to drivers.", current: [4141, 4157, 4068, 4073, 4194, 4230, 3848, 4096, 4038, 4242, 4078, 4068, 4096, 4179, 4088, 4028, 3919, 4091, 4093, 4098, 4126, 3909, 4121, 3972, 3851, 3990, 4091, 3957, 3932, 4033], prior: [4346, 4255, 4040, 4164, 4197, 4278, 4169, 4235, 4283, 4212, 4172, 4152, 4194, 4227, 4247, 4227, 4146, 4306, 4306, 4207, 4187, 4159, 4114, 4222, 4141, 4121, 4280, 4571, 4308, 4157], max: 5000, name: 'Seen by drivers' },lv: { value: '15,152', delta: '−3%', badge: 'negative', prev: '15,708', desc: "Times drivers opened one of your listings.", current: [526, 507, 529, 488, 518, 488, 481, 523, 505, 527, 498, 493, 509, 520, 517, 497, 503, 511, 513, 502, 522, 487, 521, 498, 470, 486, 521, 507, 488, 498], prior: [539, 529, 503, 515, 528, 528, 522, 525, 528, 526, 518, 518, 519, 519, 519, 520, 517, 530, 529, 523, 526, 519, 517, 525, 519, 512, 524, 566, 531, 514], max: 750, name: 'Location views' },da: { value: '2,312', delta: '+2%', badge: 'positive', prev: '2,278', desc: "Navigate, add to trip, call, email and save taps across your locations.", current: [80, 77, 80, 74, 77, 75, 74, 78, 77, 81, 77, 75, 77, 79, 79, 75, 79, 78, 78, 75, 80, 75, 80, 77, 71, 76, 81, 77, 74, 76], prior: [79, 76, 73, 74, 77, 76, 75, 76, 76, 75, 76, 76, 76, 75, 75, 77, 74, 77, 77, 75, 76, 74, 76, 77, 75, 74, 76, 82, 77, 74], max: 100, name: 'Driver actions' },cr: { value: '1.9%', delta: '+0.1 pts', badge: 'positive', prev: '1.8%', desc: "Driver actions ÷ Seen by drivers. Comparable across months even when you add locations.", current: [1.94, 1.85, 1.97, 1.82, 1.84, 1.77, 1.93, 1.91, 1.91, 1.91, 1.88, 1.85, 1.88, 1.89, 1.94, 1.87, 2.01, 1.9, 1.92, 1.83, 1.94, 1.92, 1.93, 1.93, 1.85, 1.9, 1.97, 1.95, 1.89, 1.89], prior: [1.81, 1.79, 1.82, 1.78, 1.83, 1.77, 1.81, 1.79, 1.78, 1.79, 1.82, 1.82, 1.81, 1.79, 1.77, 1.82, 1.79, 1.79, 1.8, 1.78, 1.82, 1.79, 1.85, 1.82, 1.82, 1.8, 1.78, 1.8, 1.79, 1.78], max: 3, name: 'Action rate' }};
+    const MK = ['sa', 'lv', 'da', 'cr'];
+    const mk = MK[st.metric || 0];
+    const mt = METRICS[mk];
+    const metric = { value: mt.value, delta: mt.delta, badge: mt.badge, prev: mt.prev, desc: mt.desc,
+      trend: { current: mt.current, prior: mt.prior, labels: [[0, 'Sep 1'], [7, 'Sep 8'], [14, 'Sep 15'], [21, 'Sep 22'], [29, 'Sep 30']], max: mt.max, legendCurrent: 'Last 30 days', legendPrior: 'Previous 30 days', height: 340, tipLabels: [mt.name, 'Previous 30 days'], aria: mt.name + ' across all locations, Sep 1 to Sep 30, compared with the previous 30 days' } };
+    const q = (st.q || '').trim().toLowerCase();
+    const sortKeys = starter ? ['att', 'drop', 'value'] : ['att', 'value'];
+    const sk = sortKeys[st.sort || 0] || 'att';
+    const num = (x) => Number(String(x).replace(/,/g, ''));
+    const sorted = sk === 'value' ? rows.slice().sort((a, b) => num(b[2]) - num(a[2])) : sk === 'drop' ? rows.slice().sort((a, b) => a[11] - b[11]) : rows;
+    const visible = sorted.filter((r) => !q || (r[0] + ' ' + r[1]).toLowerCase().includes(q));
+
+    const collapsed = this.props.collapsed === true || this.props.collapsed === 'true';
+    const locOpen = this.props.locationOpen === true || this.props.locationOpen === 'true';
+
+    const line = (arr, lo, hi) => arr.map((v, i) => (2 + 92 * i / (arr.length - 1)).toFixed(1) + ',' + (2 + 28 * (1 - (v - lo) / ((hi - lo) || 1))).toFixed(1)).join(' ');
+    const smooth = (a) => a.map((_, i) => { const w = a.slice(Math.max(0, i - 2), i + 1); return w.reduce((x, y) => x + y, 0) / w.length; });
+    const tiles = MK.map((k, i) => { const m0 = METRICS[k]; const m = Object.assign({}, m0, { current: smooth(m0.current), prior: smooth(m0.prior) }); const on = k === mk; const all = m.current.concat(m.prior); const lo = Math.min(...all), hi = Math.max(...all);
+      return { label: m.name, desc: m.desc, value: m.value, delta: m.delta, badge: m.badge, prev: m.prev, sel: on ? 'true' : 'false',
+        pts: line(m.current, lo, hi), priorPts: line(m.prior, lo, hi), lineColor: m.badge === 'negative' ? 'var(--destructive)' : 'var(--success)',
+        bd: on ? 'var(--brand)' : 'var(--border)', sh: on ? '0 0 0 1px var(--brand)' : 'none', bg: on ? 'var(--background)' : 'var(--canvas)',
+        labelFg: on ? 'var(--foreground)' : 'var(--muted-foreground)', pick: () => this.setState({ metric: i }) }; });
+
+    const kind = (t) => /review/i.test(t) ? 'var(--warning)' : /listing/i.test(t) ? 'var(--info)' : 'var(--destructive)';
+
+    const detail = (t) => /review/i.test(t) ? 'Oldest one waiting since Sep 18' : /listing/i.test(t) ? 'Hours, photos and amenities missing' : 'Compared with Aug 2 – Aug 31';
+    return {
+      tiles, noAttention: none,
+      collapsed, locOpen, sideHint: collapsed ? '64px,900px' : '260px,900px', analysisHref: I,
+      kpis: [
+        { label: 'Seen by drivers', go: true, value: '121,813', sub: 'All locations · Last 30 days' },
+        { label: 'Location views', go: true, value: '15,152', sub: 'All locations' },
+        { label: 'Driver actions', go: true, value: '2,312', sub: 'Navigate, call, save & more' },
+        { label: 'Average rating', go: true, value: '3.9', sub: 'From 744 reviews · 10 locations' },
+      ],
+      starter, free: !starter,
+      hasAttention: !none,
+      tableSub: starter ? 'Seen by drivers · Sep 1 – Sep 30 vs Aug 2 – Aug 31' : 'Sep 1 – Sep 30',
+      sorts: starter ? 'Needs Attention First, Biggest Drop First, Highest First' : 'Needs Attention First, Highest First',
+      pickMetric: (i) => this.setState({ metric: i }),
+      pickSort: (i) => this.setState({ sort: i }),
+      search: (v) => this.setState({ q: v }),
+      noMatch: !!q && !visible.length, q: st.q || '', metric,
+      locations: visible.map((r, i) => ({
+        name: r[0], city: r[1], seen: r[2], views: r[3], actions: r[4], rating: r[5], count: r[6],
+        issues: [r[7]].filter(Boolean).map((t) => ({ text: t, dot: kind(t), sub: detail(t) })), clear: !r[7], ratingNum: Number(r[5]),
+        n1: r[7] || '—', c1: r[7] ? 'var(--warning)' : 'var(--muted-foreground)',
+        n2: r[8], has2: !!r[8],
+        action: r[9], hasAction: !!r[9], href: r[10] || undefined,
+        rule: i === visible.length - 1 ? '0' : '1px solid var(--divider)',
+        chgLabel: (r[11] > 0 ? '+' : r[11] < 0 ? '−' : '') + Math.abs(r[11]) + '%',
+        trendColor: r[11] >= 0 ? 'var(--success)' : 'var(--destructive)',
+        ...(() => { const p = spark(r[11], 7 + i * 31); return { spark: p.map((q) => q.join(',')).join(' '), lastX: p[29][0], lastY: p[29][1] }; })(),
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

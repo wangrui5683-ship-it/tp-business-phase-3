@@ -1,0 +1,271 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0}
+a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
+
+
+.hm-top{position:sticky;top:0;z-index:50}
+
+
+.hm-side{position:relative;z-index:40}
+@media (min-width: 48rem){
+.hm-side{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;flex:none}
+.hm-side > *{height:100%}
+.hm-side aside{min-height:0!important;height:100%!important}
+}
+
+
+.hm-trend > *{display:block;height:100%}
+.hm-root span[style*="width: 14px; height: 14px"],.hm-root span[style*="width: 13px; height: 13px"]{width:16px!important;height:16px!important}
+.hm-root svg[width="14"],.hm-root svg[width="13"],.hm-root svg[width="12"]{width:16px;height:16px}
+</style>
+</helmet>
+<div class="hm-root" style="display: flex; flex-wrap: wrap; min-height: 100vh; background: var(--canvas); font-family: var(--font-sans); color: var(--foreground)">
+<div class="hm-side"><dc-import name="AppSidebar" active="home" collapsed="{{collapsed}}" location-open="{{locOpen}}" hint-size="{{sideHint}}"></dc-import></div>
+
+<div style="position: relative; flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div class="hm-top">
+<dc-import name="SiteHeader" title="Home" sidebar-collapsed="{{collapsed}}" hint-size="100%,56px"></dc-import>
+<label style="position: absolute; z-index: 40; top: 12px; right: 72px; display: inline-flex; align-items: center; gap: var(--spacing-2); height: 32px; padding: 0 var(--spacing-1) 0 var(--spacing-3); border: 1px dashed var(--border); border-radius: var(--radius-md); background: var(--background)">
+<span class="text-xs" style="font-weight: 600; color: var(--muted-foreground)">Status</span>
+<select aria-label="Preview account status" value="{{hsLabel}}" onChange="{{pickStatus}}" class="text-xs" style="height: 28px; border: 0; background: transparent; color: var(--foreground); font-family: inherit; font-size: var(--text-xs); font-weight: 500; cursor: pointer">
+<sc-for list="{{statusLabels}}" as="o" hint-placeholder-count="9"><option value="{{o}}">{{o}}</option></sc-for>
+</select>
+</label>
+</div>
+
+<main style="box-sizing: border-box; width: 100%; max-width: 1660px; margin: 0 auto; padding: var(--spacing-8) var(--spacing-7) calc(var(--spacing) * 45)">
+
+<div style="margin-bottom: var(--spacing-7)">
+<dc-import name="PageHeader" title="Business Overview" description="Sierra Pass Travel Center · Lodi, CA" action="date-range" range="{{rangeLabel}}" range-locked="{{free}}" hint-size="100%,64px"></dc-import>
+</div>
+
+<sc-if value="{{noData}}" hint-placeholder-val="{ false }"><p class="text-xs" style="margin: 0 0 var(--spacing-3); color: var(--muted-foreground)">Not enough driver activity to show numbers yet</p></sc-if>
+
+<div style="display: flex; flex-direction: column; gap: var(--spacing-5)">
+<dc-import name="KpiStrip" items="{{kpis}}" hint-size="100%,128px"></dc-import>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr); gap: var(--spacing-5)">
+<section style="display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--spacing) * 5.5) var(--spacing-6); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm); height: 400px; overflow: hidden">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-3); margin-bottom: calc(var(--spacing) * 4.5)">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)">
+<h2 class="text-base" style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); margin: 0; font-weight: 600"><span>How Often Drivers See You</span><dc-import name="InfoTip" title="{{trendTip.title}}" text="{{trendTip.text}}" sections="{{trendTip.sections}}" size="16" hint-size="16px,16px"></dc-import></h2>
+<p class="text-xs" style="margin: 0; color: var(--muted-foreground)">Seen by drivers · {{rangeText}}</p>
+</div>
+<sc-if value="{{hasData}}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="link" size="sm" label="View Analysis" href="{{analysisHref}}" hint-size="84px,20px"></dc-import></sc-if>
+</div>
+<sc-if value="{{hasData}}" hint-placeholder-val="{{ true }}">
+<div class="hm-trend" style="flex: 1 1 0%; min-height: 0; margin: var(--spacing-1) 0 0"><dc-import name="Chart" legend="{{ false }}" fill="{{ true }}" data="{{trend}}" hint-size="100%,260px"></dc-import></div>
+</sc-if>
+<sc-if value="{{noData}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-2); min-height: 174px; margin-bottom: calc(var(--spacing) * 4.5); border-radius: var(--radius-md); background: repeating-linear-gradient(to bottom, transparent 0 57px, var(--divider) 57px 58px); text-align: center">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--muted); color: var(--muted-foreground)"><dc-import name="Icon" icon="chart-column" size="18" hint-size="18px,18px"></dc-import></span>
+<b class="text-sm" style="font-weight: 600">Not enough data for a trend yet</b>
+<span class="text-xs" style="max-width: 420px; color: var(--muted-foreground)">We show a trend once drivers see your stop regularly. Add your missing listing details so drivers have what they need to choose your stop.</span>
+</div>
+<div style="display: flex; gap: var(--spacing-2)"><dc-import name="Button" label="Complete Listing" icon="arrow-right" icon-position="end" href="console-listing-info.dc.html" hint-size="160px,36px"></dc-import></div>
+</sc-if>
+</section>
+
+<sc-if value="{{showMarket}}" hint-placeholder-val="{{ true }}">
+<section style="display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--spacing) * 5.5) var(--spacing-6); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm); height: 400px; overflow: hidden">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)">
+<h2 class="text-base" style="margin: 0; font-weight: 600">Your Local Market</h2>
+<p class="text-xs" style="margin: 0; color: var(--muted-foreground)">16 similar stops · Within 50 miles · {{rangeText}}</p>
+</div>
+<sc-if value="{{starter}}" hint-placeholder-val="{{ false }}">
+<div style="margin: calc(var(--spacing) * 4.5) 0 var(--spacing-1)"><span class="text-sm" style="font-weight: 600; letter-spacing: -0.01em; color: var(--success)">You’re ahead of most similar stops nearby.</span></div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{market}}" as="m" hint-placeholder-count="2">
+<div class="text-xs" style="display: flex; align-items: baseline; justify-content: space-between; margin: calc(var(--spacing) * 3.5) 0 var(--spacing-2); color: var(--muted-foreground)"><span style="display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1.5)">{{m.label}}<sc-if value="{{starter}}" hint-placeholder-val="{{ false }}"><dc-import name="InfoTip" title="{{m.label}}" text="{{m.tip.text}}" sections="{{m.tip.sections}}" size="16" hint-size="16px,16px"></dc-import></sc-if></span><span class="text-xl" style="font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--foreground)">{{m.value}}</span></div>
+<span style="position: relative; display: block; height: 6px; border-radius: var(--radius-full); background: var(--divider)"><span style="display: block; width: {{m.fill}}; height: 100%; border-radius: var(--radius-full); background: var(--success)"></span><sc-if value="{{starter}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: -3px; left: {{m.median}}; width: 2px; height: 12px; border-radius: var(--radius-full); background: var(--chart-4)"></span></sc-if></span>
+<div class="text-xs" style="display: flex; justify-content: space-between; gap: var(--spacing-3); margin-top: var(--spacing-2); color: var(--muted-foreground)"><span>{{m.def}}</span><sc-if value="{{starter}}" hint-placeholder-val="{{ false }}"><span>Nearby median {{m.med}}</span></sc-if><sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: var(--spacing-1)"><dc-import name="Icon" icon="lock" size="16" hint-size="16px,16px"></dc-import>Nearby median <span aria-hidden="true" style="filter: blur(4px); user-select: none">{{m.med}}</span></span></sc-if></div>
+</sc-for>
+</div>
+<div style="margin-top: auto; padding-top: calc(var(--spacing) * 4.5)"><dc-import name="Button" variant="link" size="xs" label="View Local Market Insights" icon="arrow-right" icon-position="end" href="console-insights.dc.html" hint-size="188px,16px"></dc-import></div>
+</sc-if>
+<sc-if value="{{lockedMarket}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; flex: 1; margin-top: var(--spacing-4)">
+<div aria-hidden="true" inert="" style="grid-area: 1 / 1; display: flex; flex-direction: column; filter: blur(10px); opacity: 0.8; user-select: none; pointer-events: none">
+<span class="text-sm" style="font-weight: 600; color: var(--success)">You’re ahead of most similar stops nearby.</span>
+<sc-for list="{{fakeMarket}}" as="m" hint-placeholder-count="2"><div class="text-xs" style="display: flex; justify-content: space-between; align-items: baseline; margin: var(--spacing-5) 0 var(--spacing-2); color: var(--muted-foreground)"><span>{{m.label}}</span><span class="text-xl" style="font-family: var(--font-num); font-weight: 600; color: var(--foreground)">{{m.value}}</span></div><span style="position: relative; display: block; height: 6px; border-radius: var(--radius-full); background: var(--divider)"><span style="display: block; width: {{m.fill}}; height: 100%; border-radius: var(--radius-full); background: var(--success)"></span><span style="position: absolute; top: -3px; left: 50%; width: 2px; height: 12px; border-radius: var(--radius-full); background: var(--chart-4)"></span></span><div class="text-xs" style="display: flex; justify-content: space-between; margin-top: var(--spacing-2); color: var(--muted-foreground)"><span>{{m.def}}</span><span>Nearby median {{m.med}}</span></div></sc-for>
+</div>
+<div style="grid-area: 1 / 1; align-self: start; margin: var(--spacing-2) var(--spacing-3) 0; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; padding: var(--spacing-5); border: 1px solid var(--background); border-radius: var(--radius-xl); background: linear-gradient(150deg, color-mix(in srgb, var(--background) 74%, transparent), color-mix(in srgb, var(--background) 46%, transparent)); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: var(--shadow-xl), inset 0 1px 0 color-mix(in srgb, var(--background) 90%, transparent)">
+<div style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+<dc-import name="Badge" variant="plus" label="PLUS" hint-size="82px,28px"></dc-import>
+<span aria-label="Locked" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--background); box-shadow: var(--shadow-sm), 0 0 0 4px color-mix(in srgb, var(--background) 55%, transparent); color: var(--foreground)"><dc-import name="Icon" icon="lock" size="18" stroke-width="2" hint-size="18px,18px"></dc-import></span>
+</div>
+<b class="text-base" style="margin-top: var(--spacing-4); font-weight: 600; letter-spacing: -0.01em">Compare with stops near you</b>
+<span class="text-sm" style="margin-top: var(--spacing-1); color: var(--muted-foreground)">Unlock to see:</span>
+<span style="display: flex; flex-direction: column; gap: var(--spacing-2); margin-top: var(--spacing-3)">
+<span class="text-sm" style="display: flex; gap: var(--spacing-2)"><span style="display: inline-flex; flex: none; margin-top: 2px; color: var(--brand)"><dc-import name="Icon" icon="check" size="16" stroke-width="2.2" hint-size="16px,16px"></dc-import></span>Where you rank among 16 similar stops within 50 miles</span>
+<span class="text-sm" style="display: flex; gap: var(--spacing-2)"><span style="display: inline-flex; flex: none; margin-top: 2px; color: var(--brand)"><dc-import name="Icon" icon="check" size="16" stroke-width="2.2" hint-size="16px,16px"></dc-import></span>Nearby medians, and whether you’re ahead or behind</span>
+</span>
+<span style="margin-top: var(--spacing-5)"><dc-import name="Button" label="Unlock With Plus" href="console-plans.dc.html" hint-size="140px,36px"></dc-import></span>
+</div>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{noData}}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--spacing) * 5.5) var(--spacing-6); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm); height: 400px; overflow: hidden">
+<h2 class="text-base" style="margin: 0; font-weight: 600">Free Marketing Consultation</h2>
+<p class="text-sm" style="margin: var(--spacing-3) 0 0; color: var(--muted-foreground)">Meet with your account manager to discuss your business, review your marketing opportunities, and plan your next steps.</p>
+<span class="text-sm" style="display: flex; gap: var(--spacing-2); margin-top: var(--spacing-4)"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import>Listing analysis &amp; optimization</span>
+<span class="text-sm" style="display: flex; gap: var(--spacing-2); margin-top: var(--spacing-2)"><dc-import name="Icon" icon="check" size="16" hint-size="16px,16px"></dc-import>Marketing strategy for the Trucker Path App</span>
+<div style="margin-top: auto; padding-top: var(--spacing-5)"><dc-import name="Button" label="Book Your Consultation" hint-size="180px,36px"></dc-import></div>
+</section>
+</sc-if>
+</div>
+
+<section style="display: grid; grid-template-columns: minmax(300px, 0.6fr) minmax(0, 1.4fr); overflow: hidden; border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm)">
+<div style="display: flex; flex-direction: column; align-items: flex-start; padding: var(--spacing-7); border-right: 1px solid var(--divider)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3); width: 100%">
+<h2 class="text-base" style="margin: 0; font-weight: 600">Listing Strength</h2>
+<dc-import name="Button" variant="link" size="sm" label="About This Score" hint-size="112px,20px"></dc-import>
+</div>
+<span class="text-3xl" style="margin-top: calc(var(--spacing) * 4.5); font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.02em">{{score.value}}<span class="text-base" style="font-weight: 500; color: var(--muted-foreground)"> / 100</span></span>
+<span class="text-sm {{score.cls}}" style="margin-top: calc(var(--spacing) * 3.5); font-weight: 600; color: {{score.color}}">{{score.band}}</span>
+<span class="text-xs" style="margin-top: var(--spacing-1); color: var(--muted-foreground)">{{score.message}}</span>
+</div>
+<div style="display: flex; flex-direction: column; padding: var(--spacing-7) var(--spacing-7) var(--spacing-6)">
+<h2 class="text-base" style="margin: 0 0 var(--spacing-5); font-weight: 600">Recommended Next Steps</h2>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid var(--divider)">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<dc-import name="ActionRow" variant="step" icon="{{s.icon}}" title="{{s.title}}" detail="{{s.detail}}" action-label="{{s.action}}" button-variant="{{s.variant}}" href="{{s.href}}" hint-size="100%,66px"></dc-import>
+</sc-for>
+</div>
+<div style="margin-top: var(--spacing-7)">
+<dc-import name="Button" variant="link" size="xs" label="{{allLabel}}" icon="{{allIcon}}" icon-position="end" on-press="{{toggleAll}}" hint-size="200px,16px"></dc-import>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;status&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;No data yet&quot;, &quot;Free · listing incomplete&quot;, &quot;Free · listing complete&quot;, &quot;On free trial&quot;, &quot;Trial · card removed&quot;, &quot;Trial ended&quot;, &quot;Starter&quot;, &quot;Payment failed · declined&quot;, &quot;Payment failed · no card&quot;], &quot;default&quot;: &quot;Free · listing complete&quot;}, &quot;collapsed&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false}, &quot;locationOpen&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false}, &quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 1320}}">
+class Component extends DCLogic {
+  renderVals() {
+
+
+    const STATUS = [['new', 'No data yet'], ['free', 'Free · listing incomplete'], ['freeok', 'Free · listing complete'], ['trial', 'On free trial'], ['trialnc', 'Trial · card removed'], ['ended', 'Trial ended'], ['starter', 'Starter'], ['payfail', 'Payment failed · declined'], ['paynone', 'Payment failed · no card']];
+
+    const byLabel = Object.fromEntries(STATUS.map(([k, l]) => [l, k]));
+    const raw = this.props.status ?? ((this.props.plan ?? 'free') === 'starter' ? 'Starter' : 'Free · listing incomplete');
+
+    const hs = (this.state || {}).hs || byLabel[raw] || (STATUS.some(([k]) => k === raw) ? raw : 'free');
+    const starter = ['trial', 'trialnc', 'starter', 'payfail', 'paynone'].indexOf(hs) >= 0;
+    const noData = hs === 'new';
+
+    const shown = [ { text: 'Pin shown on the map, inside the search circle' }, { text: 'Listed in search results (e.g. a search for “truck stop”)' } ];
+    const median = { heading: 'Nearby median', body: 'The same count for every similar stop (same POI type, within 50 mi), then the middle value. With only 1 similar stop, its count is the median.' };
+    const tips = {
+      seen: { text: 'Every time this location is shown to a driver.', sections: [ { heading: 'Source → Mixpanel event', items: shown } ],
+        note: 'Existing search events (`Search - Search Result`, `PV_SearchResult`) have no property listing which stops were shown.' },
+      views: { text: 'A driver taps this location on the map or in a search list and its pin preview opens. Keep the source for a later breakdown.', sections: [ { heading: 'Source → Mixpanel event', items: [
+        { text: 'Taps the pin on the map → pin preview', code: 'Map Interaction', meta: ' · Pin ID · 49.7M / 30 days' },
+        { text: 'Taps it in a search list → pin preview', code: 'Search Place Result View', meta: ' · Place ID · 11.7M' } ] } ] },
+      actions: { text: 'Taps that show a driver plans to stop. One total here; Insights breaks it down.', align: 'end',
+        sections: [ { heading: 'Counted actions', items: [ { text: 'Navigate' }, { text: 'Add to trip' }, { text: 'Call' }, { text: 'Email' }, { text: 'Save' } ] } ],
+        note: 'Navigate and Call have events today (`POI Action` / `Place View Action` · Outcome). Add to trip, Email and Save need a check with the mobile team.' },
+      reviews: { text: 'Overall score of this location, number of reviews, and how many are new in the period.', align: 'end', sections: [ { heading: 'Source', body: 'Reviews database, not Mixpanel.' } ] },
+      trend: { title: 'How often drivers see you', text: 'Seen by drivers, per day.', sections: [ { heading: 'Source', body: 'Same events as the Seen by drivers tile.', warn: 'Needs the new impression events.' } ] },
+      marketSeen: { text: 'Every time this location is shown to a driver.', sections: [ { heading: 'Counted when', items: shown }, median ] },
+      marketViews: { text: 'Every time a driver taps this location.', sections: [ { heading: 'Source → Mixpanel event', items: [
+        { text: 'Taps the pin on the map → pin preview', code: 'Map Interaction', meta: ' · Pin ID' },
+        { text: 'Taps it in a search list → pin preview', code: 'Search Place Result View', meta: ' · Place ID' } ] }, median ] },
+    };
+
+    const I = {
+      pay: ['warn', 'credit-card', 'We couldn’t charge your card', 'Your $49 Starter payment was declined. Update your card to keep your Starter benefits.', 'Update Card', 'console-plans.dc.html'],
+      paynone: ['warn', 'credit-card', 'Add a payment method', 'There’s no card on your account, so your $49 Starter payment didn’t go through. Add one to keep your Starter benefits.', 'Add Card', 'console-plans.dc.html'],
+      card: ['warn', 'credit-card', 'Reconnect your card', 'Your card was removed. Add one so your banner, video and extra details stay on after your free trial.', 'Add Card', 'console-plans.dc.html'],
+      reviews: ['', 'message-circle', 'Reply to 3 new reviews', 'Drivers see your replies under each review in the app.', 'Reply To Reviews', 'console-reviews.dc.html'],
+      qr: ['', 'qr-code', 'Get more reviews', 'Print a QR sticker for your counter so drivers can rate your stop.', 'Get QR Sticker', 'console-reviews.dc.html'],
+      trial: ['up', 'star', 'Promote your location', noData ? 'Show above Free stops on the map and add a banner and video to your listing. Free for the first 7 days.' : 'Your stop was shown to drivers 12,480 times last month. Show above Free stops on the map and add a banner and video to your listing. Free for the first 7 days.', 'Promote My Location', 'console-plans.dc.html'],
+      ended: ['up', 'lock', 'Your banner and extra details are hidden', 'Your free trial ended. Upgrade to show them to drivers again.', 'Upgrade Now', 'console-plans.dc.html'],
+      insights: ['', 'chart-column', 'See how you compare nearby', 'Drivers tapped your listing 1,860 times. Similar stops nearby: 1,240.', 'View Insights', 'console-insights.dc.html'],
+    };
+    const ORDER = { new: ['trial', 'qr'], free: ['trial', 'reviews', 'qr'], freeok: ['trial', 'reviews', 'qr'], trial: ['reviews', 'qr'], trialnc: ['card', 'reviews', 'qr'], ended: ['ended', 'reviews', 'qr'], starter: ['reviews', 'insights', 'qr'], payfail: ['pay', 'reviews', 'insights', 'qr'], paynone: ['paynone', 'reviews', 'insights', 'qr'] };
+    const SF = {
+      pin: ['map-pin', 'Mark your truck entrance', 'Drivers are routed to the driveway you mark.', 'Mark Entrance', 'console-listing-location.dc.html'],
+      hours: ['calendar', 'Add your opening hours', 'Drivers filter stops by “open now”.', 'Add Hours', 'console-listing-hours.dc.html'],
+      amen: ['list', 'Add amenities and services', 'Drivers filter by showers, parking and fuel.', 'Add Amenities', 'console-listing-hours.dc.html'],
+      photo: ['upload', 'Add photos', 'Listings with photos get more taps from drivers.', 'Add Photos', 'console-listing-photos.dc.html'],
+      photo3: ['upload', 'Add more photos', 'Add 2 more so drivers can see your lot and store.', 'Add Photos', 'console-listing-photos.dc.html'],
+      desc: ['file-text', 'Add a description', 'Tell drivers what makes your stop worth it.', 'Add Description', 'console-listing-info.dc.html'],
+      banner: ['sparkles', 'Publish your promotion banner', 'It’s part of your plan. Make one in seconds.', 'Make a Banner', 'console-listing-photos.dc.html'],
+      video: ['video', 'Add a short video', 'Drivers can watch your store before they stop.', 'Add Video', 'console-listing-photos.dc.html'],
+    };
+    const tr = [100, [['banner', 5], ['video', 5], ['desc', 5]]], stp = [100, [['video', 5]]];
+    const sf = { new: [70, [['pin', 15], ['hours', 10], ['amen', 10], ['photo', 10]]], free: [70, [['pin', 15], ['hours', 10]]], freeok: [70, []], ended: [70, [['photo3', 5]]], trial: tr, trialnc: tr, starter: stp, payfail: stp, paynone: stp }[hs];
+    const sc = Math.round((sf[0] - sf[1].reduce((a, x) => a + x[1], 0)) / sf[0] * 100);
+    const score = sc < 50 ? { value: String(sc), band: 'Needs work', message: 'Add missing details to help drivers plan their stop.', color: 'var(--destructive)', cls: '' }
+      : sc < 80 ? { value: String(sc), band: 'Needs improvement', message: 'A few updates can help improve your listing.', color: 'var(--warning)', cls: '' }
+      : { value: String(sc), band: 'Strong', message: 'Your listing has what drivers look for.', color: 'var(--success)', cls: '' };
+    const items = ORDER[hs].map((k) => I[k]);
+    const allSteps = items.filter((x) => x[0]).concat(sf[1].map((m) => ['', ...SF[m[0]]]), items.filter((x) => !x[0]))
+      .map((x, k) => ({ icon: x[1], title: x[0] === 'warn' ? x[2] + ' · Action needed' : x[2], detail: x[3], action: x[4], href: x[5], variant: k === 0 || x[0] ? 'default' : 'outline' }));
+    const SEEN = [110, 180, 205, 236, 242, 256, 292, 218, 180, 246, 322, 345, 310, 290, 330, 312, 346, 333, 325, 337, 388, 380, 384, 420, 410, 440, 425, 472, 505, 555];
+    const goTo = starter ? 'console-insights.dc.html' : 'console-plans.dc.html';
+    const all = !!(this.state || {}).all;
+    const dash = (label, icon, note) => ({ label, note, value: '—', sub: label === 'Driver reviews' ? 'No reviews yet' : 'Not enough data yet' });
+
+    const collapsed = this.props.collapsed === true || this.props.collapsed === 'true';
+    const locOpen = this.props.locationOpen === true || this.props.locationOpen === 'true';
+    return {
+      collapsed, locOpen, sideHint: collapsed ? '64px,900px' : '260px,900px',
+      statusLabels: STATUS.map((x) => x[1]), hsLabel: (STATUS.find((x) => x[0] === hs) || STATUS[1])[1],
+      pickStatus: (e) => { const v = e && e.target ? e.target.value : ''; if (byLabel[v]) this.setState({ hs: byLabel[v], all: false }); },
+      noData, hasData: !noData, showMarket: !noData, lockedMarket: !starter && !noData,
+      fakeMarket: [{ label: 'Seen by drivers', value: '8,800', fill: '64%', def: 'Times your stop was shown', med: '7,400' }, { label: 'Location views', value: '1,320', fill: '58%', def: 'Times drivers tapped your stop', med: '1,050' }],
+      starter, free: !starter, rangeLabel: starter ? 'Last 30 Days' : 'Last 7 Days', rangeText: starter ? 'Sep 1 – Sep 30' : 'Sep 24 – Sep 30', trendTip: tips.trend,
+      analysisHref: starter ? 'console-insights.dc.html' : 'console-plans.dc.html',
+      kpis: noData ? [dash('Seen by drivers', 'search'), dash('Location views', 'eye'), dash('Driver actions', 'navigation'), dash('Driver reviews', 'star', 'Overall')] : [
+        { label: 'Seen by drivers', tip: tips.seen, go: goTo, value: '12,480', delta: starter ? '+12%' : '', sub: starter ? 'vs prior period' : 'Times your stop was shown' },
+        { label: 'Location views', tip: tips.views, go: goTo, value: '1,860', delta: starter ? '+8%' : '', sub: starter ? 'vs prior period' : 'Times drivers tapped your stop' },
+        { label: 'Driver actions', tip: tips.actions, go: goTo, value: '282', sub: 'Navigate, call, save & more' },
+        { label: 'Driver reviews', note: 'Overall', tip: tips.reviews, go: 'console-reviews.dc.html', value: '4.3', unit: '/ 5', sub: '86 reviews ·', pill: '+3 New', tail: 'in period' },
+      ],
+      trend: {
+
+        current: starter ? SEEN : SEEN.slice(-7),
+        labels: starter ? [[0, 'Sep 1'], [7, 'Sep 8'], [14, 'Sep 15'], [21, 'Sep 22'], [29, 'Sep 30']] : [[0, 'Sep 24'], [2, 'Sep 26'], [4, 'Sep 28'], [6, 'Sep 30']],
+        max: 750,
+
+        height: 400,
+        tipLabels: ['Seen by drivers', 'Prior period'],
+        aria: starter ? 'Seen by drivers per day, Sep 1 to Sep 30' : 'Seen by drivers per day, Sep 24 to Sep 30',
+      },
+      market: [
+        { label: 'Seen by drivers', tip: tips.marketSeen, value: '12,480', def: 'Times your stop was shown', med: '9,200', fill: starter ? '67.8%' : '60%', median: '50%', valueColor: starter ? 'var(--success)' : 'var(--foreground)', fillColor: starter ? 'var(--success)' : 'var(--subtle-foreground)' },
+        { label: 'Location views', tip: tips.marketViews, value: '1,860', def: 'Times drivers tapped your stop', med: '1,240', fill: starter ? '75%' : '60%', median: '50%', valueColor: starter ? 'var(--success)' : 'var(--foreground)', fillColor: starter ? 'var(--success)' : 'var(--subtle-foreground)' },
+      ],
+      score,
+      steps: all ? allSteps : allSteps.slice(0, 3),
+      allLabel: all ? 'Show Fewer' : 'View All Recommendations (' + allSteps.length + ')',
+      allIcon: 'none',
+      toggleAll: () => this.setState({ all: !all }),
+    };
+  }
+}
+</script>
+</body>
+</html>

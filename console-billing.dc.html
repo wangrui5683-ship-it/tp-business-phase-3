@@ -1,0 +1,437 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#ffffff;--foreground:#0e0f0c;--canvas:#f9f9fa;--card:#ffffff;--card-foreground:#0e0f0c;--popover:#ffffff;--popover-foreground:#0e0f0c;--primary:#009559;--primary-foreground:#ffffff;--primary-hover:#008149;--secondary:#f2f3f2;--secondary-foreground:#0e0f0c;--muted:#f2f3f2;--muted-foreground:#555c55;--subtle-foreground:#828c82;--placeholder-foreground:#b4bab4;--accent:#f2f3f2;--accent-foreground:#0e0f0c;--brand:#009559;--brand-hover:#008149;--brand-vivid:#00ac6c;--brand-foreground:#ffffff;--brand-muted:#edf7f1;--success:#009559;--success-muted:#e5f3eb;--warning:#805400;--warning-muted:#fff7e6;--warning-border:#ffd499;--info:#003fbb;--info-muted:#eaf1ff;--destructive:#b9322a;--destructive-foreground:#ffffff;--destructive-muted:#fef2f2;--destructive-border:#fee2e2;--status-active:#e2f9ec;--status-active-foreground:#007047;--status-pending:#ffeacc;--status-pending-foreground:#805400;--status-neutral:#f2f3f2;--status-neutral-foreground:#555c55;--status-info:#eaf1ff;--status-info-foreground:#003fbb;--status-rejected:#fef2f2;--status-rejected-foreground:#b9322a;--status-rejected-border:#fee2e2;--border:#e9ebe9;--divider:#e9ebe9;--input:#dfe2df;--ring:#009559;--disabled:#dfe2df;--disabled-foreground:#9fa79f;--sidebar:#f2f3f2;--sidebar-foreground:#0e0f0c;--sidebar-primary:#009559;--sidebar-primary-foreground:#ffffff;--sidebar-accent:#ffffff;--sidebar-accent-foreground:#0e0f0c;--sidebar-border:#e9ebe9;--sidebar-ring:#009559;--chart-1:#009559;--chart-2:#bfc4bf;--chart-3:#4d92f9;--chart-4:#bfc4bf;--chart-5:#bfc4bf;--chart-grid:#f2f3f2;--chart-axis:#828c82;--inverse:#0e0f0c;--inverse-foreground:#ffffff;--overlay:#0e0f0c6b;--rating:#e33e33;--notification:#e33e33;--avatar:#2f2475;--avatar-foreground:#ffffff;--brand-mark:#1fa971;--brand-ink:#1c3755;--parking-many:#22a565;--parking-some:#e0a100;--parking-almost-full:#e46f1b;--parking-full:#d23b3b;--hero-ghost-border:#ffffffc9;--hero-ghost-from:#ffffffa3;--hero-ghost-to:#ffffff52;--hero-ghost-shadow:#49796205;--hero-ghost-line:#a5c8b752;--hero-ghost-line-alt:#bad9c63d;--hero-ghost-ring:#bed9cd6b;--hero-ghost-ring-strong:#87bda491;--hero-ghost-caption:#adcbb65c;--hero-ghost-bar:#a6cdb976;--hero-ghost-bar-alt:#a5c7d26b;--hero-ghost-trend:#91bfa783;--hero-ghost-row:#a9cbb66b;--hero-ghost-row-alt:#bbd4c653;--hero-ghost-rating:#d5ba926e;--hero-ghost-pill:#accfb967;--hero-ghost-pill-alt:#aac9d368;--hero-card-from:#ffffff9c;--hero-card-mid:#ffffff40;--hero-card-to:#ffffff66;--hero-card-shadow:#4269533d;--hero-card-shadow-soft:#4b705c07;--hero-card-shadow-hover:#42695344;--hero-card-edge:#ffffffb0;--hero-card-fallback:#f9fcfa;--hero-focus:#1aa67c;--hero-card-title:#435d50;--hero-card-caption:#74867c;--hero-card-value:#24332b;--hero-green:#149f78;--hero-green-icon-bg:#e6f7ef;--hero-green-icon:#19a77c;--hero-green-delta:#109a6c;--hero-green-delta-bg:#e4f6ed;--hero-chart-base:#21bb8a22;--hero-chart-line:#15b681;--hero-trace-halo:#23bd901a;--hero-trace-dot:#0cad79;--hero-gauge-track:#e2efeb;--hero-gauge-progress:#23b18d;--hero-gauge-value:#263a30;--hero-blue:#2069ba;--hero-blue-icon-bg:#eaf3ff;--hero-blue-icon:#2875c5;--hero-blue-delta-bg:#eaf4ff;--hero-blue-delta:#246bb5;--hero-blue-spark:#2c7bc9;--hero-teal:#2176ad;--hero-teal-icon-bg:#eaf6fa;--hero-teal-icon:#227eae;--hero-teal-bar:#278dbb;--hero-teal-bar-alt:#79c5e0;--hero-teal-detail:#658275;--hero-teal-value:#226f96;--hero-orange:#ca6814;--hero-rating-suffix:#7e9084;--hero-star:#df7819;--hero-chart-area:#50b78b;--hero-chart-grid:#7fa38e;--hero-chart-prior:#91a697;--hero-spark-base:#42a97b;--hero-gauge-track-base:#749b801c;--hero-gauge-base:#68ae84;--hero-gauge-value-base:#355944;--hero-gauge-caption:#809686;--hero-bg:#f3f5f4;--hero-icon-shadow:#285c4110;--hero-text:#4b5a51;--hero-footer:#6f7f75;--hero-accent:#1fa971;--hero-chart-line-base:#12b387;--segment-track:#eef0ee;--segment-foreground:#454745;--hairline:#e9ebe9;--warning-callout:#fff7e6;--warning-callout-border:#ffeacc;--warning-icon:#b37700;--status-pending-border:#ffd499;--hero-logo:#1d3557;--soft-foreground:#676f67;--border-soft:#e9ebe9;--border-card:#e9ebe9;--divider-soft:#e9ebe9;--strong-foreground:#282c28;--emphasis-foreground:#454745;--brand-deep:#137a4b;--success-banner:#eaf5f0;--success-banner-border:#cfe6db;--step-badge:#e8f5ee;--card-border:#e9ebe9;--panel:#f2f3f2;--step-line:#e9ebe9;--step-todo:#e9ebe9;--divider-faint:#e9ebe9;--label-foreground:#828c82;--icon-foreground:#454745;--copy-foreground:#454745;--dot-separator:#bfc4bf;--notice:#fafafa;--footer-border:#e9ebe9;--fail:#c8322b;--fail-foreground:#b9322a;--summary:#f2f3f2;--summary-line:#e9ebe9;--summary-divider:#e9ebe9;--shadow-xs:0 1px 2px rgba(16, 24, 40, 0.05);--shadow-sm:0 0 0 1px rgba(17, 17, 17, 0.05), 0 1px 2px rgba(17, 17, 17, 0.03);--shadow-md:0 8px 24px rgba(17, 17, 17, 0.12);--shadow-lg:0 12px 32px rgba(0, 0, 0, 0.1);--shadow-xl:0 18px 40px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);--shadow-2xl:0 24px 64px rgba(0, 0, 0, 0.25);--shadow-button:0 1px 1px rgba(0, 0, 0, 0.12);--shadow-button-outline:0 0 0 1px #dfe2df, 0 1px 2px rgba(16, 24, 40, 0.06);--shadow-selected:0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-lift:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-toggle:0 2px 8px rgba(0, 0, 0, 0.12);--shadow-segment:0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);--shadow-status-card:0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 30px rgba(17, 24, 39, 0.05);--shadow-hairline:0 1px 2px rgba(0, 0, 0, 0.04);--shadow-summary-card:0 1px 2px rgba(17, 24, 39, 0.04);--shadow-card-lg:0 4px 6px -4px rgba(14, 19, 47, 0.05), 0 10px 15px -3px rgba(14, 19, 47, 0.05);--shadow-map-card:0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);--shadow-toast:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);--spacing:4px;--spacing-0\.5:2px;--spacing-1:4px;--spacing-1\.5:6px;--spacing-2:8px;--spacing-2\.5:10px;--spacing-3:12px;--spacing-3\.5:14px;--spacing-4:16px;--spacing-4\.5:18px;--spacing-5:20px;--spacing-5\.5:22px;--spacing-6:24px;--spacing-7:28px;--spacing-8:32px;--spacing-9:36px;--spacing-16:64px;--spacing-20:80px;--radius:8px;--radius-xs:2px;--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-3xl:24px;--radius-full:9999px;--radius-5:5px;--radius-10:10px;--radius-18:18px;--font-sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;--font-num:"Reddit Sans", Inter, -apple-system, system-ui, sans-serif;--text-text-2xs:400 10px/1.45 var(--font-sans);--text-text-caption:400 11px/1.45 var(--font-sans);--text-text-xs:400 12px/1.45 var(--font-sans);--text-text-sm:400 14px/1.45 var(--font-sans);--text-text-base:400 16px/24px var(--font-sans);--text-text-lg:400 18px/28px var(--font-sans);--text-text-xl:400 20px/28px var(--font-sans);--text-text-2xl:400 24px/32px var(--font-sans);--text-text-title:400 26px/34px var(--font-sans);--text-text-title-lg:400 28px/36px var(--font-sans);--text-text-3xl:400 30px/36px var(--font-sans);--text-text-4xl:400 36px/40px var(--font-sans);--text-text-display:650 38px/44px var(--font-sans);--text-text-label:600 13px/1.45 var(--font-sans);--text-text-price:700 52px/56px var(--font-sans);--text-text-heading:700 22px/28px var(--font-sans);--text-text-md:600 15px/1.45 var(--font-sans);}}</style>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Billing</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Reddit+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+body{margin:0}
+a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
+.bl-card{box-sizing:border-box;padding:var(--spacing-6) var(--spacing-7);border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--shadow-sm)}
+.bl-h{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);margin-bottom:var(--spacing-4)}
+
+.bl-cap{margin:0;font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--subtle-foreground)}
+
+.bl-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-5)}
+.bl-kv>div{display:flex;flex-direction:column;gap:var(--spacing-1);min-width:0}
+.bl-sub{font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:400;color:var(--muted-foreground)}
+
+.bl-tbl{width:100%;border-collapse:collapse}
+.bl-tbl th,.bl-tbl td{padding:calc(var(--spacing) * 3.5) var(--spacing-2);text-align:left;vertical-align:middle}
+.bl-tbl th{font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted-foreground);border-top:1px solid var(--divider);border-bottom:1px solid var(--divider);white-space:nowrap}
+.bl-tbl td{font-weight:500}
+.bl-tbl th:first-child,.bl-tbl td:first-child{padding-left:0}
+.bl-tbl th:last-child,.bl-tbl td:last-child{padding-right:0}
+.bl-tbl tbody tr+tr{border-top:1px solid var(--divider)}
+.bl-tbl .r{text-align:right}
+.bl-link{padding:0;border:0;background:transparent;font-family:var(--font-sans);font-weight:500;color:var(--brand);cursor:pointer}
+.bl-link:hover{color:var(--brand-hover)}
+.bl-danger{color:var(--destructive)}
+.bl-danger:hover{color:var(--destructive);text-decoration:underline}
+.bl-link:disabled{opacity:0.45;cursor:not-allowed;text-decoration:none}
+</style>
+</helmet>
+<div style="container: page / inline-size; position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: var(--canvas); font-family: var(--font-sans); color: var(--foreground)">
+<dc-import name="AppSidebar" phase2="{{ true }}" multi="{{sideMulti}}" active="promotions" hint-size="260px,900px"></dc-import>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="SiteHeader" title="Billing" parent="Promote your business" parent-href="{{backHref}}" hint-size="100%,56px"></dc-import>
+
+<main style="box-sizing: border-box; width: 100%; padding: var(--spacing-8) var(--spacing-7) calc(var(--spacing) * 20)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-5); box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto">
+<div style="margin-bottom: var(--spacing-2)">
+
+<dc-import name="PageHeader" title="Billing" description="{{hdrSub}}" action="none" hint-size="100%,64px"></dc-import>
+</div>
+
+
+<sc-if value="{{al.failed}}" hint-placeholder-val="{{ false }}">
+
+<div role="alert" style="display: flex; align-items: center; gap: var(--spacing-3); box-sizing: border-box; padding: calc(var(--spacing) * 3.5) var(--spacing-4); border: 1px solid var(--destructive-border); border-radius: var(--radius-lg); background: var(--destructive-muted)">
+<span style="display: inline-flex; flex: none; align-self: flex-start; margin-top: 1px; color: var(--destructive)"><dc-import name="Icon" icon="info" size="18" hint-size="18px,18px"></dc-import></span>
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: 1; min-width: 0"><b class="text-sm" style="font-weight: 600; color: var(--foreground)">{{al.title}}</b><span class="text-sm" style="color: var(--muted-foreground)">{{al.text}}</span></div>
+<dc-import name="Button" variant="outline" size="sm" label="Update Card" on-press="{{openCard}}" hint-size="110px,32px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{al.canceled}}" hint-placeholder-val="{{ false }}">
+
+<div role="status" style="display: flex; align-items: center; gap: var(--spacing-3); box-sizing: border-box; padding: calc(var(--spacing) * 3.5) var(--spacing-4); border: 1px solid var(--warning-callout-border); border-radius: var(--radius-lg); background: var(--warning-callout)">
+<span style="display: inline-flex; flex: none; align-self: flex-start; margin-top: 1px; color: var(--warning-icon)"><dc-import name="Icon" icon="info" size="18" hint-size="18px,18px"></dc-import></span>
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: 1; min-width: 0"><b class="text-sm" style="font-weight: 600; color: var(--foreground)">Your Plus membership ends on Oct 20, 2026.</b><span class="text-sm" style="color: var(--muted-foreground)">You won’t be charged again. After that, your listing stays live as a Basic listing.</span></div>
+<dc-import name="Button" variant="outline" size="sm" label="Resume Membership" on-press="{{resume}}" hint-size="160px,32px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{al.pending}}" hint-placeholder-val="{{ false }}">
+
+<div role="status" style="display: flex; align-items: center; gap: var(--spacing-3); box-sizing: border-box; padding: calc(var(--spacing) * 3.5) var(--spacing-4); border: 1px solid var(--warning-callout-border); border-radius: var(--radius-lg); background: var(--warning-callout)">
+<span style="display: inline-flex; flex: none; align-self: flex-start; margin-top: 1px; color: var(--warning-icon)"><dc-import name="Icon" icon="info" size="18" hint-size="18px,18px"></dc-import></span>
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: 1; min-width: 0"><b class="text-sm" style="font-weight: 600; color: var(--foreground)">Your free trial starts once your claim is verified.</b><span class="text-sm" style="color: var(--muted-foreground)">Nothing is charged until your 7-day trial ends.</span></div>
+</div>
+</sc-if>
+
+
+<div style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--spacing-5); align-items: stretch">
+<section class="bl-card">
+<div class="bl-h"><h2 class="bl-cap">{{plan.heading}}</h2>
+<sc-if value="{{plan.resumeMember}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="outline" size="sm" label="Resume Membership" on-press="{{resume}}" hint-size="160px,32px"></dc-import></sc-if>
+<sc-if value="{{plan.resumeTrial}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="outline" size="sm" label="Resume Trial" on-press="{{resume}}" hint-size="120px,32px"></dc-import></sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); min-width: 0; margin-bottom: var(--spacing-6)">
+<h3 class="text-xl" style="margin: 0; font-weight: 700; letter-spacing: -0.02em">{{plan.name}}</h3>
+<span class="text-sm" style="color: var(--muted-foreground)">{{plan.line}}</span>
+</div>
+<div class="bl-kv">
+<sc-for list="{{plan.kv}}" as="k" hint-placeholder-count="3">
+<div><span class="text-sm" style="color: var(--muted-foreground)">{{k.label}}</span><span class="text-sm" style="font-weight: 500; color: {{k.color}}">{{k.v}}</span><sc-if value="{{k.hasNote}}" hint-placeholder-val="{{ true }}"><span class="bl-sub">{{k.note}}</span></sc-if></div>
+</sc-for>
+</div>
+</section>
+
+<section class="bl-card" style="display: flex; flex-direction: column">
+<div class="bl-h"><h2 class="bl-cap">Payment method</h2></div>
+
+<div style="display: flex; align-items: center; gap: var(--spacing-3); box-sizing: border-box; padding: var(--spacing-4); border: 1px solid var(--border); border-radius: var(--radius-lg)">
+<span class="text-2xs" style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 30px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--background); font-weight: 800; letter-spacing: 0.04em; color: var(--info)">VISA</span>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0">
+<span class="text-sm" style="font-weight: 500">Visa •••• 4242</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2)"><span class="text-sm" style="color: var(--muted-foreground)">Expires 08 / 28</span><dc-import name="Badge" variant="neutral" label="Default" hint-size="60px,20px"></dc-import></span>
+<sc-if value="{{pay.failed}}" hint-placeholder-val="{{ false }}"><span class="text-sm" style="color: var(--destructive)">Last charge failed</span></sc-if>
+</div>
+<dc-import name="Button" variant="outline" size="sm" label="Update" on-press="{{openCard}}" hint-size="76px,32px"></dc-import>
+</div>
+<sc-if value="{{payReceipts}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); margin-top: var(--spacing-5)"><span class="text-sm" style="color: var(--muted-foreground)">Receipts sent to</span><span class="text-sm" style="font-weight: 500">billing@sierrapass.com</span></div>
+</sc-if>
+<p class="text-label" style="display: flex; align-items: center; gap: var(--spacing-2); margin: auto 0 0; padding-top: var(--spacing-5); color: var(--muted-foreground)"><dc-import name="Icon" icon="shield-check" size="16" hint-size="16px,16px"></dc-import>{{pay.note}}</p>
+</section>
+</div>
+
+
+<sc-if value="{{showDetails}}" hint-placeholder-val="{{ true }}">
+<section class="bl-card">
+<div class="bl-h"><h2 class="bl-cap">Billing details</h2><button type="button" class="bl-link text-sm">Edit</button></div>
+<div class="bl-kv">
+<div><span class="text-sm" style="color: var(--muted-foreground)">Billing name</span><span class="text-sm" style="font-weight: 500">{{bd.name}}</span></div>
+<div><span class="text-sm" style="color: var(--muted-foreground)">Receipts sent to</span><span class="text-sm" style="font-weight: 500">{{bd.email}}</span></div>
+<div><span class="text-sm" style="color: var(--muted-foreground)">Billing address</span><span class="text-sm" style="font-weight: 500">{{bd.addr}}</span><span class="bl-sub">{{bd.taxNote}}</span></div>
+</div>
+</section>
+</sc-if>
+
+
+<sc-if value="{{multi}}" hint-placeholder-val="{{ false }}">
+<section class="bl-card">
+<h2 class="bl-cap">Plus locations</h2>
+<p class="text-sm" style="margin: var(--spacing-1) 0 var(--spacing-4); color: var(--muted-foreground)">Each location is billed monthly on its own date. Cancel one without affecting the others.</p>
+<table class="bl-tbl">
+<thead><tr class="text-2xs"><th scope="col">Location</th><th scope="col">Status</th><th scope="col">Next payment</th><th scope="col" class="r">Amount</th><th scope="col" class="r" style="width: 120px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Action</span></th></tr></thead>
+<tbody>
+<sc-for list="{{locRows}}" as="l" hint-placeholder-count="4">
+<tr class="text-sm">
+<td><span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)"><span>{{l.name}}</span><span class="bl-sub">{{l.city}}</span></span></td>
+<td><dc-import name="Badge" variant="{{l.pillVariant}}" label="{{l.pill}}" hint-size="110px,20px"></dc-import></td>
+<td><span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)"><span style="color: {{l.nextColor}}">{{l.next}}</span><sc-if value="{{l.hasNextNote}}" hint-placeholder-val="{{ false }}"><span class="bl-sub">{{l.nextNote}}</span></sc-if></span></td>
+<td class="r"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: calc(var(--spacing) * 0.5)"><span style="font-family: var(--font-num); font-variant-numeric: tabular-nums">{{l.amt}}</span><sc-if value="{{l.hasAmtNote}}" hint-placeholder-val="{{ true }}"><span class="bl-sub">{{l.amtNote}}</span></sc-if></span></td>
+<td class="r"><sc-if value="{{l.canResume}}" hint-placeholder-val="{{ false }}"><button type="button" class="bl-link text-sm" onClick="{{l.resume}}">Resume</button></sc-if><sc-if value="{{l.canCancel}}" hint-placeholder-val="{{ true }}"><button type="button" class="bl-link bl-danger text-sm" onClick="{{l.cancel}}">{{l.cancelLabel}}</button></sc-if></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</section>
+</sc-if>
+
+
+<section class="bl-card">
+<h2 class="bl-cap">Invoices</h2>
+<p class="text-sm" style="margin: var(--spacing-1) 0 var(--spacing-4); color: var(--muted-foreground)">{{inv.sub}}</p>
+<sc-if value="{{inv.has}}" hint-placeholder-val="{{ true }}">
+<table class="bl-tbl">
+<thead><tr class="text-2xs"><th scope="col">Date</th><sc-if value="{{multi}}" hint-placeholder-val="{{ false }}"><th scope="col">Location</th></sc-if><th scope="col">Description</th><th scope="col" class="r">Amount</th><th scope="col" class="r">Tax</th><th scope="col" class="r">Total</th><th scope="col">Status</th><th scope="col" class="r">Invoice</th></tr></thead>
+<tbody>
+<sc-for list="{{inv.rows}}" as="i" hint-placeholder-count="2">
+<tr class="text-sm">
+<td>{{i.date}}</td><sc-if value="{{multi}}" hint-placeholder-val="{{ false }}"><td>{{i.loc}}</td></sc-if><td>{{i.desc}}</td>
+<td class="r" style="font-family: var(--font-num); font-variant-numeric: tabular-nums">$49.00</td><td class="r" style="font-family: var(--font-num); font-variant-numeric: tabular-nums">{{i.tax}}</td><td class="r" style="font-family: var(--font-num); font-variant-numeric: tabular-nums">{{i.total}}</td>
+<td><dc-import name="Badge" variant="{{i.pillVariant}}" label="{{i.status}}" hint-size="60px,20px"></dc-import></td>
+
+<td class="r"><span style="display: flex; justify-content: flex-end"><dc-import name="Button" variant="link" size="sm" icon="download" label="PDF" hint-size="60px,20px"></dc-import></span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</sc-if>
+<sc-if value="{{inv.empty}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1); padding: var(--spacing-8) var(--spacing-5); border: 1px dashed var(--border); border-radius: var(--radius-lg); text-align: center">
+<span style="display: inline-flex; color: var(--subtle-foreground)"><dc-import name="Icon" icon="file-text" size="24" hint-size="24px,24px"></dc-import></span>
+<b class="text-sm" style="margin-top: var(--spacing-2); font-weight: 600">No invoices yet</b>
+<span class="text-sm" style="max-width: 440px; color: var(--muted-foreground)">{{inv.emptyText}}</span>
+</div>
+</sc-if>
+</section>
+
+
+<sc-if value="{{cx.show}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-4); box-sizing: border-box; padding: var(--spacing-5) var(--spacing-7); border: 1px solid var(--border); border-radius: var(--radius-xl)">
+<div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5)"><b class="text-sm" style="font-weight: 600">{{cx.title}}</b><span class="text-sm" style="color: var(--muted-foreground)">{{cx.text}}</span></div>
+<button type="button" class="bl-link bl-danger text-sm" onClick="{{openCancel}}">{{cx.label}}</button>
+</div>
+</sc-if>
+
+</div>
+</main>
+</div>
+
+
+<sc-if value="{{md.card}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; z-index: 50; inset: 0; display: flex; justify-content: center; align-items: center; box-sizing: border-box; padding: var(--spacing-8) var(--spacing-5); overflow-y: auto; background: var(--overlay)">
+<div role="dialog" aria-modal="true" aria-labelledby="bl-card-title" style="display: flex; flex-direction: column; gap: var(--spacing-5); box-sizing: border-box; width: 520px; max-width: 100%; padding: var(--spacing-6); border-radius: var(--radius-2xl); background: var(--background); box-shadow: var(--shadow-2xl)">
+<div style="display: flex; align-items: flex-start; gap: var(--spacing-3)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0"><h2 id="bl-card-title" class="text-lg" style="margin: 0; font-weight: 600">Update payment method</h2><p class="text-sm" style="margin: 0; color: var(--muted-foreground)">This card is charged for your Plus plan from now on.</p></div>
+<dc-import name="Button" variant="ghost" size="icon-sm" icon="x" label="Close" on-press="{{closeModal}}" hint-size="32px,32px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-4)">
+<dc-import name="Input" label="Name on card" value="" placeholder="Maria Garcia" required="{{ false }}" hint-size="100%,62px"></dc-import>
+<dc-import name="Input" label="Card number" value="" placeholder="1234 1234 1234 1234" required="{{ false }}" hint-size="100%,62px"></dc-import>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3)">
+<dc-import name="Input" label="Expiry" value="" placeholder="MM / YY" required="{{ false }}" hint-size="100%,62px"></dc-import>
+<dc-import name="Input" label="CVC" value="" placeholder="123" required="{{ false }}" hint-size="100%,62px"></dc-import>
+<dc-import name="Input" label="Billing ZIP code" value="" placeholder="95240" required="{{ false }}" hint-size="100%,62px"></dc-import>
+</div>
+</div>
+<sc-if value="{{md.retry}}" hint-placeholder-val="{{ false }}"><p class="text-label" style="display: flex; align-items: flex-start; gap: var(--spacing-2); margin: 0; color: var(--muted-foreground)"><span style="display: inline-flex; flex: none; margin-top: 1px"><dc-import name="Icon" icon="credit-card" size="16" hint-size="16px,16px"></dc-import></span>{{md.retryText}}</p></sc-if>
+<div style="display: flex; justify-content: flex-end; gap: var(--spacing-2)">
+<dc-import name="Button" variant="outline" label="Cancel" on-press="{{closeModal}}" hint-size="80px,36px"></dc-import>
+<dc-import name="Button" variant="default" label="Save Card" on-press="{{saveCard}}" hint-size="100px,36px"></dc-import>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{md.cancel}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; z-index: 50; inset: 0; display: flex; justify-content: center; align-items: center; box-sizing: border-box; padding: var(--spacing-8) var(--spacing-5); overflow-y: auto; background: var(--overlay)">
+<div role="dialog" aria-modal="true" aria-labelledby="bl-cx-title" style="display: flex; flex-direction: column; gap: var(--spacing-5); box-sizing: border-box; width: 560px; max-width: 100%; padding: var(--spacing-6); border-radius: var(--radius-2xl); background: var(--background); box-shadow: var(--shadow-2xl)">
+<div style="display: flex; align-items: flex-start; gap: var(--spacing-3)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0"><h2 id="bl-cx-title" class="text-lg" style="margin: 0; font-weight: 600">{{md.title}}</h2><p class="text-sm" style="margin: 0; color: var(--muted-foreground); text-wrap: pretty">{{md.lead}}</p></div>
+<dc-import name="Button" variant="ghost" size="icon-sm" icon="x" label="Close" on-press="{{closeModal}}" hint-size="32px,32px"></dc-import>
+</div>
+<div style="box-sizing: border-box; padding: var(--spacing-4) var(--spacing-5); border-radius: var(--radius-lg); background: var(--canvas)">
+<b class="text-sm" style="font-weight: 600">{{md.loseTitle}}</b>
+<ul style="display: flex; flex-direction: column; gap: var(--spacing-2); margin: var(--spacing-3) 0; padding: 0; list-style: none">
+<sc-for list="{{md.lose}}" as="x" hint-placeholder-count="8"><li class="text-sm" style="display: flex; align-items: flex-start; gap: var(--spacing-2)"><span style="display: inline-flex; flex: none; margin-top: 2px; color: var(--destructive)"><dc-import name="Icon" icon="x" size="16" hint-size="16px,16px"></dc-import></span>{{x.t}}</li></sc-for>
+</ul>
+<p class="text-label" style="margin: 0; color: var(--muted-foreground)">Your listing stays live on Trucker Path as a Basic listing.</p>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: var(--spacing-2)">
+<sc-if value="{{md.confirmLink}}" hint-placeholder-val="{{ false }}"><a href="console-promote.dc.html" class="text-sm" style="display: inline-flex; align-items: center; height: 36px; padding: 0 var(--spacing-4); border: 1px solid var(--destructive); border-radius: var(--radius-md); background: var(--background); font-weight: 500; color: var(--destructive)">{{md.confirm}}</a></sc-if>
+<sc-if value="{{md.confirmBtn}}" hint-placeholder-val="{{ true }}"><button type="button" class="text-sm" onClick="{{confirmCancel}}" style="display: inline-flex; align-items: center; height: 36px; padding: 0 var(--spacing-4); border: 1px solid var(--destructive); border-radius: var(--radius-md); background: var(--background); font-family: var(--font-sans); font-weight: 500; color: var(--destructive); cursor: pointer">{{md.confirm}}</button></sc-if>
+<sc-if value="{{md.keepCard}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="default" label="Update Card Instead" on-press="{{openCard}}" hint-size="170px,36px"></dc-import></sc-if>
+<sc-if value="{{md.keepPlain}}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="default" label="{{md.keep}}" on-press="{{closeModal}}" hint-size="120px,36px"></dc-import></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+
+<div style="position: fixed; z-index: 70; left: 50%; bottom: var(--spacing-6); transform: translateX(-50%); pointer-events: none"><dc-import name="Toast" variant="dark" message="{{toast}}" hint-size="320px,40px"></dc-import></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["active","pending","trial","trial-canceled","pastdue","canceled","group-mixed","group-active","group-trial","group-pastdue-multi"],"default":"active"},"account":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["owner","staff"],"default":"owner"},"modal":{"editor":"enum","options":["none","card","cancel","cancel-pastdue-location","cancel-trial-location"],"default":"none"},"toast":{"editor":"text","default":""},"$preview":{"width":1920,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+
+
+
+    const S = this.state || {};
+    const st0 = this.props.state ?? 'active';
+    const multi = st0.indexOf('group') === 0;
+
+    const account = this.props.account === true || this.props.account === 'true';
+    const NAME = 'Sierra Pass Travel Center';
+    const TAX = { CA: 4.04, NV: 4.11, AZ: 4.21, TX: 4.04 };
+
+    const ACCT_TAX = TAX.CA;
+    const money = (n) => '$' + n.toFixed(2);
+    const say = (toast, extra) => this.setState(Object.assign({ modal: 'none', toast }, extra || {}));
+    const LOSE = ['Verified badge on your listing and map pin', 'Higher map layer and search ranking', 'Priority in Truckers Also Like', 'Description, extra contacts, languages and payment methods on your listing', 'Promo banner + CTA', 'Store video on your listing', 'Wider search radius', 'Performance report and local market insights'].map((t) => ({ t }));
+    const modal = S.modal ?? (this.props.modal ?? 'none');
+    const toast = S.toast ?? (this.props.toast ?? '');
+    const out = {
+      multi, single: !multi, hasToast: toast !== '', toast,
+      sideMulti: multi && !account,
+      showDetails: !multi || account, payReceipts: multi && !account,
+      bd: { name: 'Maria Garcia', email: multi ? 'billing@sierrapass.com' : 'maria@sierrapass.com', addr: '2150 E Kettleman Ln, Lodi, CA 95240',
+        taxNote: multi ? 'Used to calculate sales tax for all your Plus locations' : 'Used to calculate sales tax' },
+      closeModal: () => this.setState({ modal: 'none' }),
+      openCard: () => this.setState({ modal: 'card', toast: '' }),
+      openCancel: () => this.setState({ modal: 'cancel', toast: '' }),
+    };
+
+    if (!multi) {
+
+      const st = S.st ?? st0;
+      const PILL = { pending: ['pending', 'Trial starts after claim verification'], trial: ['active', 'Free trial · 5 days left'], 'trial-canceled': ['neutral', 'Trial canceled'], active: ['active', 'Active'], pastdue: ['rejected', 'Payment failed'], canceled: ['neutral', 'Canceled · ends Oct 20, 2026'] }[st];
+      const NEXT = {
+        pending: ['When your trial ends', '$49.00 + tax', 'Your 7-day trial starts once your claim is verified.'],
+        trial: ['Sep 29, 2026', '$53.04', '$49.00 + est. tax $4.04 (Avalara) · first charge after your trial'],
+
+        'trial-canceled': ['None', 'No charge · Plus ends Sep 29, 2026', ''],
+        active: ['Oct 20, 2026', '$53.04', '$49.00 + est. tax $4.04 (Avalara)'],
+        pastdue: ['Due now', '$53.04', 'Retrying daily · update your card before Sep 29, 2026'], // 2026-11-24 Ria: Next payment reads Due now (as in the per-location table), not Payment failed
+        canceled: ['None', 'No charge · Plus ends Oct 20, 2026', ''],
+      }[st];
+      const INV = { active: [['Sep 20, 2026', 'Paid'], ['Aug 21, 2026', 'Paid']], pastdue: [['Sep 23, 2026', 'Failed'], ['Aug 24, 2026', 'Paid']], canceled: [['Sep 20, 2026', 'Paid']] }[st] || [];
+      const trialish = st === 'pending' || st === 'trial';
+      const due = st === 'pastdue';
+      Object.assign(out, {
+        hdrSub: 'Plan, payment method and invoices for ' + NAME + '.',
+        backHref: st === 'pending' ? 'console-promote-member-pending.dc.html' : st === 'trial' ? 'console-promote-member-trial.dc.html' : st === 'trial-canceled' ? 'console-promote-member-trial-canceled.dc.html' : st === 'pastdue' ? 'console-promote-member-pastdue.dc.html' : st === 'canceled' ? 'console-promote-member-canceled.dc.html' : 'console-promote-member-active.dc.html',
+        al: { failed: due, canceled: st === 'canceled', pending: st === 'pending', title: 'We couldn’t charge your Visa •••• 4242.', text: 'Plus stays on for now. We retry the payment every day. Update your card before Sep 29, 2026 or ' + NAME + ' moves to Basic.' },
+        plan: {
+          heading: 'Current plan', name: 'Plus', pillVariant: PILL[0], pill: PILL[1], line: '$49.00 / month + tax per location · billed monthly',
+          resumeMember: st === 'canceled', resumeTrial: st === 'trial-canceled',
+          kv: [
+            { label: 'Covers', v: NAME, note: '', hasNote: false, color: 'var(--foreground)' },
+            { label: 'Next payment', v: NEXT[0], note: '', hasNote: false, color: due ? 'var(--destructive)' : 'var(--foreground)' },
+            { label: 'Amount', v: NEXT[1], note: NEXT[2], hasNote: NEXT[2] !== '', color: 'var(--foreground)' },
+          ],
+        },
+        pay: { failed: due, border: due ? 'var(--destructive-border)' : 'var(--border)', note: 'Card details are stored securely by our payment provider.' },
+        inv: {
+          sub: 'Receipts are also emailed to you after each payment.', has: INV.length > 0, empty: INV.length === 0,
+          rows: INV.map(([date, status]) => ({ date, loc: '', desc: 'Plus plan · monthly', tax: '$4.04', total: '$53.04', status, pillVariant: status === 'Paid' ? 'active' : 'rejected' })),
+          emptyText: st === 'pending' ? 'Your first invoice is issued when your 7-day trial ends. Your trial starts once your claim is verified.' : 'Your first invoice is issued on Sep 29, 2026, when your trial ends.',
+        },
+        cx: {
+          show: st !== 'canceled' && st !== 'trial-canceled',
+          title: trialish ? 'Cancel free trial' : 'Cancel membership',
+          text: trialish ? 'Cancel during your trial and you won’t be charged.' : due ? 'Plus ends right away, and the unpaid balance is waived.' : 'You keep Plus until the end of your billing period.',
+          label: trialish ? 'Cancel Trial' : 'Cancel Membership',
+        },
+        md: {
+          card: modal === 'card', cancel: modal === 'cancel', retry: due, retryText: 'We’ll retry your $53.04 payment with this card right away.',
+          title: due ? 'Cancel Plus for ' + NAME + '?' : st === 'trial' ? 'Cancel your free trial?' : 'Cancel your Plus membership?',
+          lead: due ? 'Your last payment didn’t go through. If you cancel now, Plus ends right away and ' + NAME + ' moves to Basic. The unpaid $53.04 is waived, so you won’t be charged.'
+            : st === 'trial' ? 'You won’t be charged. Plus stays on for ' + NAME + ' until Sep 29, 2026, then it moves to Basic. You can resume any time before then. Your free trial can’t be used again.'
+            : st === 'pending' ? 'You’re in your free trial, so you won’t be charged. Plus benefits stop right away.'
+            : 'You keep Plus until Oct 20, 2026. You won’t be charged again.',
+          loseTitle: due ? 'You’ll lose right away' : st === 'trial' ? 'After Sep 29, 2026, you’ll lose' : st === 'pending' ? 'You’ll lose' : 'After Oct 20, 2026, you’ll lose',
+          lose: LOSE,
+          confirm: due ? 'Cancel Plus Now' : trialish ? 'Cancel Trial' : 'Cancel Membership',
+
+          confirmLink: due || st === 'pending', confirmBtn: !(due || st === 'pending'),
+          keepCard: due, keepPlain: !due, keep: st === 'trial' ? 'Keep My Trial' : 'Keep Plus',
+        },
+        resume: () => (st === 'trial-canceled'
+          ? say('Your free trial continues. Plus starts at $49/month + tax on Sep 29, 2026.', { st: 'trial' })
+          : say('Your Plus membership will continue', { st: 'active' })),
+        confirmCancel: () => (st === 'trial'
+          ? say('Trial canceled. You won’t be charged. Plus stays on until Sep 29, 2026.', { st: 'trial-canceled' })
+          : say('Your membership ends on Oct 20, 2026', { st: 'canceled' })),
+        saveCard: () => (due ? say('Card updated. Your $53.04 payment went through.', { st: 'active' }) : say('Payment method updated')),
+        locRows: [],
+      });
+      return out;
+    }
+
+
+    const PRESET = {
+      'group-mixed': [['Kettleman Plaza', 'Kettleman City, CA', 'CA', 'trial', ''], [NAME, 'Lodi, CA', 'CA', 'starter', 'Oct 20, 2026'], ['Fresno Truck Stop', 'Fresno, CA', 'CA', 'pastdue', ''], ['Sierra Pass · Reno', 'Reno, NV', 'NV', 'starter', 'Oct 15, 2026'], ['Sierra Pass · Bakersfield', 'Bakersfield, CA', 'CA', 'canceled', 'Oct 12']],
+      'group-active': [['Kettleman Plaza', 'Kettleman City, CA', 'CA', 'starter', 'Oct 3, 2026'], ['Fresno Truck Stop', 'Fresno, CA', 'CA', 'starter', 'Oct 8, 2026'], [NAME, 'Lodi, CA', 'CA', 'starter', 'Oct 20, 2026']],
+      'group-trial': [[NAME, 'Lodi, CA', 'CA', 'trial', '']],
+
+      'group-pastdue-multi': [['Kettleman Plaza', 'Kettleman City, CA', 'CA', 'starter', 'Oct 3, 2026'], [NAME, 'Lodi, CA', 'CA', 'starter', 'Oct 20, 2026'], ['Fresno Truck Stop', 'Fresno, CA', 'CA', 'pastdue', '', 'Sep 28'], ['Sierra Pass · Reno', 'Reno, NV', 'NV', 'pastdue', '', 'Sep 26']],
+    }[st0];
+    const over = S.locs || {};
+    const locs = PRESET.map(([name, city, stt, pl, date, grace], ix) => Object.assign({ ix, name, city, tax: ACCT_TAX, pl, date, grace: grace || 'Sep 29', trialCx: false }, over[ix] || {})).filter((l) => l.pl !== 'free');
+    const setLoc = (ix, patch, toast2) => { const x = Object.assign({}, over); x[ix] = Object.assign({}, over[ix] || {}, patch); this.setState({ locs: x, modal: 'none', toast: toast2, target: null }); };
+    const tr = locs.filter((l) => l.pl === 'trial')[0];
+    const plus = locs.filter((l) => ['starter', 'pastdue', 'canceled'].indexOf(l.pl) > -1);
+    const bill = plus.filter((l) => l.pl !== 'canceled');
+    const dueL = plus.filter((l) => l.pl === 'pastdue'), fail = dueL.length > 0;
+    const taxSum = bill.reduce((a, l) => a + l.tax, 0);
+    const upc = bill.filter((l) => l.pl === 'starter')[0];
+
+    const target = S.target != null ? locs.filter((l) => l.ix === S.target)[0] : modal === 'cancel-pastdue-location' ? dueL[0] : modal === 'cancel-trial-location' ? tr : null;
+    const cxOpen = (modal === 'cancel' || modal === 'cancel-pastdue-location' || modal === 'cancel-trial-location') && !!target;
+    const tDue = !!target && target.pl === 'pastdue';
+    const trialOnly = !bill.length && !!tr;
+    Object.assign(out, {
+      hdrSub: 'Plus locations, payment method and invoices. Each location is billed on its own date.',
+      backHref: 'console-promote-group-mixed.dc.html',
+      al: { failed: fail, canceled: false, pending: false,
+        title: !fail ? '' : dueL.length > 1 ? 'We couldn’t charge your Visa •••• 4242 for ' + dueL.length + ' locations.' : 'We couldn’t charge your Visa •••• 4242 for ' + dueL[0].name + '.',
+        text: !fail ? '' : dueL.length > 1 ? 'Plus stays on for now. We retry each payment every day. Update your card to keep Plus on ' + dueL.map((l) => l.name + ' (before ' + l.grace + ')').join(', ') + '.'
+          : 'Plus stays on for now. We retry the payment every day. Update your card before ' + dueL[0].grace + ' to keep Plus on ' + dueL[0].name + '.' },
+      plan: trialOnly ? {
+        heading: 'Current plan', name: 'Plus · Free trial', pillVariant: tr.trialCx ? 'neutral' : 'pending', pill: tr.trialCx ? 'Trial canceled' : '5 days left',
+        line: tr.name + ' · $49.00 / month + tax after the trial', resumeMember: false, resumeTrial: false,
+        kv: [
+          { label: 'Next payment', v: tr.trialCx ? 'None' : 'Sep 29, 2026', note: tr.trialCx ? '' : money(49 + tr.tax) + ' · first charge after the trial', hasNote: !tr.trialCx, color: 'var(--foreground)' },
+          { label: 'Free trial ends', v: 'Sep 29, 2026', note: tr.trialCx ? 'Then moves to Basic' : 'Cancel before then and you won’t be charged', hasNote: true, color: 'var(--foreground)' },
+          { label: 'Monthly total', v: tr.trialCx ? 'No charge · Plus ends Sep 29, 2026' : money(49 + tr.tax), note: tr.trialCx ? '' : 'From Sep 29, 2026', hasNote: !tr.trialCx, color: 'var(--foreground)' },
+        ],
+      } : {
+        heading: 'Current plan', name: 'Plus · ' + bill.length + ' location' + (bill.length === 1 ? '' : 's'), pillVariant: fail ? 'rejected' : 'active', pill: fail ? 'Payment failed' : 'Active',
+        line: '$49.00 / month + tax per location · each location is billed on its own date', resumeMember: false, resumeTrial: false,
+        kv: [
+          fail ? { label: 'Next payment', v: 'Due now', note: dueL.length > 1 ? dueL.length + ' unpaid locations · retrying daily' : '1 unpaid location · ' + dueL[0].name, hasNote: true, color: 'var(--destructive)' }
+            : { label: 'Next payment', v: upc ? upc.date : '—', note: upc ? money(49 + upc.tax) + ' · ' + upc.name : '', hasNote: !!upc, color: 'var(--foreground)' },
+          { label: 'Monthly total', v: money(bill.length * 49 + taxSum), note: bill.length + ' × $49.00 + est. tax ' + money(taxSum) + ' (Avalara, by billing address) · billed per location', hasNote: true, color: 'var(--foreground)' },
+          { label: 'Free trial', v: tr ? 'On ' + tr.name : 'Used', note: tr ? (tr.trialCx ? 'Canceled · Plus ends Sep 29, 2026, no charge' : 'Starts billing when the trial ends') : '', hasNote: !!tr, color: 'var(--foreground)' },
+        ],
+      },
+      pay: { failed: fail, border: fail ? 'var(--destructive-border)' : 'var(--border)', note: 'One card pays for all your Plus locations.' },
+      locRows: (tr ? [tr] : []).concat(plus).map((l) => {
+        const cxd = l.pl === 'canceled' || l.trialCx;
+        const P = l.pl === 'starter' ? ['active', 'Active'] : l.pl === 'pastdue' ? ['rejected', 'Payment failed'] : l.pl === 'canceled' ? ['neutral', 'Ends ' + l.date] : l.trialCx ? ['neutral', 'Trial canceled'] : ['pending', 'Trial · 5 days left'];
+        const N = l.pl === 'starter' ? [l.date, ''] : l.pl === 'pastdue' ? ['Due now', 'Update your card before ' + l.grace] : l.pl === 'trial' ? (l.trialCx ? ['None', ''] : ['Sep 29, 2026', 'First charge after the trial']) : ['None', ''];
+        return {
+          name: l.name, city: l.city, pillVariant: P[0], pill: P[1], next: N[0], nextNote: N[1], hasNextNote: N[1] !== '',
+          nextWeight: l.pl === 'pastdue' ? 600 : 400, nextColor: l.pl === 'pastdue' ? 'var(--destructive)' : 'var(--foreground)',
+          amt: cxd ? 'No charge · Plus ends ' + (l.trialCx ? 'Sep 29, 2026' : (l.date.indexOf('2026') > -1 ? l.date : l.date + ', 2026')) : money(49 + l.tax), amtNote: '$49.00 + est. tax ' + money(l.tax), hasAmtNote: !cxd,
+          canResume: cxd, canCancel: !cxd, cancelLabel: l.pl === 'trial' ? 'Cancel Trial' : 'Cancel',
+          resume: () => (l.trialCx ? setLoc(l.ix, { trialCx: false }, 'Your free trial continues. ' + l.name + ' starts Plus at $49/month + tax on Sep 29, 2026.') : setLoc(l.ix, { pl: 'starter', date: l.date.indexOf('2026') > -1 ? l.date : l.date + ', 2026' }, l.name + ' will stay on Plus')),
+
+          cancel: () => (l.pl === 'starter' ? setLoc(l.ix, { pl: 'canceled', date: l.date.replace(', 2026', '') }, l.name + ' keeps Plus until ' + l.date.replace(', 2026', '') + ', then moves to Basic') : this.setState({ modal: 'cancel', target: l.ix, toast: '' })),
+        };
+      }),
+      inv: (() => {
+        const SEQ = { 'group-mixed': [['Sep 23, 2026', 'Fresno Truck Stop', 'CA', 'Failed'], ['Sep 20, 2026', NAME, 'CA', 'Paid'], ['Sep 15, 2026', 'Sierra Pass · Reno', 'NV', 'Paid'], ['Sep 12, 2026', 'Sierra Pass · Bakersfield', 'CA', 'Paid'], ['Aug 23, 2026', 'Fresno Truck Stop', 'CA', 'Paid'], ['Aug 20, 2026', NAME, 'CA', 'Paid'], ['Aug 15, 2026', 'Sierra Pass · Reno', 'NV', 'Paid'], ['Aug 12, 2026', 'Sierra Pass · Bakersfield', 'CA', 'Paid']],
+          'group-pastdue-multi': [['Sep 23, 2026', 'Fresno Truck Stop', 'CA', 'Failed'], ['Sep 21, 2026', 'Sierra Pass · Reno', 'NV', 'Failed'], ['Sep 20, 2026', NAME, 'CA', 'Paid'], ['Sep 3, 2026', 'Kettleman Plaza', 'CA', 'Paid'], ['Aug 23, 2026', 'Fresno Truck Stop', 'CA', 'Paid'], ['Aug 21, 2026', 'Sierra Pass · Reno', 'NV', 'Paid'], ['Aug 20, 2026', NAME, 'CA', 'Paid'], ['Aug 3, 2026', 'Kettleman Plaza', 'CA', 'Paid']],
+          'group-active': [['Sep 20, 2026', NAME, 'CA', 'Paid'], ['Sep 8, 2026', 'Fresno Truck Stop', 'CA', 'Paid'], ['Sep 3, 2026', 'Kettleman Plaza', 'CA', 'Paid'], ['Aug 20, 2026', NAME, 'CA', 'Paid'], ['Aug 8, 2026', 'Fresno Truck Stop', 'CA', 'Paid'], ['Aug 3, 2026', 'Kettleman Plaza', 'CA', 'Paid']] }[st0] || [];
+        return { sub: 'One invoice per location each month, charged on that location’s billing date.', has: SEQ.length > 0, empty: SEQ.length === 0,
+          rows: SEQ.map(([date, loc, stt, status]) => ({ date, loc, desc: 'Plus · monthly', tax: money(ACCT_TAX), total: money(49 + ACCT_TAX), status, pillVariant: status === 'Paid' ? 'active' : 'rejected' })),
+          emptyText: 'A location’s first invoice is issued when its free trial ends.' };
+      })(),
+      cx: { show: false, title: '', text: '', label: '' },
+      md: {
+        card: modal === 'card', cancel: cxOpen, retry: fail, retryText: !fail ? '' : dueL.length > 1 ? 'We’ll retry each unpaid location with this card right away: ' + dueL.map((l) => l.name + ' ' + money(49 + l.tax)).join(', ') + '.' : 'We’ll retry your ' + money(49 + dueL[0].tax) + ' payment with this card right away.',
+        title: !target ? '' : tDue ? 'Cancel Plus for ' + target.name + '?' : 'Cancel your free trial?',
+        lead: !target ? '' : tDue ? 'Your last payment didn’t go through. If you cancel now, Plus ends right away and ' + target.name + ' moves to Basic. The unpaid ' + money(49 + target.tax) + ' is waived, so you won’t be charged.'
+          : 'You won’t be charged. Plus stays on for ' + target.name + ' until Sep 29, 2026, then it moves to Basic. You can resume any time before then. Your free trial can’t be used again.',
+        loseTitle: tDue ? 'You’ll lose right away' : 'After Sep 29, 2026, you’ll lose', lose: LOSE,
+        confirm: tDue ? 'Cancel Plus Now' : 'Cancel Trial', confirmLink: false, confirmBtn: true,
+        keepCard: tDue, keepPlain: !tDue, keep: 'Keep My Trial',
+      },
+      resume: () => {},
+      confirmCancel: () => { if (!target) return; if (tDue) setLoc(target.ix, { pl: 'free' }, 'Plus canceled. ' + target.name + ' is on Basic now, and the unpaid balance is waived.'); else setLoc(target.ix, { trialCx: true }, 'Trial canceled. You won’t be charged. ' + target.name + ' keeps Plus until Sep 29, 2026.'); },
+      saveCard: () => { if (!fail) { say('Payment method updated'); return; } const x = Object.assign({}, over); dueL.forEach((l) => { x[l.ix] = Object.assign({}, over[l.ix] || {}, { pl: 'starter', date: 'Oct 23, 2026' }); }); this.setState({ locs: x, modal: 'none', toast: dueL.length > 1 ? 'Card updated. ' + dueL.length + ' payments went through.' : 'Card updated. Your ' + money(49 + dueL[0].tax) + ' payment went through.' }); },
+    });
+    return out;
+  }
+}
+</script>
+</body>
+</html>
