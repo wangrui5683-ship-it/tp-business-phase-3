@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Phase 3 • Staff Access | Trucker Path for Business</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f7;color:#141d19;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,select,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button,a.tool,select{display:inline-flex;align-items:center;justify-content:center;min-height:38px;min-width:38px;padding:0 12px;background:white;border:1px solid #d8dfda;border-radius:7px;font-weight:500}
+button:hover,a.tool:hover,select:hover{background:#edf7f1;border-color:#87bfa3}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #009559;outline-offset:2px}
+header,#tools{display:flex;gap:10px;align-items:center;border-bottom:1px solid #dde4df;background:white;padding:16px clamp(16px,3vw,54px);position:sticky;top:0;z-index:2}
+.brand{font-weight:650;letter-spacing:-.4px;font-size:17px;display:flex;align-items:center;gap:10px}
+.brand:before{content:"";background:#009559;width:5px;height:23px;border-radius:3px}
+.spacer{flex:1}select{max-width:42vw}
+main{max-width:1840px;margin:auto;padding:0 clamp(16px,3vw,54px) 80px}
+.intro{display:flex;gap:12px;align-items:center;margin:34px 0}
+h1{font-size:clamp(21px,2vw,30px);letter-spacing:-.7px;line-height:1.25;margin:0}
+.state{color:#006c42;font-size:12px;font-weight:600;padding:4px 9px;border-radius:5px;background:#dff4e8;white-space:nowrap}
+section{margin-top:36px}h2{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:17px;font-weight:600;letter-spacing:-.25px}
+small,#count,#page{color:#68736d;font-variant-numeric:tabular-nums;font-size:13px;font-weight:400;letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{display:block;min-width:0}
+.thumb{display:flex;align-items:center;justify-content:center;background:#eaefec;aspect-ratio:16/9;border-radius:9px;border:1px solid #dce2df;overflow:hidden;box-shadow:0 2px 4px #142e2007}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+.card:hover .thumb{outline:2px solid #009559;outline-offset:1px}
+.card:hover{color:#00784a}
+.caption{display:flex;gap:9px;font-weight:500;padding-top:10px}
+.caption small{padding-top:1px}
+dialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;max-width:100%;height:100%;max-height:100%;background:#e7ece9;color:inherit}
+dialog[open]{display:flex;flex-direction:column}
+body:has(dialog[open]){overflow:hidden}
+#tools{padding:12px 18px;gap:8px;flex-wrap:wrap}
+#name{flex:1;font-weight:600;min-width:0}
+#stage{overflow:auto;display:flex;flex:auto;min-height:0;padding:12px;overscroll-behavior:contain}
+#full{display:block;margin:auto;max-height:100%;max-width:100%;flex:none;cursor:zoom-in;box-shadow:0 2px 12px #12302217}
+#full.big{max-height:none;max-width:none;cursor:zoom-out}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#prev,#next,#close{padding:0}
+@media(max-width:1060px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:22px}header{padding:12px 14px;gap:4px}.brand{font-size:14px}.brand:before{display:none}select{font-size:13px;max-width:44vw;padding:0 6px;text-overflow:ellipsis}#count{display:none}.intro{gap:8px;margin:24px 0}section{margin-top:26px}#tools{padding:10px;gap:6px}#name{flex-basis:100%;font-size:13px}#page{margin-right:auto}#stage{padding:4px}h2{font-size:16px}button,a.tool{font-size:13px;padding:0 8px}}
+</style></head>
+<body>
+<header><div class="brand">Trucker Path for Business</div><div class="spacer"></div><select aria-label="Section" id="group"><option value="">All sections</option></select></header>
+<main><div class="intro"><h1>Phase 3 • Staff Access</h1><span class="state">In Design</span><div class="spacer"></div><span id="count"></span></div></main>
+<dialog id="viewer" aria-labelledby="name"><div id="tools">
+<div id="name" aria-live="polite"></div><span id="page"></span>
+<button id="prev" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<button id="next" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+<button id="zoom">100%</button>
+<a id="source" class="tool" target="_blank" rel="noopener">Original</a>
+<button id="close" aria-label="Close preview"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+</div><div id="stage"><img id="full" alt=""></div></dialog>
+<script>
+const groups=[{"title":"门店申请 · 暂无角色 ｜ Location Requests · No Role Yet","items":[{"id":"fbaf9fb808","title":"暂无角色 · 已选员工 ｜ No Role · “I Work Here” Selected","w":1920,"h":1080,"v":"82198a28"},{"id":"925ab58332","title":"暂无角色 · 已选店主 ｜ No Role · “I’m the Owner” Selected","w":1920,"h":1080,"v":"0ec1f084"}]},{"title":"门店申请 · 店主 ｜ Location Requests · Owner","items":[{"id":"847239e727","title":"已有店主申请门店权限 ｜ Request Access · Existing Owner","w":1920,"h":1080,"v":"e3d9cd25"}]},{"title":"门店申请 · 员工 ｜ Location Requests · Staff","items":[{"id":"1614f42fdd","title":"员工门店菜单 · 权限状态 ｜ Staff Location Menu · Access Status","w":1920,"h":1350,"v":"5fd1723d"},{"id":"6554f69791","title":"员工申请已认领门店的权限 ｜ Staff · Request Access to a Claimed Location","w":1920,"h":1080,"v":"96dbd069"},{"id":"a5cf4cac20","title":"未认领门店 · 员工仅为一位店主工作 ｜ Unclaimed Location · Staff with One Owner","w":1920,"h":1080,"v":"fb0701b9"},{"id":"0e386ea386","title":"未认领门店 · 员工为多位店主工作 ｜ Unclaimed Location · Staff with Multiple Owners","w":1920,"h":1080,"v":"3d4879aa"}]},{"title":"审批与结果 · 店主 ｜ Access Reviews and Decisions · Owner","items":[{"id":"1459492aa2","title":"审核申请 · 申请人及权限 ｜ Review Request · Applicant and Permissions","w":1920,"h":1080,"v":"4c6ce021"},{"id":"bf5fa86936","title":"确认拒绝申请 ｜ Decline Request · Confirmation","w":1920,"h":1080,"v":"638ce80d"},{"id":"3e64c4c337","title":"已批准申请 ｜ Request Approved","w":1920,"h":1080,"v":"8333c96e"},{"id":"28a83647f7","title":"已拒绝申请 ｜ Request Declined","w":1920,"h":1080,"v":"fe837fea"},{"id":"4afc251ddc","title":"申请已关闭 · 申请人已成为店主 ｜ Request Closed · Applicant Is Now an Owner","w":1920,"h":1080,"v":"22dd7bd8"}]},{"title":"审批与结果 · 员工 ｜ Access Reviews and Decisions · Staff","items":[{"id":"cbb9ce78e3","title":"等待店主审批 ｜ Awaiting Owner Approval","w":1920,"h":1080,"v":"a8cbf588"},{"id":"0bd8a57cab","title":"申请获批 · 工作台 ｜ Dashboard · Access Approved","w":1920,"h":1350,"v":"92e3202f"},{"id":"1afb2a3fe3","title":"申请已拒绝 ｜ Access Request Declined","w":1920,"h":1080,"v":"d1e81c66"},{"id":"8305ac8b41","title":"已有员工权限 · 新申请被拒 ｜ Existing Staff · New Request Declined","w":1920,"h":1080,"v":"03a318d6"}]},{"title":"团队与邀请 · 店主 ｜ Team and Invitations · Owner","items":[{"id":"40f16c4252","title":"店主头像菜单 · 团队入口 ｜ Owner Account Menu · Team","w":1920,"h":1350,"v":"01f41de7"},{"id":"370a555953","title":"团队管理 · 店主视角 ｜ Team · Owner View","w":1920,"h":1080,"v":"70932185"},{"id":"231a2a570b","title":"店主视角 · 无待审批申请 ｜ Owner View · No Pending Requests","w":1920,"h":1080,"v":"190df9b2"},{"id":"d9af1d014a","title":"邀请员工 ｜ Invite Staff","w":1920,"h":1080,"v":"8057fc5c"},{"id":"64a34ee822","title":"邀请员工 · 分配多家门店 ｜ Invite Staff · Assign Multiple Locations","w":1920,"h":1080,"v":"560d4ea1"},{"id":"716a0ff744","title":"邀请员工 · 店主邮箱受限 ｜ Invite Staff · Owner Email Blocked","w":1920,"h":1080,"v":"ee456fa1"},{"id":"4f99d05de0","title":"邀请员工 · 邮箱格式错误 ｜ Invite Staff · Invalid Email","w":1920,"h":1080,"v":"0aedf99f"},{"id":"c33bd47c6e","title":"邀请员工 · 成员已存在 ｜ Invite Staff · Existing Member","w":1920,"h":1080,"v":"44dde3fe"},{"id":"580ce1a106","title":"邀请已过期 · 重新邀请 ｜ Expired Invitation · Reinvite","w":1920,"h":1080,"v":"9b108b77"},{"id":"ed050c375c","title":"成员门店 · 权限和邀请状态 ｜ Member Locations · Access and Invitations","w":1920,"h":1080,"v":"84688b6a"},{"id":"b43de36af0","title":"门店邀请 · 重发或撤销 ｜ Location · Resend or Cancel Invite","w":1920,"h":1080,"v":"ea5c809e"},{"id":"aebf2f9676","title":"门店邀请 · 已过期 ｜ Location · Expired Invitation","w":1920,"h":1080,"v":"6a695862"},{"id":"1613e91313","title":"为詹姆斯追加门店 ｜ Assign More Locations to James","w":1920,"h":1080,"v":"678e1fdb"},{"id":"3224edf996","title":"确认移除门店权限 ｜ Remove Location Access · Confirmation","w":1920,"h":1080,"v":"b6a096c2"},{"id":"5886c13e0b","title":"移除最后一家门店 ｜ Remove Last Location · Confirmation","w":1920,"h":1080,"v":"55ce7f02"},{"id":"26e306fc04","title":"移除员工 ｜ Remove Staff","w":1920,"h":1080,"v":"be92cb6d"},{"id":"0f59fefd51","title":"审批历史 · 店主视角 ｜ Approval History · Owner View","w":1920,"h":1268,"v":"803224d8"},{"id":"b187a475ff","title":"撤销单店邀请 ｜ Cancel Location Invite · Confirmation","w":1920,"h":1080,"v":"f0400bde"}]},{"title":"审批历史 · 店主 ｜ Approval History · Owner","items":[{"id":"b5ce8f8152","title":"审批历史 · 展开留言 ｜ Approval History · Expanded Message","w":1920,"h":1290,"v":"80d6bae5"},{"id":"7cc99421da","title":"审批历史 · 暂无审批记录 ｜ Approval History · No Reviews Yet","w":1920,"h":1080,"v":"932f9ad7"},{"id":"7a34b246ed","title":"审批历史 · 搜索无结果 ｜ Approval History · No Search Results","w":1920,"h":1080,"v":"ba33ec41"}]},{"title":"团队与邀请 · 员工 ｜ Team and Invitations · Staff","items":[{"id":"fc4150ff55","title":"员工工作台 · 已接受邀请 ｜ Staff Dashboard · Invitation Accepted","w":1920,"h":1350,"v":"979425fb"},{"id":"2b2c5eeec7","title":"店主工作台 · 邀请角色冲突 ｜ Owner Dashboard · Invitation Role Conflict","w":1920,"h":1350,"v":"47b55bde"}]},{"title":"通知邮件 · 店主 ｜ Email Notifications · Owner","items":[{"id":"ca63203fd5","title":"邮件 #21 · 提醒店主审批 ｜ Email #21 · Access Request for Review","w":1920,"h":1080,"v":"91718916"}]},{"title":"通知邮件 · 员工 ｜ Email Notifications · Staff","items":[{"id":"b12bf6412e","title":"邮件 #22 · 员工申请获批 ｜ Email #22 · Staff Access Approved","w":1920,"h":1080,"v":"5e282cba"},{"id":"9cf1727b59","title":"邮件 #23 · 员工申请被拒 ｜ Email #23 · Staff Access Declined","w":1920,"h":1080,"v":"8a0a7984"},{"id":"62a391071d","title":"邮件 #24 · 员工邀请 ｜ Email #24 · Staff Invitation","w":1920,"h":1080,"v":"41109d1b"},{"id":"f442223892","title":"邮件 #25 · 员工权限已移除 ｜ Email #25 · Staff Access Removed","w":1920,"h":1080,"v":"7b2a7cf8"},{"id":"404d7456ff","title":"邮件 #25 · 门店所有权转移 ｜ Email #25 · Location Ownership Transfer","w":1920,"h":1080,"v":"0dbcf283"},{"id":"1cdfb1ee28","title":"#24 员工邀请（移动端） ｜ Staff Invitation (Mobile)","w":390,"h":1300,"v":"da02b290"},{"id":"ff719af070","title":"#25 移除员工权限（移动端） ｜ Access Removed (Mobile)","w":390,"h":1300,"v":"af756aeb"},{"id":"d0ca0d2f44","title":"#25 所有权转移（移动端） ｜ Ownership Transfer (Mobile)","w":390,"h":1300,"v":"1542c53c"}]}],all=groups.flatMap(g=>g.items),$=id=>document.getElementById(id);
+const main=document.querySelector('main'),viewer=$('viewer'),full=$('full'),picker=$('group');
+const title=t=>t.split(' ｜ ').pop(), url=(item,dir)=>dir+'/'+item.id+'.webp?v='+item.v;
+let current,visible=all;
+function el(tag,parent,text){const node=document.createElement(tag);if(text)node.textContent=text;parent.append(node);return node}
+groups.forEach((g,i)=>{
+  picker.add(new Option(title(g.title),String(i)));
+  const section=el('section',main),h=el('h2',section,title(g.title));el('small',h,g.items.length);
+  const grid=el('div',section);grid.className='grid';
+  g.items.forEach(item=>{
+    const a=el('a',grid);a.className='card';a.href='#'+item.id;a.title=item.title;
+    const frame=el('div',a);frame.className='thumb';const image=el('img',frame);image.alt='';image.loading='lazy';image.src=url(item,'thumbs');
+    const caption=el('div',a);caption.className='caption';el('small',caption,String(all.indexOf(item)+1).padStart(2,'0'));el('span',caption,title(item.title));
+  })
+});
+function filter(){
+  document.querySelectorAll('section').forEach((s,i)=>s.hidden=picker.value!==''&&String(i)!==picker.value);
+  visible=picker.value===''?all:groups[Number(picker.value)].items;
+  $('count').textContent=visible.length+(visible.length===1?' screen':' screens');
+}
+picker.onchange=()=>{filter();window.scrollTo(0,0)};filter();
+function fit(big){
+  full.classList.toggle('big',big);$('zoom').textContent=big?'Fit':'100%';
+  if(current)full.style.width=(big?current.w:Math.min(current.w, $('stage').clientWidth-parseFloat(getComputedStyle($('stage')).paddingLeft)*2, ($('stage').clientHeight-parseFloat(getComputedStyle($('stage')).paddingTop)*2)*current.w/current.h))+'px';
+  $('stage').scrollTo(0,0);
+}
+function openScreen(){
+  const item=all.find(it=>it.id===location.hash.slice(1));
+  if(!item){if(viewer.open)viewer.close();return}
+  if(!visible.includes(item)){picker.value='';filter()}
+  current=item;
+  $('name').textContent=title(item.title);$('page').textContent=(visible.indexOf(item)+1)+' / '+visible.length;
+  full.alt=title(item.title);full.style.width=item.w+'px';full.style.height='auto';full.style.objectFit='contain';
+  full.src=$('source').href=url(item,'boards');
+  if(!viewer.open)viewer.showModal();fit(false);
+}
+function step(n){const i=(visible.indexOf(current)+n+visible.length)%visible.length;history.replaceState(null,'','#'+visible[i].id);openScreen()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('zoom').onclick=full.onclick=()=>fit(!full.classList.contains('big'));
+$('close').onclick=()=>viewer.close();viewer.onclose=()=>{if(!viewer.open&&location.hash)history.replaceState(null,'',location.pathname+location.search)};
+document.addEventListener('keydown',e=>{if(!viewer.open||full.classList.contains('big'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+window.addEventListener('resize',()=>{if(viewer.open)fit(false)});window.addEventListener('hashchange',openScreen);openScreen();
+</script></body></html>
