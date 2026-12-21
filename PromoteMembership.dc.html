@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<body>
+<x-dc>
+<helmet><style>
+.py-main{box-sizing:border-box;width:100%;padding:var(--spacing-8) var(--spacing-7) calc(var(--spacing)*20)}
+.py-stack{margin:auto;width:100%;max-width:1200px;display:flex;flex-direction:column;gap:var(--spacing-5)}
+.py-stack h2,.py-stack p{margin:0}
+.py-stack h2{font-weight:600;letter-spacing:-.012em}
+.py-stack p{color:var(--muted-foreground)}
+.py-page{margin-bottom:var(--spacing-2)}
+.py-card{padding:var(--spacing-6) var(--spacing-7);background:var(--card);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);box-sizing:border-box}
+.py-top,.py-actions,.py-status,.py-inline{display:flex;align-items:center;flex-wrap:wrap;gap:var(--spacing-3)}
+.py-top{justify-content:space-between;gap:var(--spacing-5)}
+.py-stack .py-name{font-weight:700;letter-spacing:-.02em}
+.py-top p{margin-top:var(--spacing-2)}
+.py-copy{flex:1 1 360px;min-width:0}
+.py-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-5)}
+.py-metric{display:flex;flex-direction:column;gap:var(--spacing-1)}
+.py-metric .text-label{color:var(--muted-foreground);font-weight:500}
+.py-metric b{color:var(--foreground);font-family:var(--font-num);font-weight:600;letter-spacing:-.01em}
+.py-metric div{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--spacing-2)}
+.py-metric div .text-sm{color:var(--muted-foreground)}
+.py-list{overflow:auto;margin-top:var(--spacing-5)}
+.py-list table{width:100%;border-collapse:collapse;min-width:820px}
+.py-list th,.py-list td{padding:calc(var(--spacing)*3.5) var(--spacing-3);vertical-align:middle;text-align:left;font-weight:500}
+.py-list th{border-top:1px solid var(--divider);letter-spacing:.06em;text-transform:uppercase;color:var(--muted-foreground)}
+.py-list td{border-top:1px solid var(--divider)}
+.py-list tr:last-child td{padding-bottom:0}
+.py-list tr>*:first-child{padding-left:0;width:29%}
+.py-list tr>*:last-child{text-align:right;padding-right:0}
+.py-list .py-row-action{display:flex;justify-content:flex-end}
+.py-list tr>*:nth-child(2){width:18%}
+.py-list tr>*:nth-child(3){width:21%}
+.py-list tr>*:nth-child(4){width:19%}
+.py-list .text-xs{display:block;margin-top:calc(var(--spacing)*.5);font-weight:400;color:var(--muted-foreground)}
+.py-list .py-plan{display:flex;align-items:center;min-height:24px}
+.py-list .py-plan .text-xs{font-weight:500;margin:0}
+.py-premium-title{display:inline-flex;align-items:center;gap:var(--spacing-1);color:var(--brand-ink);font-weight:600}
+.py-premium-title img{height:16px;width:16px}
+.py-list .py-note-warn{color:var(--destructive)}
+.py-list .py-note-trial{color:var(--warning)}
+.py-stack .py-desc{margin-top:var(--spacing-1)}
+.py-upsell{position:relative;isolation:isolate;background:linear-gradient(105deg,var(--brand-muted),var(--card) 78%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 19%,transparent),var(--shadow-sm)}
+.py-upsell .py-status{gap:var(--spacing-3)}
+.py-upsell .py-status .text-md{font-weight:600}
+.py-upsell .py-copy{max-width:640px}
+.py-alert{display:flex;align-items:center;flex-wrap:wrap;gap:var(--spacing-3);padding:calc(var(--spacing)*3.5) var(--spacing-4);border:1px solid var(--destructive-border);background:var(--destructive-muted);border-radius:var(--radius-lg)}
+.py-alert .py-icon{align-self:flex-start;margin-top:calc(var(--spacing)*.5);color:var(--destructive)}
+.py-alert b{font-weight:600}
+.py-alert p{margin-top:calc(var(--spacing)*.5)}
+.py-stack .py-tight{font-weight:500}
+@container page (width < 60rem){
+  .py-main{padding:var(--spacing-6) var(--spacing-4)}
+  .py-card{padding:var(--spacing-5)}
+  .py-kpis{grid-template-columns:1fr}
+  .py-metric{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--spacing-2)}
+  .py-metric div{justify-content:flex-end}
+  .py-perks li{flex-wrap:wrap}
+  .py-perks li>span:last-child{margin-left:auto}
+}
+ .py-store{color:var(--foreground);font-weight:600}
+.py-store:is(:hover,:focus-visible){color:var(--brand-hover)}
+.py-upsell .py-copy p{text-wrap:pretty}
+@container page (width < 71rem){
+  .py-list table,.py-list tbody{display:block;min-width:0}
+  .py-list thead{display:none}
+  .py-list tbody tr{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:var(--spacing-2);padding:var(--spacing-4) 0;border-top:1px solid var(--divider)}
+  .py-list tbody tr td:nth-child(n){width:auto;padding:0;border:none}
+  .py-list tbody tr td:nth-child(2){grid-column:1;grid-row:2;color:var(--muted-foreground);font-size:var(--text-xs)}
+  .py-list tbody tr td:nth-child(3){grid-column:1;grid-row:3}
+  .py-list tbody tr td:nth-child(4){grid-column:2;grid-row:2 / span 2;text-align:right}
+  .py-list tbody tr td:nth-child(5){grid-column:2;grid-row:1;align-self:start}
+  .py-list .py-plan{justify-content:flex-end}
+}
+@container page (width < 48rem){
+  .py-perks li>span:nth-child(2){display:none!important}
+  .py-perks li>span:last-child:not(:empty){justify-content:flex-end;width:100%}
+  .py-perks li>span:last-child:empty{display:none!important}
+  .py-metric div .text-sm{font-size:var(--text-xs)}
+  .py-upsell .py-actions{width:100%}
+  .py-upsell .py-actions>*{flex:1}
+}
+</style></helmet>
+<main class="py-main">
+<div class="py-stack">
+<div class="py-page"><dc-import name="PageHeader" title="Promote your business" description="{{desc}}" action="{{action}}" action-label="Manage Billing" action-variant="outline" action-href="{{accountHref}}" hint-size="100%,64px"></dc-import></div>
+<sc-if value="{{all}}">
+<section class="py-card py-kpis" aria-label="Membership summary">
+  <sc-for list="{{kpis}}" as="k"><div class="py-metric"><span class="text-label">{{k.title}}</span><div><b class="text-title-lg">{{k.n}}</b><span class="text-sm">{{k.note}}</span></div></div></sc-for>
+</section>
+<section class="py-card">
+  <h2 class="text-lg">Membership by location</h2>
+  <p class="text-sm py-desc">View or upgrade the plan for each verified location.</p>
+  <div class="py-list">
+  <table aria-label="Membership by location">
+    <thead><tr class="text-2xs"><th scope="col">Location</th><th scope="col">Category</th><th scope="col">Verification</th><th scope="col">Plan</th><th scope="col" aria-label="Action"></th></tr></thead>
+    <tbody>
+    <sc-for list="{{rows}}" as="r">
+    <tr class="text-sm">
+      <td><a class="py-store" href="{{r.href}}">{{r.name}}</a><span class="text-xs">{{r.city}}</span></td>
+      <td>{{r.type}}</td>
+      <td><dc-import name="Badge" variant="{{r.verifiedTone}}" label="{{r.verification}}" hint-size="96px,24px"></dc-import></td>
+      <td><div class="py-plan">
+      <sc-if value="{{r.premium}}"><span class="py-premium-title text-label"><img src="assets/4e58e9eea4325c1b6caa170a5ccbac4d.svg" alt="">Premium</span></sc-if>
+      <sc-if value="{{r.otherPlan}}"><dc-import name="Badge" variant="{{r.tone}}" label="{{r.plan}}" hint-size="52px,24px"></dc-import></sc-if>
+      <sc-if value="{{r.locked}}">—</sc-if>
+      </div>
+      <sc-if value="{{r.note}}"><span class="{{r.noteClass}}">{{r.note}}</span></sc-if></td>
+      <td><div class="py-row-action"><dc-import name="Button" size="sm" variant="link" tone="{{r.actionTone}}" label="{{r.label}}" trailing-icon="chevron-right" href="{{r.href}}" hint-size="124px,24px"></dc-import></div></td>
+    </tr>
+    </sc-for>
+    </tbody>
+  </table>
+  </div>
+</section>
+</sc-if>
+<sc-if value="{{member}}">
+<sc-if value="{{pastdue}}">
+<div role="alert" class="py-alert text-sm">
+<span class="py-icon"><dc-import name="Icon" icon="info" size="18" hint-size="18px,18px"></dc-import></span>
+<div class="py-copy"><b>We couldn’t charge your Visa •••• {{last4}} for Plus.</b>
+<p>We’ll retry daily. Update your payment method by Sep 27, 2026 to keep Plus.</p></div>
+<dc-import name="Button" variant="outline" size="sm" label="Update Card" href="{{cardHref}}" hint-size="105px,32px"></dc-import>
+</div>
+</sc-if>
+<section class="py-card py-top">
+  <div class="py-copy">
+  <div class="py-status"><h2 class="text-xl py-name">{{planName}}</h2><dc-import name="Badge" label="{{pill}}" variant="{{pillTone}}" hint-size="96px,24px"></dc-import></div>
+  <p class="text-sm">{{line}}</p>
+  </div>
+  <div class="py-actions">
+  <sc-if value="{{compareHere}}"><dc-import name="Button" variant="outline" size="lg" label="Compare Plans" href="{{compareHref}}" hint-size="152px,42px"></dc-import></sc-if>
+  <dc-import name="Button" variant="{{manageStyle}}" size="lg" label="Manage Billing" href="{{billHref}}" hint-size="142px,42px"></dc-import>
+  </div>
+</section>
+<sc-if value="{{upgrade}}">
+<section class="py-card py-top py-upsell">
+<div class="py-copy">
+  <div class="py-status">
+  <dc-import name="Badge" variant="plus" label="Premium" hint-size="105px,28px"></dc-import>
+  <span class="text-md">$199/month + tax</span>
+  </div>
+  <p class="text-sm">{{upgradeNote}}</p>
+</div>
+<div class="py-actions">
+  <dc-import name="Button" variant="outline" size="lg" label="Compare Plans" href="{{compareHref}}" hint-size="152px,42px"></dc-import>
+  <dc-import name="Button" variant="default" size="lg" label="Upgrade to Premium" href="{{upgradeHref}}" hint-size="190px,42px"></dc-import>
+</div>
+</section>
+</sc-if>
+<section class="py-card py-perks">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-4)">
+<div style="display: flex; flex-direction: column; gap: var(--spacing-1); min-width: 0">
+<h2 class="text-lg" style="margin: 0; font-weight: 600">Your {{planName}} benefits</h2>
+<p class="text-sm" style="margin: 0; color: var(--muted-foreground)">{{M.sub}}</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--spacing-2); flex: none">
+<span class="text-sm" style="font-variant-numeric: tabular-nums; font-weight: 500; color: var(--muted-foreground); white-space: nowrap">{{M.progCount}}</span>
+<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{M.pctNum}}" aria-label="Benefits ready" style="width: 160px; height: 6px; overflow: hidden; border-radius: var(--radius-full); background: var(--muted)"><div style="width: {{M.pct}}; height: 100%; border-radius: var(--radius-full); background: var(--brand)"></div></div>
+</div>
+</div>
+<ul style="display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none">
+<sc-for list="{{benefits}}" as="b" hint-placeholder-count="16">
+<sc-if value="{{b.head}}" hint-placeholder-val="{{ false }}">
+<li class="text-xs" style="padding: var(--spacing-6) 0 var(--spacing-2); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--subtle-foreground)">{{b.t}}</li>
+</sc-if>
+<sc-if value="{{b.item}}" hint-placeholder-val="{{ true }}">
+<li style="display: flex; align-items: center; gap: var(--spacing-4); min-height: 44px; padding: calc(var(--spacing) * 3.5) 0; border-top: 1px solid var(--divider)">
+<sc-if value="{{b.s.ok}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Ready" style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; border-radius: var(--radius-full); background: var(--brand); color: var(--brand-foreground)"><dc-import name="Icon" icon="check" size="12" stroke-width="{{ 2.4 }}" hint-size="12px,12px"></dc-import></span></sc-if>
+<sc-if value="{{b.s.todo}}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="To do" style="box-sizing: border-box; flex: none; width: 20px; height: 20px; border: 1.5px solid var(--input); border-radius: var(--radius-full)"></span></sc-if>
+<span style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; color: var(--muted-foreground)"><dc-import name="Icon" icon="{{b.icon}}" size="20" hint-size="20px,20px"></dc-import></span>
+<span style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: 1; min-width: 0"><b class="text-sm" style="font-weight: 600">{{b.t}}</b><span class="text-label" style="color: var(--muted-foreground)">{{b.d}}</span></span>
+<span style="display: flex; align-items: center; gap: var(--spacing-3); flex: none">
+<sc-if value="{{b.a.cta}}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="link" size="sm" label="{{b.cta}}" trailing-icon="arrow-right" href="{{b.href}}" hint-size="150px,20px"></dc-import></sc-if>
+<sc-if value="{{b.a.edit}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="link" size="sm" label="Edit" trailing-icon="arrow-right" href="{{b.href}}" hint-size="60px,20px"></dc-import></sc-if>
+<sc-if value="{{b.a.link}}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="link" size="sm" label="View Report" trailing-icon="arrow-right" href="console-insights-proto.dc.html" hint-size="120px,20px"></dc-import></sc-if>
+</span>
+</li>
+</sc-if>
+</sc-for>
+</ul>
+</section>
+</sc-if>
+<sc-if value="{{started}}"><div style="position:fixed;left:50%;bottom:var(--spacing-6);transform:translateX(-50%)"><dc-import name="Toast" variant="dark" message="{{toast}}" hint-size="320px,40px"></dc-import></div></sc-if>
+</div></main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals(){
+    const P=window.Promote, l=P.loc;
+    const all=P.view==='all';
+    const s=l.status, premium=s==='premium', trial=s==='trial', pastdue=s==='pastdue';
+    const upgrade=P.premiumEligible(l) && !premium;
+    const planName=premium?'Premium':'Plus';
+    const status=r=>r.status==='pending'?'Pending verification':r.status==='rejected'?'Verification needed':'Verified';
+    const statusTone=r=>r.status==='pending'?'pending':r.status==='rejected'?'rejected':'active';
+    const rows=P.locations.map(r=>{
+      const verified=P.isVerified(r), basic=r.status==='basic', pro=r.status==='premium', due=r.status==='pastdue';
+      const canUpgrade=P.premiumEligible(r) && !pro;
+      const label=!verified?'View Status':basic?'Promote Now':canUpgrade?'Upgrade':'View Plan';
+      const note=r.end?'Ends '+r.next.replace(', 2026',''):due?'Payment grace period':r.status==='trial'?'Free trial · '+(r.prev===P.today?7:5)+' days left':'';
+      return {...r,verification:status(r),verifiedTone:statusTone(r),locked:!verified,otherPlan:verified&&!pro,premium:pro,
+        tone:basic?'neutral':'tag',plan:basic?'Basic':'Plus',note,noteClass:'text-xs '+(due?'py-note-warn':r.status==='trial'?'py-note-trial':''),
+        href:P.url('plan',r.id),label,actionTone:canUpgrade||basic?'default':'muted'};
+    });
+    const plusCount=rows.filter(r=>['plus','pastdue','canceled'].includes(r.status)).length;
+    const premiumCount=rows.filter(r=>r.premium).length;
+    const kpis=[
+      {title:'Locations with a paid membership',n:plusCount+premiumCount,note:'of '+rows.length},
+      {title:'Paid Plus locations',n:plusCount,note:'$49/month + tax each'},
+      {title:'Premium locations',n:premiumCount,note:'$199/month + tax each'}
+    ];
+    const base={all,member:!all,rows,kpis,action:all?'button':'none',accountHref:P.url('account'),
+      desc:all?'All locations · View and manage each location’s membership and monthly billing.':l.name+(l.name.endsWith(l.city.split(',')[0])?', '+l.city.slice(-2):' · '+l.city)};
+    if(all) return base;
+    const pill=l.end?(trial?'Trial canceled':'Ends '+l.next):pastdue?'Payment failed':trial?'Free trial · '+(l.prev===P.today?7:5)+' days left':'Active';
+    const line=l.end?planName+' stays active through '+l.next+'. You won’t be charged again.':
+      pastdue?'$49/month + tax · Payment due':trial?'Free until '+l.next+', then $49/month + tax.':
+      (premium?'$199':'$49')+'/month + tax · Renews '+l.next;
+    const upgradeNote={
+      plus:'Premium starts today. We’ll refund your full Plus payment to the original card.',
+      canceled:'Start a new monthly Premium subscription today. We’ll refund your current Plus payment in full.',
+      trial:l.end?'Premium starts when your payment succeeds. Your remaining Plus trial ends.':'When your payment succeeds, your Plus trial ends and we’ll cancel the scheduled Plus charge.',
+      pastdue:'Once Premium is active, we’ll stop retrying the Plus payment and void the unpaid Plus invoice.'
+    }[s];
+    const edit = 'console-listing-info-starter.dc.html';
+    const PERKS = [
+      { k: 'desc', icon: 'file-text', t: 'Business description', d: 'Tell drivers which repairs you offer and when your shop is open.', cta: 'Add Description', done: 'Added · shown on your detail page' },
+      { k: 'phone', icon: 'phone', t: 'Additional phone numbers', d: 'Add a secondary phone and a night phone so drivers can reach you around the clock.', cta: 'Add Phone Numbers', done: 'Secondary and Night phone added' },
+      { k: 'email', icon: 'mail', t: 'Business email', d: 'Give drivers and dispatchers an email to contact you.', cta: 'Add Email', done: 'maria@sierrapass.com' },
+      { k: 'lang', icon: 'message-circle', t: 'Languages spoken', d: 'Let drivers know which languages your staff speak.', cta: 'Add Languages', done: 'English, Spanish' },
+      { k: 'pay', icon: 'credit-card', t: 'Payment methods accepted', d: 'Show the cards and fuel cards you take, like Comdata, EFS and WEX.', cta: 'Add Payment Methods', done: '5 payment methods added' },
+      { k: 'badge', icon: 'shield-check', t: 'Verified badge', d: 'A verified badge shows on your listing and map pin.', auto: true },
+      { k: 'layer', icon: 'layers', t: 'Pin on top of Basic pins', d: 'Your pin isn’t hidden under other stops on the map.', auto: true },
+      { k: 'search', icon: 'search', t: 'Higher in search results', d: 'You show up above Basic listings when drivers search.', auto: true },
+      { k: 'alsolike', icon: 'star', t: 'Suggested on nearby stops', d: 'You’re shown first under “Truckers also like” on other stops’ pages.', auto: true },
+      { k: 'report', icon: 'chart-column', t: 'Performance report', d: 'See how drivers find, view and contact you.', auto: true, link: true },
+      { k: 'banner', icon: 'megaphone', t: 'Promo banner with a button', d: 'Show an offer with a button on your search result, pin card and detail page.', cta: 'Set Up Banner', done: '“Fast, reliable truck repair” · Call button', href: 'console-listing-photos.dc.html' },
+      { k: 'video', icon: 'video', t: 'Store video', d: 'Add a short video so drivers can see your stop before they pull in. One video per location.', cta: 'Add Video', done: 'Video live on your listing', href: 'console-listing-photos.dc.html' },
+      { k: 'radius', icon: 'map-pin', t: 'Reach drivers 50% farther away', d: 'Drivers farther from your stop can find you in search.', auto: true },
+      { k: 'market', icon: 'eye', t: 'Local market insights', d: 'See how you compare with stops nearby.', auto: true },
+    ];
+    PERKS.splice(5,0,{k:'web',icon:'globe',t:'Website',d:'Direct drivers to your website.',cta:'Add Website',done:'sierrapass.com'});
+    if(premium){
+      const byKey=key=>PERKS.find(b=>b.k===key);
+      Object.assign(byKey('layer'),{t:'Highest map pin priority',d:'Your pin appears above both Plus and Basic pins.'});
+      Object.assign(byKey('search'),{t:'Highest search priority',d:'Your listing has the highest ranking weight in nearby searches.'});
+      PERKS.unshift({k:'ads',icon:'eye-off',t:'Competitor ads hidden',d:'Drivers won’t see competitor ads on your listing.',auto:true});
+    }
+    const visible=PERKS.filter(b=>l.type==='Truck repair'||['web','video','report','market'].includes(b.k));
+    const missing={lodi:['desc','banner'],reno:['phone','video'],fresno:['video']}[l.id] || [];
+    const need=visible.filter(b=>missing.includes(b.k)),done=visible.filter(b=>!missing.includes(b.k));
+    const benefits=[];
+    for(const [label,items,ok] of [['To do · '+need.length,need,false],['Ready',done,true]]){
+      if(!items.length) continue;
+      benefits.push({head:true,t:label});
+      items.forEach(b=>benefits.push({item:true,t:b.t,d:ok && b.done?b.done:b.d,icon:b.icon,
+        s:{ok,todo:!ok},a:{cta:!ok,edit:ok&&!b.auto,link:ok&&b.link},cta:b.cta,href:b.href||edit}));
+    }
+    const pctNum=Math.round(100*done.length/visible.length);
+    return {...base,pastdue,planName,upgrade,upgradeNote,pill,line,last4:P.card.last4,
+      pillTone:l.end?'neutral':pastdue?'rejected':trial?'pending':'active',
+      compareHere:!upgrade,manageStyle:premium?'default':'outline',cardHref:P.url('billing',l.id,'card'),
+      compareHref:P.url('compare'),billHref:P.url('billing'),upgradeHref:P.url('checkout'),benefits,
+      started:P.mode==='started',toast:trial?'Your free trial has started.':'Your location is now on Plus.',
+      M:{sub:need.length?need.length+' to set up':'All set',pctNum,pct:pctNum+'%',progCount:done.length+' / '+visible.length+' ready'}};
+  }
+}
+</script></body></html>

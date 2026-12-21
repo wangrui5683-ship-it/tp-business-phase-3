@@ -9,6 +9,7 @@
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <link rel="stylesheet" href="ds/tpb/tokens.css">
+<script src="p3-portal.js"></script>
 </head>
 <body>
 <x-dc>
@@ -286,7 +287,7 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 
 <main class="lp-main" style="box-sizing: border-box; width: 100%; max-width: 1660px; margin: 0 auto; padding: var(--spacing-8) var(--spacing-7) var(--spacing-7)">
 <div style="padding-bottom: var(--spacing-5); margin-bottom: var(--spacing-6); border-bottom: 1px solid var(--border)">
-<dc-import name="PageHeader" title="2150 E Kettleman Ln, Lodi, CA 95240" title-link="Edit" title-href="console-listing-location.dc.html" description="This is what drivers see on your Trucker Path listing." action="button" action-label="Save" on-action="{{save}}" hint-size="100%,64px"></dc-import>
+<dc-import name="PageHeader" title="{{listingAddress}}" title-link="Edit" title-href="{{editAddressHref}}" description="This is what drivers see on your Trucker Path listing." action="button" action-label="Save" on-action="{{save}}" hint-size="100%,64px"></dc-import>
 </div>
 
 
@@ -300,8 +301,8 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <div class="lp-frame">
 <div class="lp-cap" aria-hidden="true"><span></span></div>
 <nav aria-label="Listing sections" class="lp-nav" style="align-self: start; position: sticky; top: calc(56px + var(--spacing-4))">
-<div class="lp-vtabs"><dc-import name="Tabs" variant="vertical" done="0,4" solid="{{ true }}" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" icons="tp-store, tp-listing, tp-time, tp-image, tp-parking" hrefs="console-listing-info.dc.html, console-listing-location.dc.html, console-listing-hours.dc.html, console-listing-photos.dc.html, console-listing-parking.dc.html" active="{{ 1 }}" hint-size="200px,208px"></dc-import></div>
-<div class="lp-htabs" style="display: none"><dc-import name="Tabs" variant="underline" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" icons="tp-store, tp-listing, tp-time, tp-image, tp-parking" hrefs="console-listing-info.dc.html, console-listing-location.dc.html, console-listing-hours.dc.html, console-listing-photos.dc.html, console-listing-parking.dc.html" active="{{ 1 }}" hint-size="100%,40px"></dc-import></div>
+<div class="lp-vtabs"><dc-import name="Tabs" variant="vertical" done="0,4" solid="{{ true }}" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" icons="tp-store, tp-listing, tp-time, tp-image, tp-parking" hrefs="{{listingHrefs}}" active="{{ 1 }}" hint-size="200px,208px"></dc-import></div>
+<div class="lp-htabs" style="display: none"><dc-import name="Tabs" variant="underline" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" icons="tp-store, tp-listing, tp-time, tp-image, tp-parking" hrefs="{{listingHrefs}}" active="{{ 1 }}" hint-size="100%,40px"></dc-import></div>
 </nav>
 
 <div class="lp-form" style="display: flex; flex-direction: column; margin-left: calc(var(--spacing) * 10); overflow: hidden; border-radius: var(--radius-lg) 0 0 var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm)">
@@ -313,7 +314,7 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <div style="display: flex; flex-direction: column; gap: var(--spacing-1); margin-bottom: calc(var(--spacing) * 3.5)"><h2 class="text-base" style="margin: 0; font-weight: 600">Address</h2></div>
 <div style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 3.5)">
 
-<dc-import name="Input" size="lg" label="Street address" value="2150 E Kettleman Ln, Lodi, CA 95240" state="disabled" trailing-icon="lock" tip="{{addrTip}}" placeholder="" type="text" required="{{ false }}" hint-size="100%,58px"></dc-import>
+<dc-import name="Input" size="lg" label="Street address" value="{{listingAddress}}" state="disabled" trailing-icon="lock" tip="{{addrTip}}" placeholder="" type="text" required="{{ false }}" hint-size="100%,58px"></dc-import>
 <div class="lp-cols-2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--spacing) * 3.5)">
 <dc-import name="Input" size="lg" label="Highway" value="" on-change="{{setHwy}}" on-focus="{{foHwy}}" on-blur="{{bl}}" max-length="{{ 20 }}" placeholder="e.g. CA-99…" type="text" required="{{ false }}" hint-size="100%,58px"></dc-import>
 <dc-import name="Input" size="lg" label="Exit" value="" on-change="{{setExit}}" on-focus="{{foHwy}}" on-blur="{{bl}}" max-length="{{ 10 }}" placeholder="e.g. 267…" type="text" required="{{ false }}" hint-size="100%,58px"></dc-import>
@@ -368,6 +369,8 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <script type="text/x-dc" data-dc-script data-props='{"plan":{"editor":"enum","options":["free","starter","pastdue"],"default":"free"},"$preview":{"width":1440,"height":1660}}'>
 class Component extends DCLogic {
   renderVals() {
+    const portal = window.tpPortal;
+    const listingAddress = portal?.address || '2150 E Kettleman Ln, Lodi, CA 95240';
 
 
 
@@ -397,10 +400,12 @@ class Component extends DCLogic {
     const pins = ['entry', 'exit'].filter((k) => marks[k] && placing !== k && !(same && k === 'exit')).map((k) => ({ icon: ICON[k], label: k === 'entry' ? 'Truck entrance' : 'Truck exit', x: pct(marks[k].x), y: pct(marks[k].y) }));
     const store = marks.store ? { x: pct(marks.store.x), y: pct(marks.store.y) } : { x: '44.375%', y: '67.5%' };
 
-    const pv = { address: st.addr ?? '2150 E Kettleman Ln, Lodi, CA 95240', highway: st.hwy ?? '', exitNo: st.exit ?? '' };
+    const pv = { address: st.addr ?? listingAddress, highway: st.hwy ?? '', exitNo: st.exit ?? '' };
     return {
+      listingHrefs: portal?.listingTabs || 'console-listing-info.dc.html, console-listing-location.dc.html, console-listing-hours.dc.html, console-listing-photos.dc.html, console-listing-parking.dc.html',
+      listingAddress, editAddressHref: portal?.link('console-listing-location.dc.html') || 'console-listing-location.dc.html',
 
-      planCls: 'lp-free', pastdue: (this.props.plan ?? 'free') === 'pastdue', navCls: 'lp-segnav', segHrefs: (this.props.plan ?? 'free') === 'starter' ? 'console-listing-info-starter.dc.html, console-listing-location-starter.dc.html, console-listing-hours-starter.dc.html, console-listing-photos.dc.html, console-listing-parking-starter.dc.html' : 'console-listing-info.dc.html, console-listing-location.dc.html, console-listing-hours.dc.html, console-listing-photos-free.dc.html, console-listing-parking.dc.html',
+      planCls: 'lp-free', pastdue: (this.props.plan ?? 'free') === 'pastdue', navCls: 'lp-segnav', segHrefs: portal?.active ? portal.listingTabs : (this.props.plan ?? 'free') === 'starter' ? 'console-listing-info-starter.dc.html, console-listing-location-starter.dc.html, console-listing-hours-starter.dc.html, console-listing-photos.dc.html, console-listing-parking-starter.dc.html' : 'console-listing-info.dc.html, console-listing-location.dc.html, console-listing-hours.dc.html, console-listing-photos-free.dc.html, console-listing-parking.dc.html',
 
       hl: st.hl || '', bl: () => this.setState({ hl: '' }),
       foAddr: () => this.setState({ hl: 'address', focus: 'address#' + ((st.n || 0) + 1), n: (st.n || 0) + 1 }),

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Membership billing</title>
+<script src="_runtime/react.js"></script>
+<script src="_runtime/react-dom.js"></script>
+<script src="_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/tpb/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+
+.pb-main{box-sizing:border-box;width:100%;padding:var(--spacing-8) var(--spacing-7) var(--spacing-20);font-family:var(--font-sans);color:var(--foreground);container:billing / inline-size}
+.pb-body{display:flex;flex-direction:column;gap:var(--spacing-5);width:100%;max-width:1200px;margin:0 auto}
+.pb-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--spacing-5)}
+.pb-card{box-sizing:border-box;padding:var(--spacing-6) var(--spacing-7);border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--shadow-sm);min-width:0}
+.pb-cap{margin:0;font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--subtle-foreground)}
+.pb-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-5)}
+.pb-stack{display:flex;flex-direction:column;min-width:0;gap:var(--spacing-1)}
+.pb-stack strong{font-weight:500}
+.pb-row{display:flex;align-items:center;gap:var(--spacing-3)}
+.pb-start{align-items:flex-start}
+.pb-muted{color:var(--muted-foreground)}
+.pb-copy{margin:var(--spacing-1) 0 var(--spacing-4);color:var(--muted-foreground)}
+.pb-small{display:block;font-size:var(--text-xs);line-height:var(--text-xs--line-height);font-weight:400;color:var(--muted-foreground);margin-top:var(--spacing-0\.5)}
+.pb-notice{display:flex;align-items:center;gap:var(--spacing-3);box-sizing:border-box;padding:calc(var(--spacing) * 3.5) var(--spacing-4);border-radius:var(--radius-lg);border:1px solid var(--destructive-border);background:var(--destructive-muted)}
+.pb-visa{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:30px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--background);font-weight:800;letter-spacing:.04em;color:var(--info)}
+.pb-scroll{overflow-x:auto}
+.pb-tbl{width:100%;border-collapse:collapse}
+.pb-tbl th,.pb-tbl td{padding:calc(var(--spacing) * 3.5) var(--spacing-2);text-align:left;vertical-align:middle}
+.pb-tbl th{font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-foreground);border-top:1px solid var(--divider);border-bottom:1px solid var(--divider);white-space:nowrap}
+.pb-tbl td{font-weight:500}
+.pb-tbl th:first-child,.pb-tbl td:first-child{padding-left:0}
+.pb-tbl th:last-child,.pb-tbl td:last-child{padding-right:0}
+.pb-tbl tbody tr+tr{border-top:1px solid var(--divider)}
+.pb-tbl .pb-right{text-align:right}
+.pb-tbl .pb-cash{text-align:right;font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.pb-link{display:inline-flex;align-items:center;gap:var(--spacing-1);padding:0;border:0;background:transparent;font-family:var(--font-sans);font-weight:500;color:var(--brand);cursor:pointer;text-decoration:none;white-space:nowrap}
+.pb-link:hover{color:var(--brand-hover)}
+.pb-danger,.pb-danger:hover{color:var(--destructive)}
+.pb-danger:hover{text-decoration:underline}
+.pb-empty{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-1);padding:var(--spacing-8) var(--spacing-5);border:1px dashed var(--border);border-radius:var(--radius-lg);text-align:center}
+.pb-manage{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-4);box-sizing:border-box;padding:var(--spacing-5) var(--spacing-7);border:1px solid var(--border);border-radius:var(--radius-xl)}
+body:has(.pb-overlay){overflow:hidden}
+.pb-overlay{position:fixed;z-index:50;inset:0;display:flex;justify-content:center;box-sizing:border-box;padding:var(--spacing-8) var(--spacing-5);overflow-y:auto;overscroll-behavior:contain;background:var(--overlay)}
+.pb-dialog{display:flex;flex-direction:column;gap:var(--spacing-5);box-sizing:border-box;width:520px;max-width:100%;margin:auto;padding:var(--spacing-6);border-radius:var(--radius-2xl);background:var(--background);box-shadow:var(--shadow-2xl);font-family:var(--font-sans);color:var(--foreground)}
+.pb-actions{display:flex;justify-content:flex-end;align-items:center;gap:var(--spacing-2);flex-wrap:wrap}
+.pb-confirm{display:inline-flex;align-items:center;height:36px;padding:0 var(--spacing-4);border:1px solid var(--destructive);border-radius:var(--radius-md);background:var(--background);font-family:var(--font-sans);font-weight:500;color:var(--destructive);cursor:pointer}
+.pb-confirm:hover{background:var(--destructive-muted)}
+.pb-lines{margin:0;display:grid;gap:var(--spacing-3);padding:var(--spacing-4);border-radius:var(--radius-lg);background:var(--canvas)}
+.pb-lines>div{display:flex;gap:var(--spacing-4);justify-content:space-between}
+.pb-lines dt{color:var(--muted-foreground)}
+.pb-lines dd{margin:0;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.pb-lines .pb-total{border-top:1px solid var(--divider);padding-top:var(--spacing-3)}
+.pb-total dt,.pb-total dd{font-weight:600;color:var(--foreground)}
+@container billing (max-width:1080px){
+  .pb-one .pb-location{display:none}
+}
+@container billing (max-width:940px){.pb-top{grid-template-columns:minmax(0,1fr)}}
+@container billing (max-width:580px){.pb-kv{grid-template-columns:minmax(0,1fr)}.pb-card,.pb-manage{padding:var(--spacing-4)}.pb-notice{flex-wrap:wrap}}
+@container billing (max-width:700px){
+  .pb-tbl,.pb-tbl tbody,.pb-tbl tr{display:block}
+  .pb-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pb-tbl tr{padding:var(--spacing-3) 0;border-top:1px solid var(--divider)}
+  .pb-tbl td{display:grid;grid-template-columns:minmax(86px,32%) 1fr;column-gap:var(--spacing-2);align-items:center;padding:var(--spacing-1) 0;text-align:right}
+  .pb-tbl td::before{content:attr(data-label);text-align:left;color:var(--muted-foreground);font:var(--text-text-xs)}
+  .pb-tbl td>*{grid-column:2;justify-self:end}
+  .pb-tbl td .pb-small{max-width:none!important}
+  .pb-tbl td:last-child{display:flex;justify-content:flex-end;padding-top:var(--spacing-3)}
+  .pb-tbl td:last-child::before{display:none}
+}
+@media(max-width:480px){.pb-main{padding:var(--spacing-6) var(--spacing-4) var(--spacing-9)}}
+</style>
+</helmet>
+<main class="pb-main">
+<div class="pb-body">
+<div style="margin-bottom:var(--spacing-2)">
+<dc-import name="PageHeader" title="Billing" description="{{description}}" action="{{headerAction}}" action-variant="outline" action-label="All Locations Billing" action-href="{{accountHref}}" hint-size="100%,64px"></dc-import>
+</div>
+<sc-if value="{{alert}}">
+<div role="alert" class="pb-notice text-sm">
+<span style="display:inline-flex;align-self:flex-start;margin-top:1px;color:var(--destructive)"><dc-import name="Icon" icon="info" size="18" hint-size="18px,18px"></dc-import></span>
+<div class="pb-stack" style="gap:2px;flex:1"><b style="font-weight:600">{{alert.title}}</b><span class="pb-muted">{{alert.body}}</span></div>
+<dc-import name="Button" variant="outline" size="sm" label="Update Card" href="{{cardHref}}" hint-size="110px,32px"></dc-import>
+</div>
+</sc-if>
+
+<div class="pb-top">
+<section class="pb-card">
+<h2 class="pb-cap">{{caption}}</h2>
+<div class="pb-stack" style="margin:var(--spacing-4) 0 var(--spacing-6)">
+<h3 class="text-xl" style="margin:0;font-weight:700;letter-spacing:-0.02em">{{heading}}</h3>
+<span class="text-sm pb-muted">{{subheading}}</span>
+</div>
+<div class="pb-kv text-sm">
+<sc-for list="{{summary}}" as="k">
+<div class="pb-stack"><span class="pb-muted">{{k.label}}</span><strong style="color:{{k.color}}">{{k.value}}</strong><sc-if value="{{k.note}}"><span class="text-xs pb-muted">{{k.note}}</span></sc-if></div>
+</sc-for>
+</div>
+</section>
+<section class="pb-card" style="display:flex;flex-direction:column">
+<h2 class="pb-cap" style="margin-bottom:var(--spacing-4)">Payment method</h2>
+<div class="pb-row" style="box-sizing:border-box;padding:var(--spacing-4);border:1px solid var(--border);border-radius:var(--radius-lg)">
+<span class="pb-visa text-2xs">VISA</span>
+<div class="pb-stack text-sm" style="flex:1">
+<strong>{{visa}}</strong>
+<div class="pb-row" style="flex-wrap:wrap;gap:var(--spacing-2)"><span class="pb-muted">Expires {{expiry}}</span><dc-import name="Badge" variant="neutral" label="Default" hint-size="60px,24px"></dc-import></div>
+<sc-if value="{{alert}}"><span style="color:var(--destructive)">Last charge failed</span></sc-if>
+</div>
+<dc-import name="Button" variant="outline" size="sm" label="Update" href="{{cardHref}}" hint-size="76px,32px"></dc-import>
+</div>
+<p class="text-label pb-row pb-muted" style="margin:auto 0 0;padding-top:var(--spacing-5);gap:var(--spacing-2)"><dc-import name="Icon" icon="shield-check" size="16" hint-size="16px,16px"></dc-import>One card pays for all your location memberships.</p>
+</section>
+</div>
+
+<sc-if value="{{account}}">
+<section class="pb-card">
+<h2 class="pb-cap">Subscriptions by location</h2>
+<p class="pb-copy text-sm">Open a location’s billing page to manage its renewal.</p>
+<sc-if value="{{hasRows}}">
+<div class="pb-scroll">
+<table class="pb-tbl" aria-label="Subscriptions by location">
+<thead><tr class="text-2xs"><th scope="col">Location</th><th scope="col">Plan</th><th scope="col">Status</th><th scope="col">Next payment</th><th scope="col" class="pb-right">Amount</th><th scope="col" aria-label="Action"></th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="row">
+<tr class="text-sm">
+<td data-label="Location">{{row.name}}<span class="pb-small">{{row.city}}</span></td>
+<td data-label="Plan">{{row.plan}}</td>
+<td data-label="Status"><dc-import name="Badge" variant="{{row.tone}}" label="{{row.label}}" hint-size="112px,24px"></dc-import></td>
+<td data-label="Next payment" style="color:{{row.color}}">{{row.payment}}<sc-if value="{{row.note}}"><span class="pb-small">{{row.note}}</span></sc-if></td>
+<td data-label="Amount" class="pb-cash">{{row.amount}}</td>
+<td class="pb-right"><a class="pb-link text-sm" href="{{row.href}}" aria-label="{{row.aria}}">View Billing</a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+<sc-if value="{{emptyRows}}"><div class="pb-empty text-sm pb-muted">No active memberships.</div></sc-if>
+</section>
+</sc-if>
+
+<section class="pb-card">
+<h2 class="pb-cap">Invoices</h2>
+<p class="pb-copy text-sm">Payments and refunds are shown on each location’s invoice.</p>
+<sc-if value="{{hasInvoices}}">
+<div class="pb-scroll">
+<table class="pb-tbl {{invoiceScope}}" aria-label="Invoices">
+<thead><tr class="text-2xs"><th scope="col">Date</th><th class="pb-location" scope="col">Location</th><th scope="col">Plan and billing period</th><th class="pb-right" scope="col">Amount</th><th class="pb-right" scope="col">Tax</th><th class="pb-right" scope="col">Total</th><th scope="col">Status</th><th scope="col" class="pb-right">Invoice</th></tr></thead>
+<tbody>
+<sc-for list="{{invoices}}" as="invoice">
+<tr class="text-sm">
+<td data-label="Date" style="white-space:nowrap">{{invoice.date}}</td>
+<td class="pb-location" data-label="Location">{{invoice.name}}</td>
+<td data-label="Plan">{{invoice.plan}}<span class="pb-small">{{invoice.period}}</span></td>
+<td data-label="Amount" class="pb-cash">{{invoice.price}}</td><td data-label="Tax" class="pb-cash">{{invoice.tax}}</td><td data-label="Total" class="pb-cash">{{invoice.total}}</td>
+<td data-label="Status">
+<dc-import name="Badge" variant="{{invoice.tone}}" label="{{invoice.status}}" hint-size="60px,24px"></dc-import>
+<sc-if value="{{invoice.refund}}"><span class="pb-small" style="color:{{invoice.refundColor}}">{{invoice.refund}}</span></sc-if>
+<sc-if value="{{invoice.help}}"><span class="pb-small" style="max-width:180px">{{invoice.help}}</span></sc-if>
+</td>
+<td>
+<div class="pb-actions" style="gap:var(--spacing-3)">
+<button type="button" class="pb-link text-sm" onClick="{{invoice.view}}" aria-label="{{invoice.viewLabel}}">View</button>
+<button type="button" class="pb-link text-sm" onClick="{{invoice.download}}" title="Download" aria-label="{{invoice.downloadLabel}}"><dc-import name="Icon" icon="download" size="16" hint-size="16px,16px"></dc-import>Download</button>
+</div>
+</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+<sc-if value="{{emptyInvoices}}">
+<div class="pb-empty text-sm"><span class="pb-muted"><dc-import name="Icon" icon="file-text" size="24" hint-size="24px,24px"></dc-import></span>
+<b style="font-weight:600;margin-top:var(--spacing-2)">No invoices yet</b><span class="pb-muted">{{emptyNote}}</span>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{manage}}">
+<section class="pb-manage text-sm">
+<div class="pb-stack" style="gap:2px"><b style="font-weight:600">{{manage.title}}</b><span class="pb-muted">{{manage.text}}</span></div>
+<sc-if value="{{manage.resume}}"><button type="button" class="pb-link text-sm" onClick="{{resume}}">{{manage.label}}</button></sc-if>
+<sc-if value="{{manage.cancel}}"><a class="pb-link pb-danger text-sm" href="{{cancelHref}}">{{manage.label}}</a></sc-if>
+</section>
+</sc-if>
+</div>
+</main>
+
+<sc-if value="{{modal}}">
+<div class="pb-overlay" onClick="{{closeBackdrop}}">
+<div role="dialog" aria-modal="true" class="pb-dialog" tabindex="-1" aria-labelledby="pb-title" style="width:{{modal.width}};outline:none">
+<div class="pb-row pb-start">
+<div class="pb-stack" style="flex:1">
+<h2 id="pb-title" class="text-lg" style="margin:0;font-weight:600">{{modal.title}}</h2>
+<p class="pb-muted text-sm" style="margin:0;text-wrap:pretty">{{modal.description}}</p>
+</div>
+<dc-import name="Button" variant="ghost" size="icon-sm" icon="x" label="Close" on-press="{{closeModal}}" hint-size="32px,32px"></dc-import>
+</div>
+
+<sc-if value="{{modal.card}}">
+<div class="pb-stack" style="gap:var(--spacing-4)">
+
+<dc-import name="Input" label="Name on card" type="text" state="readonly" value="Maria Garcia" required="{{false}}" hint-size="100%,62px"></dc-import>
+<dc-import name="Input" label="Card number" type="text" state="readonly" value="{{example.number}}" required="{{false}}" hint-size="100%,62px"></dc-import>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-3)">
+<dc-import name="Input" label="Expiry" type="text" state="readonly" value="{{example.exp}}" required="{{false}}" hint-size="100%,62px"></dc-import>
+<dc-import name="Input" label="CVC" type="text" state="readonly" value="•••" required="{{false}}" hint-size="100%,62px"></dc-import>
+<dc-import name="Input" label="Billing ZIP code" type="text" state="readonly" value="95240" required="{{false}}" hint-size="100%,62px"></dc-import>
+</div>
+</div>
+<sc-if value="{{retryText}}"><p class="text-label pb-row pb-muted pb-start" style="gap:var(--spacing-2);margin:0"><dc-import name="Icon" icon="credit-card" size="16" hint-size="16px,16px"></dc-import>{{retryText}}</p></sc-if>
+<div class="pb-actions">
+<dc-import name="Button" variant="outline" label="Cancel" href="{{closeHref}}" hint-size="80px,36px"></dc-import>
+<dc-import name="Button" label="Save Card" on-press="{{saveCard}}" hint-size="100px,36px"></dc-import>
+</div>
+</sc-if>
+
+<sc-if value="{{modal.cancel}}">
+<div style="box-sizing:border-box;padding:var(--spacing-4) var(--spacing-5);border-radius:var(--radius-lg);background:var(--canvas)">
+<b class="text-sm" style="font-weight:600">{{modal.lossTitle}}</b>
+<ul style="display:flex;flex-direction:column;gap:var(--spacing-2);margin:var(--spacing-3) 0;padding:0;list-style:none">
+<sc-for list="{{modal.losses}}" as="loss"><li class="text-sm pb-row pb-start" style="gap:var(--spacing-2)"><span style="display:inline-flex;flex:none;margin-top:2px;color:var(--destructive)"><dc-import name="Icon" icon="x" size="16" hint-size="16px,16px"></dc-import></span>{{loss.text}}</li></sc-for>
+</ul>
+<p class="text-label pb-muted" style="margin:0">Your listing stays live on Trucker Path as a Basic listing.</p>
+</div>
+<div class="pb-actions">
+<button type="button" class="text-sm pb-confirm" onClick="{{confirmCancel}}">{{modal.confirm}}</button>
+<dc-import name="Button" label="{{modal.keep}}" href="{{modal.keepHref}}" hint-size="138px,36px"></dc-import>
+</div>
+</sc-if>
+
+<sc-if value="{{modal.invoice}}">
+<dl class="pb-lines text-sm">
+<sc-for list="{{modal.invoice.lines}}" as="line"><div class="{{line.className}}"><dt>{{line.label}}</dt><dd>{{line.value}}</dd></div></sc-for>
+</dl>
+<sc-if value="{{modal.invoice.help}}"><p class="text-sm pb-muted" style="margin:0">{{modal.invoice.help}}</p></sc-if>
+<div class="pb-actions"><dc-import name="Button" variant="outline" label="Close" on-press="{{closeModal}}" hint-size="80px,36px"></dc-import><dc-import name="Button" icon="download" label="Download" on-press="{{modal.invoice.download}}" hint-size="126px,36px"></dc-import></div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{toast}}">
+<div style="position:fixed;bottom:var(--spacing-6);left:50%;transform:translateX(-50%);z-index:40;max-width:90vw">
+<dc-import name="Toast" variant="dark" message="{{toast}}" hint-size="282px,48px"></dc-import>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":960}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.onKey = e => {
+      const dialog = document.querySelector('.pb-dialog');
+      if (!dialog) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        this.renderVals().closeModal();
+      }
+      if (e.key === 'Tab') {
+        const stops = Array.from(dialog.querySelectorAll('button,a[href],a[aria-label]'));
+        if (!stops.length) return;
+        const index = stops.indexOf(document.activeElement);
+        e.preventDefault();
+        stops[(index < 0 ? e.shiftKey ? stops.length-1 : 0 : (index + (e.shiftKey ? -1 : 1) + stops.length) % stops.length)].focus();
+      }
+    };
+    document.addEventListener('keydown',this.onKey);
+    this.focusDialog();
+    if (window.Promote.mode === 'updated') this.timer = setTimeout(() => this.setState({dismissed:true}),4000);
+  }
+  componentDidUpdate() { this.focusDialog(); }
+  componentWillUnmount() {
+    document.removeEventListener('keydown',this.onKey);
+    clearTimeout(this.timer);
+  }
+  focusDialog() {
+    const dialog = document.querySelector('.pb-dialog');
+    if (!dialog || dialog.contains(document.activeElement)) return;
+    dialog.querySelectorAll('a:not([href])').forEach(a => {
+      a.tabIndex = 0;
+      a.setAttribute('role','button');
+      a.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); } };
+    });
+    dialog.focus({preventScroll:true});
+  }
+
+  download(invoice) {
+    const escape = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const html = '<!doctype html><html lang="en"><meta charset="utf-8"><title>Trucker Path Business | Invoice</title>' +
+      '<style>body{max-width:580px;margin:48px auto;padding:0 24px;font:15px/1.5 system-ui;color:#0e0f0c}b{color:#007047}dl>div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #e9ebe9}dt{color:#555c55}dd{margin:0;font-weight:500;text-align:right}.pb-total dd{font-weight:700}</style>' +
+      '<b>Trucker Path Business</b><h1>Sample invoice</h1><dl>' +
+      invoice.lines.map(line => '<div class="' + line.className + '"><dt>' + escape(line.label) + '</dt><dd>' + escape(line.value) + '</dd></div>').join('') +
+      '</dl>' + (invoice.help ? '<p>' + escape(invoice.help) + '</p>' : '') + '</html>';
+    const a = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([html], {type:'text/html;charset=utf-8'}));
+    a.href = url;
+    a.download = invoice.key + '.html';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  renderVals() {
+    const P = window.Promote;
+    const { loc, card, locations, mode, view } = P;
+    const account = view === 'account';
+    const money = n => '$' + n.toFixed(2);
+    const formatDate = d => d.toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric'});
+    const month = (date, offset) => {
+      const d = new Date(date);
+      const last = new Date(d.getFullYear(), d.getMonth()+offset+1, 0);
+      last.setDate(Math.min(d.getDate(), last.getDate()));
+      return formatDate(last);
+    };
+    const scope = (account ? locations : [loc]).filter(P.isMember);
+    const amount = l => l.status === 'premium' ? 199 + l.premiumTax : 49 + l.plusTax;
+    const noRenewal = l => !!l.end || l.status === 'canceled';
+    const due = l => l.status === 'pastdue';
+    const subscriptions = scope.map(l => {
+      const ends = noRenewal(l), trial = l.status === 'trial', failed = due(l);
+      return {
+        name:l.name, city:l.city, plan:l.status === 'premium' ? 'Premium' : 'Plus',
+        label:ends ? (trial ? 'Trial canceled' : 'Ends ' + l.next) : failed ? 'Payment failed' : trial ? 'Free trial' : 'Active',
+        tone:ends ? 'neutral' : failed ? 'rejected' : trial ? 'pending' : 'active',
+        payment:ends ? 'None' : failed ? 'Due now' : l.next,
+        color:failed ? 'var(--destructive)' : 'var(--foreground)',
+        note:trial && !ends ? 'First charge after the trial' : '',
+        amount:ends ? '—' : money(amount(l)),
+        href:P.url('billing',l.id), aria:'View Billing for ' + l.name
+      };
+    });
+
+
+    const scheduled = scope.filter(l => !noRenewal(l) && !due(l)).sort((a,b) => Date.parse(a.next)-Date.parse(b.next));
+    const next = scheduled[0]?.next;
+    const day = scheduled.filter(l => l.next === next);
+    const current = subscriptions[0];
+    const premium = loc.status === 'premium', trial = loc.status === 'trial', failed = due(loc);
+    const plan = premium ? 'Premium' : 'Plus';
+    const price = premium ? 199 : 49;
+    const ends = noRenewal(loc);
+    const statusLabel = ends && !trial ? 'Canceled' : current?.label || 'No membership';
+    const summary = account ? [
+      {label:'Locations with a membership', value:subscriptions.length},
+      {label:'Next scheduled payment',value:next || 'None'},
+      {label:'Amount',value:next ? money(day.reduce((sum,l) => sum + amount(l),0)) : '—',note:day.length > 1 ? day.length + ' locations' : day[0]?.name}
+    ] : [
+      {label:'Status',value:statusLabel,color:current?.color,note:ends ? plan + ' ends ' + loc.next : ''},
+      {label:'Next payment',value:current?.payment || 'None',color:current?.color,note:current?.note},
+      {label:'Amount',value:ends ? 'No charge' : current?.amount || '—',note:ends || !current ? '' : money(price) + ' + est. tax ' + money(amount(loc)-price)}
+    ];
+    const visa = 'Visa •••• ' + card.last4;
+    const failedHere = scope.filter(due);
+    const failedAll = locations.filter(due);
+    const alert = !failedHere.length ? null : {
+      title:'We couldn’t charge your ' + visa + (account ? ' for ' + (failedHere.length === 1 ? failedHere[0].name : failedHere.length + ' locations') : '') + '.',
+      body:(account ? failedHere.length === 1 ? 'One location has a payment due now. ' : failedHere.length + ' locations have payments due now. ' : '') + 'Plus stays active during the grace period. We’ll retry the payment daily.'
+    };
+    const retryText = failedAll.length ? 'We’ll retry ' + failedAll.map(l => money(amount(l)) + ' for ' + l.name).join(' and ') + ' with this card right away.' : '';
+
+
+
+    const invoices = [];
+    const addInvoice = (l, date, tier, status, refund = '') => {
+      const premiumInvoice = tier === 'Premium';
+      const price = premiumInvoice ? 199 : 49;
+      const tax = premiumInvoice ? l.premiumTax : l.plusTax;
+      const total = money(price + tax);
+      const period = date + ' – ' + month(date,1);
+      const identifier = tier + ' invoice for ' + l.name + ', ' + date;
+      const lines = [
+        ['Location',l.name],['Plan',tier],['Invoice date',date],['Billing period',period],
+        ['Amount',money(price)],['Tax',money(tax)],['Total',total],['Status',status]
+      ];
+      if (refund) lines.push([refund,total]);
+      const key = [l.id,tier.toLowerCase(),date.replace(/,? /g,'-').toLowerCase()].join('-');
+      const invoice = {
+        key,name:l.name,date,plan:tier,period,price:money(price),tax:money(tax),total,status,
+        tone:status === 'Paid' ? 'active' : status === 'Failed' ? 'rejected' : 'neutral',
+        refund:refund ? refund + ' · ' + total : '',
+        refundColor:refund === 'Refund failed' ? 'var(--destructive)' : refund === 'Refunded' ? 'var(--status-active-foreground)' : 'var(--muted-foreground)',
+        help:refund === 'Refund failed' ? 'Contact support for help with this refund.' : '',
+        lines:lines.map(([label,value]) => ({label,value,className:label === 'Total' ? 'pb-total' : ''})),
+        viewLabel:'View ' + identifier, downloadLabel:'Download ' + identifier,
+        view:() => this.setState({invoice:key}),
+        download:() => this.download(invoice)
+      };
+      invoices.push(invoice);
+    };
+    scope.forEach(l => {
+      const upgraded = l.status === 'premium';
+      if (upgraded) addInvoice(l,l.prev || P.today,'Premium','Paid');
+      const source = upgraded ? l.source : l.status;
+      if (!['plus','canceled','pastdue'].includes(source)) return;
+      const date = upgraded ? l.plusPrev : l.prev;
+      if (!date) return;
+      const pastDue = source === 'pastdue';
+      addInvoice(l,date,'Plus',pastDue ? (upgraded ? 'Void' : 'Failed') : 'Paid', upgraded && !pastDue ? l.refund || 'Refund pending' : '');
+      if (l.source !== 'basic' || upgraded) addInvoice(l,month(date,-1),'Plus','Paid');
+    });
+    invoices.sort((a,b) => Date.parse(b.date)-Date.parse(a.date) || Number(b.plan==='Premium')-Number(a.plan==='Premium'));
+    const selected = mode === 'invoice' ? invoices.find(i => i.refund || i.status === 'Void') || invoices[0] :
+      invoices.find(i => i.key === this.state?.invoice);
+
+    const cardHref = P.url(view,loc.id,'card');
+    const closeHref = P.url(view,loc.id);
+    const closeModal = () => {
+      if (selected && mode !== 'invoice') this.setState({invoice:null});
+      else window.location.assign(closeHref);
+    };
+    const example = card.last4 === '1881' ? {last4:'4242',exp:'08 / 28'} : {last4:'1881',exp:'09 / 30'};
+    example.number = '•••• •••• •••• ' + example.last4;
+    const manage = !account && current ? {
+      title:premium ? 'Manage subscription' : trial ? 'Free trial' : 'Plus membership',
+      text:ends ? plan + ' stays active through ' + loc.next + '. You won’t be charged again.' :
+        failed ? 'If you cancel, Plus ends immediately and the unpaid balance is waived.' :
+        trial ? 'Cancel before ' + loc.next + ' to avoid the first charge.' :
+        'If you cancel renewal, ' + plan + ' stays active through ' + loc.next + '.',
+      label:ends ? (trial ? 'Resume Trial' : 'Resume Renewal') : trial ? 'Cancel Trial' : failed ? 'Cancel Membership' : 'Cancel Renewal',
+      resume:ends, cancel:!ends
+    } : null;
+    let modal = null;
+    if (selected) {
+      modal = {title:'Invoice details',description:selected.plan + ' · ' + selected.date,invoice:selected};
+    } else if (mode === 'card') {
+      modal = {title:'Update payment method',description:'This card will be used for all your location memberships.',card:true};
+    } else if (mode === 'cancel' && manage?.cancel) {
+      const benefits = premium ? [
+        'Highest priority in search results and on the map',
+        'Protection from competitor ads on your listing'
+      ] : ['Higher search ranking and map pin priority'];
+      benefits.push('Verified badge and expanded listing details','Promo banner and store video','Performance reports and local market insights');
+      modal = {
+        cancel:true,width:'560px',
+        title:failed ? 'Cancel Plus for ' + loc.name + '?' : trial ? 'Cancel your free trial?' : 'Cancel ' + plan + ' renewal?',
+        description:failed ? 'Plus will end immediately. We’ll waive the unpaid ' + money(amount(loc)) + ' and move your listing to Basic.' :
+          plan + ' stays active for ' + loc.name + ' through ' + loc.next + '. You won’t be charged again. You can resume before then.',
+        lossTitle:failed ? 'You’ll lose right away' : 'After ' + loc.next + ', you’ll lose',
+        losses:benefits.map(text => ({text})),
+        confirm:failed ? 'Cancel Plus Now' : trial ? 'Cancel Trial' : 'Confirm Cancellation',
+        keep:failed ? 'Update Card Instead' : trial ? 'Keep My Trial' : 'Keep ' + plan,
+        keepHref:failed ? cardHref : closeHref
+      };
+    }
+    return {
+      account,headerAction:account ? 'none' : 'button',accountHref:P.url('account'),
+      description:account ? 'Memberships, payments and invoices across your locations.' : 'Plan, payment method and invoices for ' + loc.name + '.',
+      caption:account ? 'Membership billing' : 'Current plan',
+      heading:account ? Array.from(new Set(subscriptions.map(l => l.plan))).sort().join(' and ') || 'No memberships' : current?.plan || 'Basic',
+      subheading:account ? 'Each location is billed monthly on its own date.' : current ? money(price) + ' / month + tax per location' : 'Your listing is free.',
+      summary,visa,expiry:card.exp,alert,retryText,
+      rows:subscriptions,hasRows:subscriptions.length>0,emptyRows:!subscriptions.length,
+      invoices,invoiceScope:account ? 'pb-all' : 'pb-one',hasInvoices:invoices.length>0,emptyInvoices:!invoices.length,
+      emptyNote:!account && trial && !ends ? 'Your first invoice will be issued on ' + loc.next + ', when your trial ends.' : 'Invoices will appear here after your first payment.',
+      manage,modal,cardHref,closeHref,example,cancelHref:P.url('billing',loc.id,'cancel'),
+      toast:mode === 'updated' && !modal && !this.state?.dismissed ? 'Payment method updated' : '',
+      closeModal,closeBackdrop:e => { if (e.target === e.currentTarget) closeModal(); },
+      saveCard:() => P.saveCard(example.last4,example.exp),
+      confirmCancel:() => failed ? P.update({status:'basic',end:false},'plan') : P.update(premium || trial ? {end:true} : {status:'canceled',end:true}),
+      resume:() => P.update(loc.status === 'canceled' ? {status:'plus',end:false} : {end:false})
+    };
+  }
+}
+</script>
+</body>
+</html>

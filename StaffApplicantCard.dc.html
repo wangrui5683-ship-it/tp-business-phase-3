@@ -24,6 +24,21 @@
 .or-contact-list dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
 .or-contact-list svg { display: block; color: var(--subtle-foreground); }
 .or-contact-list svg > * { stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+.or-who.is-offer { margin-inline: 0; container: offer-card / inline-size; }
+.is-offer .or-contact-list { margin: 0; row-gap: var(--applicant-spacing); }
+.or-offer-group { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.or-offer-group + .or-offer-group { border-top: 1px solid var(--divider); padding-top: var(--applicant-spacing); }
+.or-offer-group dt { min-height: var(--spacing-6); }
+.or-offer-location { display: flex; align-items: flex-start; gap: var(--spacing-2); }
+.or-offer-location + .or-offer-location {
+  margin-top: var(--spacing-3); padding-top: var(--spacing-3); border-top: 1px solid var(--divider);
+}
+.or-offer-address { flex: 1; min-width: 0; font-size: var(--text-sm); line-height: var(--spacing-6); }
+.or-offer-subline { display: block; color: var(--muted-foreground); font-size: var(--text-label); font-weight: 400; line-height: var(--spacing-5); }
+@container offer-card (width < 22rem) {
+  .is-offer .or-contact-list { grid-template-columns: minmax(0,1fr); }
+  .or-offer-group { row-gap: var(--spacing-1); }
+}
 .or-correspondence { margin-top: var(--applicant-spacing); width: 100%; box-sizing: border-box; padding: var(--spacing-3) var(--spacing-4); border-radius: 4px 14px 14px; background: var(--brand-muted); }
 .or-note { margin: 0; font-size: var(--review-copy-size, var(--text-label)); font-weight: 500; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .or-sent { flex: none; margin-left: auto; text-align: right; color: var(--muted-foreground); font-size: var(--text-xs); line-height: 18px; }
@@ -43,7 +58,7 @@
   min-width:var(--spacing-20); padding-left:var(--spacing-3);
 }
 .or-history-meta {
-  margin-top:var(--spacing-3); display:grid; gap:var(--spacing-1);
+  margin-top:var(--spacing-4); display:grid; gap:calc(var(--spacing) * .5);
   font-size:var(--text-sm); line-height:var(--spacing-5); color:var(--muted-foreground); font-weight:400;
 }
 .or-history-meta > span {
@@ -79,14 +94,14 @@
 }
 @container history (width < 29rem) {
   .or-history-summary .or-verdict { padding-left:var(--spacing-2); min-width:0; }
-  .or-history-meta { margin-top:var(--spacing-2); }
+  .or-history-meta { margin-top:var(--spacing-3); }
 }
 @container history (width < 22rem) {
   .or-history-summary { gap:var(--spacing-2); }
   .or-history-summary .or-verdict { padding-left:0; }
 }
 </style></helmet>
-<section class="{{cardClass}}" aria-label="Applicant details">
+<section class="{{cardClass}}" aria-label="{{cardLabel}}">
 <sc-if value="{{reviewed}}">
 <div class="or-history-summary">
 <div class="or-history-applicant">
@@ -100,7 +115,7 @@
 <span><i aria-hidden="true"><dc-import name="Icon" icon="clock" size="16" hint-size="16px,16px"></dc-import></i><span>{{reviewedAt}}</span></span>
 </div>
 </sc-if>
-<sc-if value="{{pending}}">
+<sc-if value="{{request}}">
 <div class="or-person">
 <div class="or-identity">
 <h3 class="or-name">{{r.name}}</h3>
@@ -117,6 +132,28 @@
 <dd>{{r.location}}</dd>
 </dl>
 </sc-if>
+<sc-if value="{{offer}}">
+<dl class="or-contact-list">
+<div class="or-offer-group">
+<dt><dc-import name="Icon" icon="user-round" size="16" hint-size="16px,16px"></dc-import>Offer from</dt>
+<dd>
+<div class="or-identity"><span class="or-name">{{r.name}}</span><dc-import name="Badge" variant="neutral" rounded="md" label="{{r.role}}" hint-size="70px,24px"></dc-import></div>
+<span class="or-offer-subline">{{r.email}}</span>
+</dd>
+</div>
+<div class="or-offer-group">
+<dt><dc-import name="Icon" icon="map-pin" size="16" hint-size="16px,16px"></dc-import>{{locationLabel}}</dt>
+<dd>
+<sc-for list="{{locations}}" as="l" hint-placeholder-count="1">
+<div class="or-offer-location">
+<div class="or-offer-address">{{l.name}}<span class="or-offer-subline">{{l.address}}</span></div>
+<dc-import name="Badge" label="{{l.plan}}" variant="{{l.variant}}" rounded="md"></dc-import>
+</div>
+</sc-for>
+</dd>
+</div>
+</dl>
+</sc-if>
 <sc-if value="{{hasNote}}" hint-placeholder-val="{{ true }}">
 <div class="or-correspondence">
 <p class="or-note" id="{{noteId}}" data-expanded="{{expanded}}">“{{r.note}}”</p>
@@ -128,7 +165,7 @@
 </section>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"applicant":{"editor":null},"$preview":{"width":540,"height":260}}'>
+<script type="text/x-dc" data-dc-script data-props='{"applicant":{"editor":null},"locations":{"editor":null},"$preview":{"width":540,"height":260}}'>
 class Component extends DCLogic {
   componentDidMount() { this.syncNote(); }
   componentDidUpdate() { this.syncNote(); }
@@ -152,6 +189,8 @@ class Component extends DCLogic {
   }
   renderVals() {
     const r = this.props.applicant || {};
+    const locations = this.props.locations || [];
+    const offer = locations.length > 0;
     const approved = r.status === 'approved';
     const reviewed = approved || r.status === 'declined';
     const verdict = approved ? 'Approved' : 'Declined';
@@ -183,8 +222,10 @@ class Component extends DCLogic {
       expanded:String(expanded), toggleText:expanded ? 'Show Less' : 'Show More',
       toggleIcon:expanded ? 'chevron-up' : 'chevron-down',
       toggleNote:() => this.setState({noteKey:key, expanded:!expanded}),
-      cardClass: reviewed ? 'or-who is-reviewed' : 'or-who',
-      pending: !reviewed,
+      cardClass: reviewed ? 'or-who is-reviewed' : offer ? 'or-who is-offer' : 'or-who',
+      cardLabel: offer ? 'Ownership offer details' : 'Applicant details',
+      offer: offer && !reviewed, request: !offer && !reviewed, locations,
+      locationLabel: locations.length === 1 ? 'Location' : locations.length + ' locations',
       reviewedAt: r.date && r.date !== '--' ? verdict + ' on ' + r.date.replace(' · ', ' at ') : '--',
       verdictVariant: approved ? 'active' : 'rejected',
       verdict,

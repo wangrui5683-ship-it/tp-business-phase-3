@@ -44,7 +44,7 @@
 
 <sc-if value="{{locationOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: fixed; z-index: 1000; top: 112px; left: var(--spacing-3); width: max-content">
-<dc-import name="DropdownMenu" menu="{{locMenu}}" current="{{locCurrent}}" phase2="{{p2}}" on-pick="{{pickLocation}}" staff="{{staff}}" request="{{request}}" staff-context="{{staffContext}}" hint-size="340px,146px"></dc-import>
+<dc-import name="DropdownMenu" menu="{{locMenu}}" location-context="{{locationContext}}" current="{{locCurrent}}" phase2="{{p2}}" on-pick="{{pickLocation}}" staff="{{staff}}" request="{{request}}" staff-context="{{staffContext}}" hint-size="340px,146px"></dc-import>
 </div>
 </sc-if>
 <nav aria-label="Main" style="display: flex; flex-direction: column; gap: var(--spacing-1); padding: 0 var(--spacing-3)">
@@ -107,7 +107,7 @@
 </div>
 </aside>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"request":{"editor":null},"mode":{"editor":"enum","options":["approved","claim"],"default":"approved"},"multi":{"editor":"boolean","default":false},"active":{"editor":"enum","options":["home","claim","listing","reviews","insights","promotions","sell","settings","none"],"default":"home"},"sales":{"editor":"boolean","default":false},"locationOpen":{"editor":"boolean","default":false},"collapsed":{"editor":"boolean","default":false},"phase3":{"editor":"boolean","default":false},"phase2":{"editor":"boolean","default":false},"$preview":{"width":260,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"locationContext":{"editor":null},"request":{"editor":null},"mode":{"editor":"enum","options":["approved","claim"],"default":"approved"},"multi":{"editor":"boolean","default":false},"active":{"editor":"enum","options":["home","claim","listing","reviews","insights","promotions","sell","settings","none"],"default":"home"},"sales":{"editor":"boolean","default":false},"locationOpen":{"editor":"boolean","default":false},"collapsed":{"editor":"boolean","default":false},"phase3":{"editor":"boolean","default":false},"phase2":{"editor":"boolean","default":false},"$preview":{"width":260,"height":900}}'>
 class Component extends DCLogic {
   componentDidMount() {
     this._onToggle = () => { const st = this.state || {}; const cur = st.col ?? (this.props.collapsed === true || this.props.collapsed === 'true'); this.setState({ col: !cur, lo: false }); };
@@ -128,7 +128,7 @@ class Component extends DCLogic {
     const staff = !!request || params.get('role') === 'staff';
     const context = new URLSearchParams(request?.context);
     if (staff && !request) {
-      for (const key of ['flow','invite','requestName','requestStatus']) {
+      for (const key of ['flow','invite','requestName','requestStatus','submission','formerOwner','place','city']) {
         if (params.has(key)) context.set(key, params.get(key));
       }
     }
@@ -183,14 +183,28 @@ class Component extends DCLogic {
     let selectedLocation = null;
     try { selectedLocation = window.sessionStorage.getItem(staff ? 'tp-staff-location' : 'tp-current-location'); } catch (_) {}
     if (staff && window.inviteResult?.state === 'accepted') selectedLocation = window.inviteResult.name;
+    if (params.has('formerOwner')) selectedLocation = params.get('place') || 'Sierra Pass Travel Center';
+    if (window.tpPortal?.owner) selectedLocation = window.tpPortal.name;
     if (request) selectedLocation = request.name;
+    const locationContext = this.props.locationContext;
+    if (locationContext) {
+      selectedLocation = locationContext.current === 'all' ? null : locationContext.current;
+      const entry = items.find(item => item[0] === (claim ? 'claim' : 'promotions'));
+      if (entry) entry[3] = claim ? location.href : locationContext.href;
+    }
     const locationLabel = selectedLocation || (multi ? 'All locations' : 'Sierra Pass Travel Center');
     if (multi && !p2 && !p3) items.forEach((it) => { if (it[0] === 'home') it[3] = 'console-home-all.dc.html'; if (it[0] === 'listing') it[3] = 'console-listing-all.dc.html'; });
     return {
-      request, staff, staffContext,
-      nav: items.filter(([id]) => !staff || ['claim','home','listing','reviews','insights'].includes(id)).map(([k, label, icon, href, soon]) => ({
+      request, staff, staffContext, locationContext,
+      nav: items.filter(([id]) => {
+
+        if (id === 'promotions' && claim && locationContext) return false;
+        return !staff || ['claim','home','listing','reviews','insights'].includes(id);
+      }).map(([k, label, icon, href, soon]) => ({
         label: request && k === 'claim' ? 'Request status' : label, icon,
-        href: request && k === 'claim' ? location.href : staff && href ? href + (href.includes('?') ? '&' : '?') + 'role=staff' + staffContext : href || undefined,
+        href: request && k === 'claim' ? location.href
+          : window.tpPortal?.active ? window.tpPortal.link(href)
+          : staff && href ? href + (href.includes('?') ? '&' : '?') + 'role=staff' + staffContext : href || undefined,
         on: k === current,
         off: k !== current && (!!href || !!soon),
         locked: k !== current && !href && !soon,

@@ -8,6 +8,7 @@
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <link rel="stylesheet" href="ds/tpb/tokens.css">
+<script src="p3-portal.js"></script>
 </head>
 <body>
 <x-dc>
@@ -57,7 +58,7 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 
 <main style="box-sizing: border-box; width: 100%; max-width: 1660px; margin: 0 auto; padding: var(--spacing-8) var(--spacing-7) calc(var(--spacing) * 45)">
 <div style="margin-bottom: var(--spacing-7)">
-<dc-import name="PageHeader" title="Insights" description="Sierra Pass Travel Center · Lodi, CA" action="date-range" range="Last 7 Days" range-locked="{{locked}}" hint-size="100%,64px"></dc-import>
+<dc-import name="PageHeader" title="Insights" description="{{locationDescription}}" action="date-range" range="Last 7 Days" range-locked="{{locked}}" hint-size="100%,64px"></dc-import>
 </div>
 
 <div style="position: relative">
@@ -421,7 +422,7 @@ class Component extends DCLogic {
       }
       const sv = others.map((o) => o.v).sort((a, b) => b - a);
       const medV = PLACE ? (rt ? Math.round(((sv[7] + sv[8]) / 2) * 10) / 10 : Math.round((sv[7] + sv[8]) / 2)) : rkMed;
-      const all = others.concat([{ name: 'Sierra Pass Travel Center', dist: 'You', v: meV, me: true }]);
+      const all = others.concat([{ name: window.tpPortal?.name || 'Sierra Pass Travel Center', dist: 'You', v: meV, me: true }]);
       all.sort((a, b) => b.v - a.v || (b.me ? 1 : 0) - (a.me ? 1 : 0));
       all.forEach((r, i) => { r.rk = i + 1; });
       const me = all.find((r) => r.me), total = all.length;
@@ -476,6 +477,7 @@ class Component extends DCLogic {
       }) };
 
     return {
+      locationDescription: window.tpPortal?.description || 'Sierra Pass Travel Center · Lodi, CA',
       sidebarPhase2: this.props.phase2 !== false && this.props.phase2 !== 'false',
       sidebarPhase3: this.props.phase2 === false || this.props.phase2 === 'false',
       locked,

@@ -9,6 +9,7 @@
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <link rel="stylesheet" href="ds/tpb/tokens.css">
+<script src="p3-portal.js"></script>
 </head>
 <body>
 <x-dc>
@@ -352,7 +353,7 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 
 <main class="lp-main" style="box-sizing: border-box; width: 100%; max-width: 1660px; margin: 0 auto; padding: var(--spacing-8) var(--spacing-7) var(--spacing-7)">
 <div style="padding-bottom: var(--spacing-5); margin-bottom: var(--spacing-6); border-bottom: 1px solid var(--border)">
-<dc-import name="PageHeader" title="2150 E Kettleman Ln, Lodi, CA 95240" title-link="Edit" title-href="console-listing-location.dc.html" description="This is what drivers see on your Trucker Path listing." action="button" action-label="Save" on-action="{{save}}" hint-size="100%,64px"></dc-import>
+<dc-import name="PageHeader" title="{{listingAddress}}" title-link="Edit" title-href="{{editAddressHref}}" description="This is what drivers see on your Trucker Path listing." action="button" action-label="Save" on-action="{{save}}" hint-size="100%,64px"></dc-import>
 </div>
 
 
@@ -524,6 +525,8 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <script type="text/x-dc" data-dc-script data-props='{"plan":{"editor":"enum","options":["free","ended","starter","pastdue"],"default":"starter"},"food":{"editor":"enum","options":["off","empty","added","filled"],"default":"off"},"view":{"editor":"enum","options":["compose","options","generating","history","own","live"],"default":"compose"},"regen":{"editor":"enum","options":["off","on"],"default":"off"},"form":{"editor":"enum","options":["empty","filled","web","button"],"default":"empty"},"promo":{"editor":"enum","options":["two","four"],"default":"two"},"$preview":{"width":1440,"height":2680}}'>
 class Component extends DCLogic {
   renderVals() {
+    const portal = window.tpPortal;
+    const listingAddress = portal?.address || '2150 E Kettleman Ln, Lodi, CA 95240';
 
 
 
@@ -585,9 +588,10 @@ class Component extends DCLogic {
     const aiFile = (key, mb) => (e) => { const fl = fileOf(e); clearInput(e); if (!fl) return; if (fl.size > mb * 1024 * 1024) { say('That file is over ' + mb + ' MB'); return; } this.setState({ a: Object.assign({}, st.a || { logo: 'text', photo: 'ai', cta: 'phone', hours: true }, { [key]: fl.name }) }); };
     const open = (id) => () => { const el = document.getElementById(id); if (el) el.click(); };
     return {
+      listingAddress, editAddressHref: portal?.link('console-listing-location.dc.html') || 'console-listing-location.dc.html',
 
 
-      planCls: 'lp-free', navCls: 'lp-segnav', segHrefs: listingTabs,
+      planCls: 'lp-free', navCls: 'lp-segnav', segHrefs: portal?.active ? portal.listingTabs : listingTabs,
       save: () => say('Listing saved'), toast: st.toast || '', hasToast: !!st.toast,
 
       photos: photos.map((p, k) => ({ name: p.name, src: p.src, cover: k === 0, canCover: k > 0, setCover: () => { this.setState({ photos: [p].concat(photos.filter((x, j) => j !== k)), focus: 'photos#' + n1, n: n1 }); say('Cover photo updated'); }, remove: () => this.setState({ photos: photos.filter((x, j) => j !== k), focus: 'photos#' + n1, n: n1 }) })),
@@ -627,7 +631,7 @@ class Component extends DCLogic {
       photoDesc: a.photo === 'up' ? 'Your store, trucks, bay or products. No people, no text.' : 'A bright daytime photo that matches your service.',
 
       moreOpen: !!a.more, toggleMore: () => put({ more: !a.more }), moreRot: a.more ? 'rotate(180deg)' : 'none',
-      moreSummary: 'Sierra Pass Travel Center · Call (209) 555-0142 · hours shown', closeAi: () => this.setState({ aiOpen: false }), editAi: () => this.setState({ aiOpen: true }),
+      moreSummary: (portal?.name || 'Sierra Pass Travel Center') + ' · Call (209) 555-0142 · hours shown', closeAi: () => this.setState({ aiOpen: false }), editAi: () => this.setState({ aiOpen: true }),
       always: true,
       logoUp: a.logo === 'up', logoText: a.logo === 'text', pickLogoUp: () => put({ logo: 'up' }), pickLogoText: () => put({ logo: 'text' }),
       photoUp: a.photo === 'up', photoAi: a.photo === 'ai', pickPhotoUp: () => put({ photo: 'up' }), pickPhotoAi: () => put({ photo: 'ai' }),

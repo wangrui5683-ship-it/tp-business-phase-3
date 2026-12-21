@@ -91,7 +91,9 @@ class Component extends DCLogic {
       hasParent: parent !== '',
 
       parentHref: this.props.parentHref ?? '', hasParentHref: !!this.props.parentHref, noParentHref: !this.props.parentHref,
-      staff, showStaffBadge: staff && !this.props.applicant, initials: staff ? 'ML' : 'MG',
+      staff, showStaffBadge: staff && !this.props.applicant,
+      initials: window.tpPortal?.owner ? window.tpPortal.owner.name.split(/\s+/).slice(0,2).map(n => n[0].toUpperCase()).join('')
+        : !query.has('formerOwner') && (staff || query.get('role') === 'new-owner') ? 'ML' : 'MG',
       accountOpen: open,
       toggleAccount: () => this.setState({ accountMenuOpen: !open }),
       accountKey: (event) => {

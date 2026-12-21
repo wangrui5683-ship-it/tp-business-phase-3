@@ -58,7 +58,7 @@ body{margin:0}
 </div>
 <div class="cs-panel" style="display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); flex: none; width: 240px; box-sizing: border-box; padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 4.5); border-radius: var(--radius-lg); background: var(--muted)">
 <span class="text-caption" style="font-weight: 600; line-height: 20px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle-foreground)">{{panelLabel}}</span>
-<span class="text-lg" style="font-family: var(--font-num); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em">{{panelValue}}</span>
+<sc-if value="{{panelValue}}"><span class="text-lg" style="font-family: var(--font-num); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em">{{panelValue}}</span></sc-if>
 <span class="text-xs" style="line-height: 20px; color: var(--muted-foreground)">{{panelDetail}}</span>
 </div>
 </div>
@@ -73,11 +73,10 @@ body{margin:0}
 <div><dt>Location</dt><dd>{{locationLabel}}</dd></div>
 <div><dt>Your role</dt><dd>{{fRole}}</dd></div>
 <div><dt>Your phone</dt><dd>{{fPhone}}</dd></div>
-<div class="rs-message"><dt>Message</dt><dd>{{fNote}}</dd></div>
+<sc-if value="{{fNote}}"><div class="rs-message"><dt>Message</dt><dd>{{fNote}}</dd></div></sc-if>
 </dl>
 </section>
 
-<sc-if value="{{pending}}" hint-placeholder-val="{{ true }}"><dc-import name="Alert" variant="note" icon="info" title="Waiting for the owner" message="{{pendingMessage}}" hint-size="100%,96px"></dc-import></sc-if>
 <sc-if value="{{mayVerify}}"><dc-import name="Alert" variant="warning" icon="info" title="You can ask again after Dec 9, 2026" message="If you own this location, verify your ownership with our team instead." action-label="Verify Ownership" href="{{verifyHref}}" hint-size="100%,96px"></dc-import></sc-if>
 <sc-if value="{{staffDenied}}"><dc-import name="Alert" variant="warning" icon="info" title="You can ask again after Dec 9, 2026" message="Contact the owner if you have questions about this decision."></dc-import></sc-if>
 
@@ -97,8 +96,10 @@ class Component extends DCLogic {
     let F = null;
     if (params.has('flow')) {
       try { F = JSON.parse(localStorage.getItem('p3flow') || 'null'); } catch (_) {}
-      if (params.has('name') && F?.locationName !== params.get('name')) F = null;
+    } else if (params.has('submission')) {
+      try { F = JSON.parse(sessionStorage.getItem('tp-request-' + params.get('submission'))); } catch (_) {}
     }
+    if (params.has('name') && F?.locationName !== params.get('name')) F = null;
     const s = F?.status || params.get('status') || this.props.status || 'pending';
     const name = params.get('name') || F?.locationName || 'Sierra Pass Travel Center';
     const city = params.get('city') || F?.city || (name === 'Sierra Pass Travel Center' ? 'Lodi, CA' : '');
@@ -155,6 +156,7 @@ class Component extends DCLogic {
       context.set('flow', '');
       if (params.has('invite')) context.set('invite', params.get('invite'));
     } else {
+      if (params.has('submission')) context.set('submission', params.get('submission'));
       context.set('requestName', params.get('requestName') || name);
       context.set('requestStatus', params.get('requestStatus') || s);
     }
@@ -165,17 +167,15 @@ class Component extends DCLogic {
       compact: window.matchMedia('(max-width: 47.99rem)').matches,
       closeSidebar: () => window.dispatchEvent(new CustomEvent('tp-sidebar-toggle')),
       locationLabel: [name, city].filter(Boolean).join(' · '),
-      pendingMessage: 'We emailed the owner of ' + name + '. We’ll email you when they respond.',
       name,
       findHref: 'p1-find-business.dc.html?state=typing&acct=' + encodeURIComponent(acct),
       statusImage: 'assets/' + (s === 'declined' ? 'f73d098efb63b402ef92469263a1c374.svg' : 'd79dbc58928748e32c3d1162be328eac.svg'),
-      panelLabel: s === 'pending' ? 'Request status' : 'Reviewed on',
-      panelValue: s === 'pending' ? 'Awaiting owner review' : 'Dec 2, 2026',
+      panelLabel: s === 'pending' ? 'What happens next' : 'Reviewed on',
+      panelValue: s === 'pending' ? '' : 'Dec 2, 2026',
       panelDetail: s === 'pending' ? 'We’ll email you when the owner responds.' : 'We sent the decision by email.', 
       stepperState: s === 'declined' ? 'rejected' : 'review',
-      fRole: (F && F.role) || 'General manager', fPhone: (F && F.phone) || '(209) 555-0186', fNote: F ? (F.note || 'No message provided.') : 'I run the day shift and keep the parking status up to date.',
+      fRole: (F && F.role) || 'General manager', fPhone: (F && F.phone) || '(209) 555-0186', fNote: F ? (F.note || '').trim() : 'I run the day shift and keep the parking status up to date.',
       title: T[0], badgeVariant: T[1], badgeLabel: T[2], sub: T[3],
-      pending: s === 'pending',
       staffDenied: s === 'declined' && acct === 'staff',
       mayVerify: s === 'declined' && acct !== 'staff',
       verifyHref: 'p3-staff-request.dc.html?' + verification,

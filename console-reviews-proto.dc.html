@@ -8,6 +8,7 @@
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <link rel="stylesheet" href="ds/tpb/tokens.css">
+<script src="p3-portal.js"></script>
 </head>
 <body>
 <x-dc>
@@ -144,7 +145,7 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <sc-if value="{{r.showReply}}" hint-placeholder-val="{{ false }}">
 <div style="box-sizing: border-box; max-width: 760px; margin-top: var(--spacing-5); padding: var(--spacing-4) var(--spacing-5); border-radius: var(--radius-lg); background: var(--brand-muted)">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3)">
-<span class="text-label" style="font-weight: 400; color: var(--subtle-foreground)">Response from Sierra Pass Travel Center</span>
+<span class="text-label" style="font-weight: 400; color: var(--subtle-foreground)">Response from {{businessName}}</span>
 <span class="text-label" style="display: inline-flex; flex: none; align-items: center; gap: var(--spacing-1); white-space: nowrap; color: var(--subtle-foreground)"><sc-if value="{{r.postedLabel}}" hint-placeholder-val="{{ false }}"><span>Posted just now</span><span aria-hidden="true">·</span></sc-if><button type="button" class="rv-link rv-link-edit" onClick="{{r.startEdit}}">Edit</button><span aria-hidden="true">·</span><button type="button" class="rv-link rv-link-del" onClick="{{r.askDelete}}">Delete</button></span>
 </div>
 <p class="text-sm" style="margin: calc(var(--spacing) * 1.5) 0 0; font-weight: 500; line-height: 1.6; color: var(--foreground)">{{r.reply}}</p>
@@ -265,7 +266,7 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <div style="display: flex; align-items: flex-start; gap: var(--spacing-3)">
 <div style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0">
 <h2 id="qr-title-live" class="text-xl" style="margin: 0; font-weight: 600">Your Review QR Sticker</h2>
-<p class="text-sm" style="margin: 0; color: var(--muted-foreground)">Drivers scan it to leave a review for Sierra Pass Travel Center on Trucker Path.</p>
+<p class="text-sm" style="margin: 0; color: var(--muted-foreground)">Drivers scan it to leave a review for {{businessName}} on Trucker Path.</p>
 </div>
 <button type="button" class="rv-x" aria-label="Close" onClick="{{closeQr}}"><dc-import name="Icon" icon="x" size="22" hint-size="22px,22px"></dc-import></button>
 </div>
@@ -275,7 +276,7 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <div style="display: flex; flex-direction: column; gap: var(--spacing-2)"><span class="qr-lbl text-xs">Style</span><dc-import name="Tabs" variant="segmented" items="Square, Round" active="{{qrStyleIdx}}" on-select="{{pickQrStyle}}" hint-size="180px,36px"></dc-import></div>
 <sc-if value="{{qrNotMade}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: var(--spacing-4)">
-<div style="display: flex; flex-direction: column; gap: var(--spacing-2)"><b class="text-sm" style="font-weight: 600">Create a QR code for your listing</b><span class="text-sm" style="line-height: 1.5; color: var(--muted-foreground)">It links straight to the review page for Sierra Pass Travel Center. Generate it once, then download it in the size you need.</span></div>
+<div style="display: flex; flex-direction: column; gap: var(--spacing-2)"><b class="text-sm" style="font-weight: 600">Create a QR code for your listing</b><span class="text-sm" style="line-height: 1.5; color: var(--muted-foreground)">It links straight to the review page for {{businessName}}. Generate it once, then download it in the size you need.</span></div>
 <dc-import name="Button" label="{{qrGenLabel}}" state="{{qrGenState}}" full-width="{{ true }}" on-press="{{genQr}}" hint-size="100%,36px"></dc-import>
 </div>
 </sc-if>
@@ -376,6 +377,7 @@ class Component extends DCLogic {
       qrImgCls: phase === 'ready' ? '' : 'blur', qrGenLabel: phase === 'busy' ? 'Generating…' : 'Generate QR Code', qrGenState: phase === 'busy' ? 'disabled' : 'default',
       qrSize: size, qrAlt: (style === 'rd' ? 'Round' : 'Square') + ' review sticker preview' });
     return {
+      businessName: window.tpPortal?.name || 'Sierra Pass Travel Center',
       sidebarPhase2: this.props.phase2 !== false && this.props.phase2 !== 'false',
       sidebarPhase3: this.props.phase2 === false || this.props.phase2 === 'false',
 

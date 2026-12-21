@@ -21,6 +21,12 @@ body { -webkit-font-smoothing: antialiased; }
               linear-gradient(150deg, color-mix(in srgb, var(--hero-blue-icon) 6%, var(--background)), var(--hero-card-fallback) 58%, var(--canvas));
 }
 
+.or-review-footer { flex: none; background: var(--background); }
+.or-review-footer .or-act {
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap;
+  gap: var(--spacing-3); padding: var(--gutter);
+}
+
 
 .tm-dl dd { min-width:0; overflow-wrap:anywhere; }
 .tm-req { flex-wrap:wrap; }

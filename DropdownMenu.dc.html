@@ -116,7 +116,7 @@ input::placeholder{color:var(--placeholder-foreground);opacity:1}
 
 <sc-if value="{{showAll}}" hint-placeholder-val="{{ true }}">
 <div style="padding: var(--spacing-1) 0">
-<a href="console-home-all.dc.html" role="menuitemradio" aria-checked="{{allOn}}" onClick="{{pickAll}}" class="dd-item" style="display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; padding: var(--spacing-2) var(--spacing-3); border-radius: var(--radius-md); background: {{allBg}}; text-decoration: none">
+<a href="{{allHref}}" role="menuitemradio" aria-checked="{{allOn}}" onClick="{{pickAll}}" class="dd-item" style="display: flex; align-items: center; gap: var(--spacing-2); box-sizing: border-box; padding: var(--spacing-2) var(--spacing-3); border-radius: var(--radius-md); background: {{allBg}}; text-decoration: none">
 <span style="display: flex; flex-direction: column; gap: var(--spacing-1); flex: 1; min-width: 0">
 <span class="text-sm" style="font-weight: 500; color: var(--foreground)">All locations</span>
 <span class="text-xs" style="color: var(--muted-foreground)">10 locations · Group view</span>
@@ -179,15 +179,28 @@ input::placeholder{color:var(--placeholder-foreground);opacity:1}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"staff":{"editor":"boolean","default":false},"initialSearch":{"editor":"text","default":""},"reviewExamples":{"editor":"boolean","default":false},"current":{"editor":"text","default":"all"},"menu":{"editor":"enum","options":["date-range","location","locations","account"],"default":"date-range"},"selected":{"editor":"enum","options":["Last 7 Days","Last 30 Days","Last 90 Days","Custom Range"],"default":"Last 30 Days"},"locked":{"editor":"boolean","default":false},"customOpen":{"editor":"boolean","default":false},"customError":{"editor":"text","default":""},"lockedHref":{"editor":"text","default":""},"phase2":{"editor":"boolean","default":false},"onPick":{"editor":null},"request":{"editor":null},"staffContext":{"editor":null},"$preview":{"width":240,"height":160}}'>
+<script type="text/x-dc" data-dc-script data-props='{"locationContext":{"editor":null},"staff":{"editor":"boolean","default":false},"initialSearch":{"editor":"text","default":""},"reviewExamples":{"editor":"boolean","default":false},"current":{"editor":"text","default":"all"},"menu":{"editor":"enum","options":["date-range","location","locations","account"],"default":"date-range"},"selected":{"editor":"enum","options":["Last 7 Days","Last 30 Days","Last 90 Days","Custom Range"],"default":"Last 30 Days"},"locked":{"editor":"boolean","default":false},"customOpen":{"editor":"boolean","default":false},"customError":{"editor":"text","default":""},"lockedHref":{"editor":"text","default":""},"phase2":{"editor":"boolean","default":false},"onPick":{"editor":null},"request":{"editor":null},"staffContext":{"editor":null},"$preview":{"width":240,"height":160}}'>
 class Component extends DCLogic {
   renderVals() {
     const menu = this.props.menu ?? 'date-range';
     const selected = this.props.selected ?? 'Last 30 Days';
     const query = new URLSearchParams(window.location.search);
     const staff = this.props.staff === true || this.props.staff === 'true' || query.get('role') === 'staff';
-    const teamParams = new URLSearchParams('revision=20261211-team-cell-padding14');
+    const formerOwner = query.get('formerOwner');
+    const ownsOthers = formerOwner === 'partial';
+    const lopez = !formerOwner && (staff || query.get('role') === 'new-owner');
+    const recipient = window.tpPortal?.owner;
+    const teamParams = new URLSearchParams('revision=20261221-staff-context');
+    if (recipient) {
+      teamParams.set('role', 'new-owner');
+      for (const key of ['handover','place','city']) if (query.has(key)) teamParams.set(key, query.get(key));
+    }
     if (staff) teamParams.set('role', 'staff');
+    if (ownsOthers) {
+      teamParams.set('offer', 'accepted');
+      teamParams.set('formerOwner', formerOwner);
+      for (const key of ['place','city']) if (query.has(key)) teamParams.set(key, query.get(key));
+    }
     if (query.has('flow')) teamParams.set('flow', '');
     const teamHref = 'p3-team.dc.html' + (teamParams.size ? '?' + teamParams.toString() : '');
     const m = { daterange: menu === 'date-range', location: menu === 'location', locations: menu === 'locations', account: menu === 'account' };
@@ -207,7 +220,17 @@ class Component extends DCLogic {
     const approved = new Set();
     const waiting = new Set();
     const declined = new Set();
-    if (staff && m.locations) {
+    if (recipient && m.locations) {
+      groups = groups.map(g => ({...g, items:g.items.filter(([name]) => window.tpPortal.received.some(loc => loc.name === name))}))
+        .filter(g => g.items.length);
+    } else if (formerOwner && m.locations) {
+
+      approved.add('Sierra Pass Travel Center');
+      approved.add('Sierra Pass · Las Vegas');
+      const kept = groups.flatMap(g => g.items).filter(([name]) => approved.has(name));
+      const owned = groups.map(g => ({...g, items:g.items.filter(([name]) => !approved.has(name))})).filter(g => g.items.length);
+      groups = [{state:'Staff access', items:kept}, ...(ownsOthers ? owned : [])];
+    } else if (staff && m.locations) {
       const catalog = new Map(groups.flatMap(g => g.items.map(([name, city, plan]) => [name, {city, plan}])));
       const cities = new Map();
       if (query.has('flow')) {
@@ -268,11 +291,18 @@ class Component extends DCLogic {
         state, items: items.sort(([a], [b]) => a.localeCompare(b))
       })).sort((a, b) => a.state === 'Other' ? 1 : b.state === 'Other' ? -1 : a.state.localeCompare(b.state));
     }
+
+    const context = this.props.locationContext;
+    if (context) {
+      const states = [...new Set(context.items.map(l => l.city.slice(-2)))].sort();
+      groups = states.map(state => ({state,items:context.items.filter(l => l.city.endsWith(state))
+        .map(l => [l.name,l.city,l.plan,l.detail]).sort(([a],[b]) => a.localeCompare(b))}));
+    }
     const demo = this.props.reviewExamples === true || this.props.reviewExamples === 'true';
     let savedLocation = null;
     if (!demo) { try { savedLocation = window.sessionStorage.getItem(staff ? 'tp-staff-location' : 'tp-current-location'); } catch (_) {} }
     const invited = staff && window.inviteResult?.state === 'accepted' ? window.inviteResult.name : null;
-    const cur = result?.name ?? this.state?.currentLocation ?? invited ?? savedLocation ?? this.props.current ?? 'all';
+    const cur = context?.current ?? result?.name ?? this.state?.currentLocation ?? invited ?? (formerOwner || recipient ? this.props.current : savedLocation) ?? this.props.current ?? 'all';
 
     const staffHref = (name, city) => {
       if (approved.has(name)) return 'console-home-merge.dc.html?role=staff' + staffContext;
@@ -282,7 +312,7 @@ class Component extends DCLogic {
       return 'p3-staff-request-status.dc.html?' + params + staffContext;
     };
     const p2 = this.props.phase2 === true || this.props.phase2 === 'true';
-    const PLAN_TONE = { Basic: ['color-mix(in srgb, var(--muted) 95%, var(--muted-foreground))', 'var(--emphasis-foreground)'], Trial: ['var(--info-muted)', 'var(--info)'], Plus: ['var(--brand)', 'var(--brand-foreground)'], 'Payment failed': ['var(--destructive-muted)', 'var(--destructive)'], Canceled: ['var(--warning-callout)', 'var(--warning)'] };
+    const PLAN_TONE = { Premium: ['var(--brand-ink)','var(--brand-foreground)'], Basic: ['color-mix(in srgb, var(--muted) 95%, var(--muted-foreground))', 'var(--emphasis-foreground)'], Trial: ['var(--info-muted)', 'var(--info)'], Plus: ['var(--brand)', 'var(--brand-foreground)'], 'Payment failed': ['var(--destructive-muted)', 'var(--destructive)'], Canceled: ['var(--warning-callout)', 'var(--warning)'] };
     const searchValue = (this.state || {}).q ?? this.props.initialSearch ?? '';
     const q = searchValue.trim().toLowerCase();
 
@@ -308,11 +338,15 @@ class Component extends DCLogic {
           name, nameParts: parts(name), cityParts: parts(status || city),
           cityFg: review ? 'var(--warning-icon)' : status === 'Not approved' ? 'var(--destructive)' : 'var(--muted-foreground)',
           on: name === cur, bg: name === cur ? 'color-mix(in srgb, var(--accent) 75%, var(--background))' : 'transparent',
-          planBadge: (staff || p2) && !!plan && !status,
+          planBadge: (staff || p2 || !!formerOwner) && !!plan && !status,
           planLabel: (plan || '').replace(/\b[a-z]/g, letter => letter.toUpperCase()),
           planBg: tone[0], planFg: tone[1],
-          href: staff ? staffHref(name, city) : p2 ? 'console-home-merge.dc.html' : 'console-home.dc.html',
+          href: recipient ? 'console-home-merge.dc.html?' + new URLSearchParams({role:'new-owner', place:name, city,
+            ...(query.has('handover') ? {handover:query.get('handover')} : {})})
+            : formerOwner ? 'console-home-merge.dc.html?' + new URLSearchParams({formerOwner, role:approved.has(name) ? 'staff' : 'owner', place:name, city})
+            : context ? context.items.find(l => l.name === name)?.href : staff ? staffHref(name, city) : p2 ? 'console-home-merge.dc.html' : 'console-home.dc.html',
           pick: (event) => {
+            if (context || formerOwner || recipient) return;
             if (demo || name === cur) event.preventDefault();
             if (staff && !approved.has(name)) {
               this.props.onPick?.(name);
@@ -399,7 +433,7 @@ class Component extends DCLogic {
 
     const line = 'inset 0 -2px 0 var(--brand)';
     const locationCount = groups.reduce((n, g) => n + g.items.length, 0);
-    return { searchValue, menuClass: menu === 'locations' ? 'dd-locations' : '', pickAll: () => { try { window.sessionStorage.removeItem('tp-current-location'); } catch (_) {} }, searchPlaceholder: 'Search ' + locationCount + (locationCount === 1 ? ' location' : ' locations'), customOn, calOpen, calAria: calOpen ? 'true' : 'false', months, weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+    return { allHref: context?.allHref || 'console-home-all.dc.html', searchValue, menuClass: menu === 'locations' ? 'dd-locations' : '', pickAll: () => { if (context) return; try { window.sessionStorage.removeItem('tp-current-location'); } catch (_) {} }, searchPlaceholder: 'Search ' + locationCount + (locationCount === 1 ? ' location' : ' locations'), customOn, calOpen, calAria: calOpen ? 'true' : 'false', months, weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
       startText: cS ? fmt(cS, true) : 'Start date', endText: cE ? fmt(cE, true) : 'End date', fieldAria: 'Date range: ' + (cS ? fmt(cS, true) : 'start date') + ' to ' + (cE ? fmt(cE, true) : 'end date'),
       startFg: cS ? 'var(--foreground)' : 'var(--placeholder-foreground)', endFg: cE ? 'var(--foreground)' : 'var(--placeholder-foreground)',
 
@@ -408,9 +442,9 @@ class Component extends DCLogic {
       toggleCal: () => this.setState({ cal: !calOpen }), unhover: () => { if (st0.hv) this.setState({ hv: null }); },
       prevDis, nextDis, prevFg: prevDis ? 'var(--disabled-foreground)' : 'var(--foreground)', nextFg: nextDis ? 'var(--disabled-foreground)' : 'var(--foreground)',
       prevCur: prevDis ? 'not-allowed' : 'pointer', nextCur: nextDis ? 'not-allowed' : 'pointer', prevMonth: () => { if (!prevDis) this.setState({ vM: leftM - 1 }); }, nextMonth: () => { if (!nextDis) this.setState({ vM: leftM + 1 }); },
-      teamHref, ownerMenu: !staff, addLocationHref: 'p1-find-business.dc.html?state=typing&acct=' + (staff ? 'staff' : 'owner'), acctName: staff ? 'Maria Lopez' : 'Maria Garcia',
-      acctEmail: staff ? 'maria.lopez@sierrapass.com' : 'maria@sierrapass.com',
-      m, ranges, locked, showLocationActions: !q && (!staff || approved.size > 0), showAll: !staff && !q && !p2, groups: shown, noMatch: !!q && !shown.length, q: searchValue, search: (v) => this.setState({ q: v }), searchEv: (e) => this.setState({ q: (e && e.target ? e.target.value : '') }), allOn: cur === 'all', allBg: cur === 'all' ? 'color-mix(in srgb, var(--accent) 75%, var(--background))' : 'transparent', width: menu === 'account' ? '240px' : menu === 'location' ? '228px' : menu === 'locations' ? '340px' : menu === 'date-range' ? '300px' : 'auto' };
+      teamHref, ownerMenu: !staff || ownsOthers, addLocationHref: 'p1-find-business.dc.html?state=typing&acct=' + (staff && !ownsOthers ? 'staff' : 'owner'), acctName: recipient ? recipient.name : lopez ? 'Maria Lopez' : 'Maria Garcia',
+      acctEmail: recipient ? recipient.email : lopez ? 'maria.lopez@sierrapass.com' : 'maria@sierrapass.com',
+      m, ranges, locked, showLocationActions: !q && (!staff || approved.size > 0), showAll: !staff && !q && (!p2 || !!context), groups: shown, noMatch: !!q && !shown.length, q: searchValue, search: (v) => this.setState({ q: v }), searchEv: (e) => this.setState({ q: (e && e.target ? e.target.value : '') }), allOn: cur === 'all', allBg: cur === 'all' ? 'color-mix(in srgb, var(--accent) 75%, var(--background))' : 'transparent', width: menu === 'account' ? '240px' : menu === 'location' ? '228px' : menu === 'locations' ? '340px' : menu === 'date-range' ? '300px' : 'auto' };
   }
 }
 </script>

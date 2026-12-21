@@ -18,6 +18,9 @@ body:has(.invite-result[open]) { overflow: hidden; }
 .invite-result h2 { margin: 0; font-weight: 600; text-wrap: balance; outline: none; }
 .invite-result p { margin: var(--spacing-2) 0 0; color: var(--muted-foreground); line-height: 1.5; overflow-wrap: anywhere; }
 .invite-result strong { font-weight: 600; color: var(--foreground); }
+.invite-result.transfer { width: 480px; }
+.invite-result.transfer p { text-wrap: pretty; }
+.invite-result .transfer-billing { margin-top: var(--spacing-4); padding-top: var(--spacing-4); border-top: 1px solid var(--divider); }
 .invite-result .invite-action { max-width: 100%; width: 192px; margin: var(--spacing-6) auto 0; }
 @media (max-width: 30rem) { .invite-result { padding: var(--spacing-6); } }
 </style></helmet>
@@ -26,6 +29,11 @@ body:has(.invite-result[open]) { overflow: hidden; }
 <img class="invite-art" src="{{art}}" alt="" width="80" height="80">
 <h2 id="invite-title" tabindex="-1" class="text-xl">{{title}}</h2>
 <div id="invite-description" class="text-sm">
+<sc-if value="{{transfer}}">
+<p>{{transferSummary}}</p>
+<p><strong>{{accessText}}</strong></p>
+<p class="transfer-billing">{{billing}}</p>
+</sc-if>
 <sc-if value="{{success}}">
 <p>You now have staff access to<br><strong>{{name}}</strong>{{citySuffix}}.</p>
 <p>You can start managing this location from your dashboard.</p>
@@ -35,7 +43,7 @@ body:has(.invite-result[open]) { overflow: hidden; }
 <p>{{next}}</p>
 </sc-if>
 </div>
-<div class="invite-action"><dc-import name="Button" label="Got It" href="#" size="lg" full-width="{{ true }}" on-press="{{dismiss}}" hint-size="100%,40px"></dc-import></div>
+<div class="invite-action"><dc-import name="Button" label="{{actionLabel}}" href="#" size="lg" full-width="{{ true }}" on-press="{{dismiss}}" hint-size="100%,40px"></dc-import></div>
 </dialog>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"result":{"editor":null},"$preview":{"width":560,"height":420}}'>
@@ -47,15 +55,17 @@ class Component extends DCLogic {
   }
   componentWillUnmount() { this.dialog?.close(); }
   renderVals() {
-    const {state, name, city} = this.props.result || {};
+    const {state, name, city, transferSummary, accessText, billing, actionLabel} = this.props.result || {};
+    const transfer = state === 'transferred';
     const success = state === 'accepted';
     const unavailable = state === 'unavailable';
     const dismiss = e => { e.preventDefault(); this.dialog.close(); };
     return {
-      name, citySuffix: city ? ' in ' + city : '', success, warning: !success,
-      dialogClass: success ? 'invite-result' : 'invite-result warning',
-      art: success ? 'assets/1ba397bf5fda6dbe406d6f275effbf91.svg' : 'assets/f73d098efb63b402ef92469263a1c374.svg',
-      title: success ? 'Invitation accepted!' : unavailable ? 'Invitation unavailable' : 'Can’t accept invitation',
+      name, citySuffix: city ? ' in ' + city : '', success, warning: !success && !transfer,
+      transfer, transferSummary, accessText, billing, actionLabel: actionLabel || 'Got It',
+      dialogClass: transfer ? 'invite-result transfer' : success ? 'invite-result' : 'invite-result warning',
+      art: success || transfer ? 'assets/1ba397bf5fda6dbe406d6f275effbf91.svg' : 'assets/f73d098efb63b402ef92469263a1c374.svg',
+      title: transfer ? 'Ownership offer · Accepted' : success ? 'Invitation accepted!' : unavailable ? 'Invitation unavailable' : 'Can’t accept invitation',
       reason: unavailable ? 'This invitation has expired or is no longer available.' : 'This account owns a location or has an ownership claim under review, so it can’t join as staff.',
       next: unavailable ? 'Ask the owner to send you a new invitation.' : 'Ask the owner to send the invitation to a different email address.',
       dismiss, backdrop: e => {

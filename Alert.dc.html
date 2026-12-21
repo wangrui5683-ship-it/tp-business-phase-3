@@ -61,24 +61,29 @@
 </sc-if>
 
 <sc-if value="{{v.note}}" hint-placeholder-val="{{ false }}">
-<div role="note" style="display: flex; align-items: flex-start; gap: calc(var(--spacing) * 2.5); box-sizing: border-box; width: 100%; padding: calc(var(--spacing) * 3.5); border-radius: var(--radius-lg); background: var(--canvas); color: var(--foreground)">
-<sc-if value="{{hasIcon}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; flex: none; margin-top: 2px; color: var(--foreground)"><dc-import name="Icon" icon="{{icon}}" size="16" hint-size="16px,16px"></dc-import></span></sc-if>
-<div style="display: flex; flex-direction: column; gap: var(--spacing-1); min-width: 0">
-<sc-if value="{{hasTitle}}" hint-placeholder-val="{{ true }}"><span class="text-sm" style="font-weight: {{noteWeight}}; color: var(--foreground)">{{title}}</span></sc-if>
-<span class="text-sm" style="color: var(--muted-foreground)">{{message}}</span>
+<div role="note" style="display: flex; align-items: flex-start; gap: calc(var(--spacing) * 2.5); box-sizing: border-box; width: 100%; padding: var(--alert-note-padding, calc(var(--spacing) * 3.5)); border-radius: var(--radius-lg); background: var(--canvas); color: var(--foreground)">
+<sc-if value="{{hasIcon}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; flex: none; margin-top: var(--alert-note-icon-offset, 2px); color: var(--alert-note-icon, var(--foreground))"><dc-import name="Icon" icon="{{icon}}" size="16" hint-size="16px,16px"></dc-import></span></sc-if>
+<div style="display: flex; flex-direction: column; gap: var(--alert-note-gap, var(--spacing-1)); min-width: 0">
+<sc-if value="{{hasTitle}}" hint-placeholder-val="{{ true }}"><span class="{{noteTitleClass}}" style="font-weight: var(--alert-note-weight, {{noteWeight}}); color: var(--alert-note-title, var(--foreground))">{{title}}<sc-if value="{{noteStatus}}"> · <span style="color: var(--alert-note-status, inherit)">{{noteStatus}}</span></sc-if></span></sc-if>
+<span class="text-sm" style="color: var(--muted-foreground)"><sc-if value="{{plainNote}}" hint-placeholder-val="{{ true }}">{{message}}</sc-if><sc-for list="{{noteParts}}" as="part" hint-placeholder-count="0"><span style="font-weight: {{part.weight}}; color: {{part.color}}">{{part.text}}</span></sc-for></span>
 </div>
 </div>
 </sc-if>
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["destructive","warning","success","note"],"default":"destructive"},"icon":{"editor":"enum","options":["none","info","lock","shield-check","circle-help","check"],"default":"info"},"title":{"editor":"text","default":"We couldn’t confirm you manage this location"},"message":{"editor":"text","default":"The proof you sent is registered to a different company than the one on the listing."},"actionLabel":{"editor":"text","default":""},"href":{"editor":"text","default":""},"$preview":{"width":560,"height":72}}'>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["destructive","warning","success","note"],"default":"destructive"},"icon":{"editor":"enum","options":["none","info","lock","shield-check","circle-help","check","clock","circle-check","circle-alert"],"default":"info"},"title":{"editor":"text","default":"We couldn’t confirm you manage this location"},"message":{"editor":"text","default":"The proof you sent is registered to a different company than the one on the listing."},"noteStatus":{"editor":null},"messageParts":{"editor":null},"actionLabel":{"editor":"text","default":""},"href":{"editor":"text","default":""},"$preview":{"width":560,"height":72}}'>
 class Component extends DCLogic {
   renderVals() {
     const variant = this.props.variant ?? 'destructive';
     const icon = this.props.icon ?? 'info';
     const title = this.props.title ?? 'We couldn’t confirm you manage this location';
     const action = this.props.actionLabel ?? '';
+    const noteStatus = this.props.noteStatus || '';
+    const noteParts = variant === 'note' && Array.isArray(this.props.messageParts)
+      ? this.props.messageParts.map(({text, emphasis}) => ({
+          text, weight: emphasis ? 500 : 400, color: emphasis ? 'var(--foreground)' : 'inherit',
+        })) : [];
     const v = {};
     v[variant] = true;
     return {
@@ -87,6 +92,8 @@ class Component extends DCLogic {
       hasIcon: icon !== 'none',
       title,
       hasTitle: title !== '',
+      noteStatus, noteTitleClass: noteStatus ? 'text-base' : 'text-sm',
+      noteParts, plainNote: !noteParts.length,
       noteWeight: icon !== 'none' ? 500 : 600,
       message: this.props.message ?? 'The proof you sent is registered to a different company than the one on the listing.',
       actionLabel: action,

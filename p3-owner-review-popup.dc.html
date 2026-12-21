@@ -9,7 +9,7 @@
 <script src="_runtime/support.js"></script>
 <link rel="stylesheet" href="ds/tpb/tokens.css">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="p3-staff-access.css?revision=20261211-request-gradient">
+<link rel="stylesheet" href="p3-staff-access.css?revision=20261217-review-spacing">
 </head>
 <body style="margin: 0">
 <x-dc>
@@ -22,11 +22,9 @@
 .or-permission-icon { display: inline-flex; flex: 0 0 16px; height: 16px; margin-top: 1px; color: var(--subtle-foreground); }
 .or-permission-icon.is-granted { color: var(--brand); }
 .or-permission-icon svg { display: block; }
-.or-act{display:flex;align-items:center;justify-content:flex-end;gap:var(--spacing-2);padding-top:var(--spacing-5)}
 .or-bar{position:absolute;z-index:9;left:50%;bottom:var(--spacing-6);transform:translateX(-50%);display:flex;align-items:center;gap:var(--spacing-3);padding:var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-4);border-radius:var(--radius-full);background:var(--inverse);color:var(--inverse-foreground);box-shadow:var(--shadow-2xl)}
 
 .or-root { container: owner / inline-size; }
-.or-root .or-scrim { background: color-mix(in srgb, var(--inverse) 27%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 .or-dlg {
   position: relative; box-sizing: border-box; width: 550px; max-width: 100%;
   max-height: calc(100dvh - 48px); overflow: auto; overscroll-behavior: contain;
@@ -55,16 +53,13 @@
   background: var(--staff-request-gradient);
   background-attachment: local;
 }
-.or-review-head { padding: var(--spacing-6) var(--gutter) var(--spacing-8); }
+.or-review-head { padding: var(--gutter) var(--gutter) var(--spacing-8); }
 .or-review-head .or-heading { margin: 0; padding-right: var(--spacing-8); line-height: 1.16; font-weight: 600; letter-spacing: -.035em; }
 .or-review-head .or-subtitle { font-size: var(--review-copy-size); font-weight: 400; margin: var(--spacing-1) 0 0; line-height: 1.45; }
 .or-permissions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--spacing-6); padding: var(--spacing-8) var(--gutter); }
 .or-permissions h3 { margin: 0; font-size: var(--text-base); font-weight: 600; line-height: 22px; }
 .or-permissions ul { display: grid; gap: var(--spacing-4); margin: var(--spacing-4) 0 0; padding: 0; list-style: none; }
 .or-permissions li { display: flex; align-items: flex-start; gap: var(--spacing-2); font-size: var(--review-copy-size); font-weight: 500; line-height: 18px; }
-.or-act { margin-top: var(--spacing-5); gap: var(--spacing-3); }
-.or-review-footer { flex: none; background: var(--background); }
-.or-review-footer .or-act { margin: 0; padding: var(--spacing-4) var(--gutter); border: 0; }
 .or-root .or-scrim:has(.or-decision) {
   padding: var(--spacing-8) var(--spacing-5); background: var(--overlay);
   -webkit-backdrop-filter: none; backdrop-filter: none;
@@ -86,13 +81,18 @@
   --primary-hover: color-mix(in srgb, var(--destructive) 88%, var(--foreground));
 }
 .or-decision.or-outcome {
-  width: 480px; padding: var(--spacing-8); align-items: center; gap: var(--spacing-6); text-align: center;
+  width: 480px; padding: var(--spacing-8) var(--spacing-6); align-items: center; gap: var(--spacing-4); text-align: center;
+  background: linear-gradient(to bottom, var(--brand-muted), var(--background) 48%);
 }
-.or-outcome-art { display: block; flex: none; width: 88px; height: 88px; }
+.or-decision.or-outcome.warning {
+  background: linear-gradient(to bottom, var(--warning-muted), var(--background) 48%);
+}
+.or-outcome > .sc-host:has(.staff-dialog-close) { display: contents; }
+.or-outcome-art { display: block; flex: none; width: var(--spacing-20); height: var(--spacing-20); }
 .or-outcome-copy { display: grid; gap: var(--spacing-2); }
-.or-outcome-copy h2 { margin: 0; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.or-outcome-copy h2 { margin: 0; font-weight: 600; text-wrap: balance; }
 .or-outcome-copy p { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--muted-foreground); text-wrap: pretty; }
-.or-outcome-actions { display: grid; justify-items: center; gap: var(--spacing-4); }
+.or-outcome-actions { margin-top: var(--spacing-2); display: grid; justify-items: center; gap: var(--spacing-4); }
 .or-outcome-primary { width: 192px; max-width: 100%; }
 @container owner (width < 30rem) {
   .or-root .or-scrim { padding: var(--spacing-3); }
@@ -125,7 +125,7 @@
 <section class="or-permissions" aria-label="Permissions">
 <div><h3>Staff permissions</h3>
 <ul>
-<li><span class="or-permission-icon is-granted" aria-hidden="true"><dc-import name="Icon" icon="circle-check" size="16" hint-size="16px,16px"></dc-import></span><span>Edit the listing （fields follow the location's plan）</span></li>
+<li><span class="or-permission-icon is-granted" aria-hidden="true"><dc-import name="Icon" icon="circle-check" size="16" hint-size="16px,16px"></dc-import></span><span>Edit the listing (fields follow the location’s plan)</span></li>
 <li><span class="or-permission-icon is-granted" aria-hidden="true"><dc-import name="Icon" icon="circle-check" size="16" hint-size="16px,16px"></dc-import></span><span>Update parking status</span></li>
 <li><span class="or-permission-icon is-granted" aria-hidden="true"><dc-import name="Icon" icon="circle-check" size="16" hint-size="16px,16px"></dc-import></span><span>Reply to reviews</span></li>
 <li><span class="or-permission-icon is-granted" aria-hidden="true"><dc-import name="Icon" icon="circle-check" size="16" hint-size="16px,16px"></dc-import></span><span>See Home and Insights</span></li>
@@ -169,9 +169,9 @@
 </sc-if>
 
 <sc-if value="{{isOutcome}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-labelledby="or-out-title" aria-describedby="or-out-description" class="or-dlg or-decision or-outcome" onClick="{{stop}}">
+<div role="dialog" aria-modal="true" aria-labelledby="or-out-title" aria-describedby="or-out-description" class="or-dlg or-decision or-outcome {{outTone}}" onClick="{{stop}}">
 <dc-import name="StaffDialogClose" on-close="{{close}}" floating="{{ true }}" hint-size="36px,36px"></dc-import>
-<img class="or-outcome-art" src="{{outArt}}" width="88" height="88" alt="">
+<img class="or-outcome-art" src="{{outArt}}" width="80" height="80" alt="">
 <header class="or-outcome-copy">
 <h2 id="or-out-title" class="text-xl">{{title}}</h2>
 <p id="or-out-description">{{outText}}</p>
@@ -288,6 +288,7 @@ class Component extends DCLogic {
       decline: () => { save('declined'); this.setState({ open: true, step: 'declined', done: Object.assign({}, done, { [idx]: 'declined' }), reason: '' }); },
       hasNext, primaryLabel: hasNext ? 'Next' : 'Done',
       primaryAction: hasNext ? reviewNext : () => this.dismiss(),
+      outTone: approved ? '' : 'warning',
       outArt: approved ? './assets/1ba397bf5fda6dbe406d6f275effbf91.svg' : './assets/f73d098efb63b402ef92469263a1c374.svg',
       outText: step === 'closed' ? r.first + ' now has an ownership claim or owns a location. This account can no longer receive staff access.' : approved
         ? `${r.first} can now work on ${r.location.split(' · ')[0]} with staff access. We emailed ${r.first}.`

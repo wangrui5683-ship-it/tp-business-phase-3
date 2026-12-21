@@ -9,6 +9,7 @@
 <script src="./_runtime/support.js"></script>
 <link rel="stylesheet" href="ds/tpb/tokens.css">
 <script src="p3-invitation.js?v=20261214-staff-entry"></script>
+<script src="p3-portal.js"></script>
 </head>
 <body>
 <x-dc>
@@ -121,7 +122,7 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <section style="display: flex; flex-direction: column; box-sizing: border-box; border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-sm); padding: calc(var(--spacing) * 5.5) var(--spacing-6)">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3)">
 <h2 class="text-base" style="display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); margin: 0; font-weight: 600"><span>Driver Reviews</span><dc-import name="InfoTip" title="Driver reviews" text="{{reviewsTip.text}}" sections="{{reviewsTip.sections}}" align="end" size="16" hint-size="16px,16px"></dc-import></h2>
-<dc-import name="Button" variant="link" size="sm" label="View Reviews" href="console-reviews.dc.html" hint-size="84px,20px"></dc-import>
+<dc-import name="Button" variant="link" size="sm" label="View Reviews" href="{{reviewsHref}}" hint-size="84px,20px"></dc-import>
 </div>
 <sc-if value="{{hasData}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: baseline; justify-content: flex-start; gap: var(--spacing-3); margin-top: var(--spacing-4)">
@@ -138,7 +139,7 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <div style="display: flex; flex-direction: column; gap: var(--spacing-1)">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3); min-height: 32px">
 <h2 class="text-base" style="margin: 0; font-weight: 600; white-space: nowrap">Your Local Market</h2>
-<sc-if value="{{marketFull}}" hint-placeholder-val="{{ false }}"><span style="flex: none"><dc-import name="Button" variant="outline" size="sm" label="View Insights" icon="arrow-right" icon-position="end" href="console-insights.dc.html" hint-size="128px,32px"></dc-import></span></sc-if>
+<sc-if value="{{marketFull}}" hint-placeholder-val="{{ false }}"><span style="flex: none"><dc-import name="Button" variant="outline" size="sm" label="View Insights" icon="arrow-right" icon-position="end" href="{{insightsHref}}" hint-size="128px,32px"></dc-import></span></sc-if>
 </div>
 <p class="text-sm" style="margin: 0; color: var(--muted-foreground)">{{marketSub}}</p>
 </div>
@@ -262,6 +263,8 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;status&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;No data yet&quot;, &quot;Basic · listing incomplete&quot;, &quot;Basic · all Basic fields filled&quot;, &quot;On free trial&quot;, &quot;Trial · card removed&quot;, &quot;Trial ended&quot;, &quot;Plus&quot;, &quot;Payment failed · declined&quot;, &quot;Payment failed · no card&quot;], &quot;default&quot;: &quot;Plus&quot;}, &quot;collapsed&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false}, &quot;locationOpen&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false}, &quot;rangeMenu&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;closed&quot;, &quot;open&quot;, &quot;custom-error&quot;], &quot;default&quot;: &quot;closed&quot;}, &quot;drop&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false}, &quot;market&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;above&quot;, &quot;below&quot;, &quot;none&quot;], &quot;default&quot;: &quot;above&quot;}, &quot;area&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;near&quot;, &quot;state&quot;, &quot;country&quot;], &quot;default&quot;: &quot;near&quot;}, &quot;listing&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;as status&quot;, &quot;complete&quot;], &quot;default&quot;: &quot;as status&quot;}, &quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 1320}}">
 class Component extends DCLogic {
   renderVals() {
+    const portal = window.tpPortal;
+    const link = portal?.link || (href => href);
 
 
     const STATUS = [['new', 'No data yet'], ['newplus', 'No data yet · Plus'], ['free', 'Basic · listing incomplete'], ['freeok', 'Basic · all Basic fields filled'], ['trial', 'On free trial'], ['trialnc', 'Trial · card removed'], ['ended', 'Trial ended'], ['starter', 'Plus'], ['payfail', 'Payment failed · declined'], ['paynone', 'Payment failed · no card']];
@@ -334,9 +337,9 @@ class Component extends DCLogic {
     const stepMiss = payFailed ? miss.filter((k) => ['banner', 'video', 'desc'].indexOf(k) < 0) : miss;
     const items = ORDER[hs].map((k) => I[k]);
     const allSteps = items.filter((x) => x[0]).concat(stepMiss.map((k) => ['', ...SF[k]]), items.filter((x) => !x[0]))
-      .map((x, k) => ({ icon: x[1], title: x[0] === 'warn' ? x[2] + ' · Action needed' : x[2], detail: x[3], action: x[4], href: x[5], variant: k === 0 || x[0] ? 'default' : 'outline' }));
+      .map((x, k) => ({ icon: x[1], title: x[0] === 'warn' ? x[2] + ' · Action needed' : x[2], detail: x[3], action: x[4], href: link(x[5]), variant: k === 0 || x[0] ? 'default' : 'outline' }));
 
-    const nd = miss.length ? { text: 'We show a trend once drivers see your stop regularly. Complete your listing so drivers have what they need to choose you.', btn: 'Complete Listing', href: 'console-listing-info.dc.html', hasBtn: true }
+    const nd = miss.length ? { text: 'We show a trend once drivers see your stop regularly. Complete your listing so drivers have what they need to choose you.', btn: 'Complete Listing', href: link('console-listing-info.dc.html'), hasBtn: true }
       : basicPlan ? { text: 'We show a trend once drivers see your stop regularly. Promote your location to show above Basic stops on the map.', btn: 'Promote My Location', href: 'console-promote.dc.html', hasBtn: true }
       : { text: 'We show a trend once drivers see your stop regularly.', btn: '', href: '', hasBtn: false };
 
@@ -348,21 +351,12 @@ class Component extends DCLogic {
     const VIEWS = SEEN.map((v, i) => Math.round(v * (0.142 + 0.012 * Math.sin(i * 1.7))));
     const ACTS = SEEN.map((v, i) => Math.round(v * (0.021 + 0.003 * Math.cos(i * 1.3))));
     const prev = (arr) => arr.map((v, i) => Math.round(v * (0.86 + 0.05 * Math.sin(i * 0.9 + 1))));
-    const goTo = starter ? 'console-insights-proto.dc.html' : 'console-promote.dc.html';
+    const goTo = starter || portal?.staff ? link('console-insights-proto.dc.html') : 'console-promote.dc.html';
     const all = !!(this.state || {}).all;
     const dash = (label, icon, note) => ({ label, note, value: '—', sub: label === 'Driver reviews' ? 'No reviews yet' : 'Not enough data yet' });
 
     const collapsed = this.props.collapsed === true || this.props.collapsed === 'true';
-    let locationDescription = 'Sierra Pass Travel Center · Lodi, CA';
-    if (new URLSearchParams(location.search).get('role') === 'staff') {
-      try {
-        const name = window.sessionStorage.getItem('tp-staff-location');
-        if (name) locationDescription = [name, window.sessionStorage.getItem('tp-staff-city')].filter(Boolean).join(' · ');
-      } catch (_) {}
-    }
-    if (window.inviteResult?.state === 'accepted') {
-      locationDescription = [window.inviteResult.name, window.inviteResult.city].filter(Boolean).join(' · ');
-    }
+    const locationDescription = portal?.description || 'Sierra Pass Travel Center · Lodi, CA';
     const locOpen = this.props.locationOpen === true || this.props.locationOpen === 'true';
     return {
       inviteResult: window.inviteResult, locationDescription, collapsed, locOpen, sideHint: collapsed ? '64px,900px' : '260px,900px',
@@ -381,7 +375,9 @@ class Component extends DCLogic {
       fakeMetric: { rank: 9, total: 17, label: 'Location Views', value: '8,800', def: 'Times your listing appeared in search and on the map', med: '7,100', fill: '62%', median: '50%' },
 
       starter, free: !starter, rangeLabel: rangeMenu === 'custom-error' ? 'Aug 10 \u2013 Sep 15, 2026' : 'Last 7 Days', rangeText: 'Sep 17 – Sep 23', trendTip: tips.trend,
-      analysisHref: starter ? 'console-insights-proto.dc.html' : 'console-promote.dc.html',
+      analysisHref: goTo,
+      reviewsHref: portal?.active ? link('console-reviews-proto.dc.html') : 'console-reviews.dc.html',
+      insightsHref: portal?.active ? link('console-insights-proto.dc.html') : 'console-insights.dc.html',
       ...(() => {
         const M = [
 

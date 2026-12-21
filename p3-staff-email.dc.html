@@ -30,7 +30,7 @@ body{margin:0;background:var(--canvas)}
 </style>
 </helmet>
 <div class="staff-email">
-<dc-import name="StaffEmailEnvelope" subject="{{subject}}" preheader="{{preview}}" to="{{to}}" date="Dec 2, 2026" sender="Trucker Path Business" sender-email="" sender-icon="assets/c696642fd938bec4d47916d2f74bbbb3.svg" hint-size="100%,190px"></dc-import>
+<dc-import name="StaffEmailEnvelope" subject="{{subject}}" preheader="{{preview}}" to="{{to}}" date="{{date}}" sender="Trucker Path Business" sender-email="" sender-icon="assets/c696642fd938bec4d47916d2f74bbbb3.svg" hint-size="100%,190px"></dc-import>
 <div class="staff-email-card">
 <dc-import name="EmailHeader" hint-size="100%,70px"></dc-import>
 <div class="staff-email-body">
@@ -44,6 +44,14 @@ body{margin:0;background:var(--canvas)}
 <div class="staff-email-row"><dt>Phone</dt><dd>(209) 555-0186</dd></div>
 </dl>
 </sc-if>
+<sc-if value="{{isOffer}}" hint-placeholder-val="{{ false }}">
+<dl class="staff-email-details">
+<div class="staff-email-row"><dt>Location</dt><dd>Sierra Pass Travel Center · Lodi, CA</dd></div>
+<div class="staff-email-row"><dt>From</dt><dd>Maria Garcia · Owner</dd></div>
+<div class="staff-email-row"><dt>Plan</dt><dd>Plus · stays billed to Maria Garcia until Maria turns off renewal</dd></div>
+<div class="staff-email-row"><dt>Works until</dt><dd>Dec 23, 2026</dd></div>
+</dl>
+</sc-if>
 <sc-if value="{{next}}"><p>{{next}}</p></sc-if>
 <sc-if value="{{hasCta}}"><div style="display:flex;padding:4px 0"><dc-import name="Button" variant="default" size="lg" label="{{cta}}" href="{{ctaHref}}" on-press="{{selectApprovedLocation}}" hint-size="180px,40px"></dc-import></div></sc-if>
 </div>
@@ -51,7 +59,7 @@ body{margin:0;background:var(--canvas)}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["owner-request","staff-approved","staff-declined"],"default":"owner-request"},"$preview":{"width":1000,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["owner-request","staff-approved","staff-declined","staff-invite","staff-removed","owner-offer","owner-accepted","owner-declined"],"default":"owner-request"},"$preview":{"width":1000,"height":900}}'>
 class Component extends DCLogic {
 
 
@@ -82,6 +90,21 @@ class Component extends DCLogic {
         line: transfer ? 'Sierra Pass Travel Center changed owners on Trucker Path, so the team that managed it no longer has access.' : 'The account owner removed your staff access to Sierra Pass Travel Center. You no longer have access to this location on Trucker Path Business.',
         next: transfer ? 'If you still work there, ask the new account owner to add you.' : 'If you think this is a mistake or still need access, talk to the account owner directly.',
         fine: 'You get this email because you had staff access to Sierra Pass Travel Center on Trucker Path Business.' },
+
+      'owner-offer': { to: 'maria.lopez@sierrapass.com', hi: 'Maria', subject: 'Maria Garcia wants to make you the owner of Sierra Pass Travel Center', preview: 'Nothing changes until you accept. The offer works until Dec 23, 2026.',
+        line: 'Maria Garcia wants to hand Sierra Pass Travel Center in Lodi, CA to you on Trucker Path Business. As the owner, you manage plans, billing, promotions and the team.',
+        next: 'Staff at this location keep their access. Nothing changes until you accept.',
+        cta: 'Review Offer', ctaHref: 'p3-ownership-offer.dc.html',
+        fine: 'This offer works for 7 days, until Dec 23, 2026. If you don’t have a Trucker Path Business account with this email, you create one when you open the link. Didn’t expect this offer? You can ignore this email.' },
+      'owner-accepted': { to: 'maria@sierrapass.com', hi: 'Maria', subject: 'Maria Lopez is now the owner of Sierra Pass Travel Center', preview: 'Your ownership offer was accepted.',
+        line: 'Maria Lopez accepted your offer, so Sierra Pass Travel Center now belongs to their account. You’re staff there now.',
+        next: 'The Plus plan on Sierra Pass Travel Center stays billed to your Visa •••• 4242 until you turn off renewal in Billing.',
+        cta: 'Go To Billing', ctaHref: 'console-billing.dc.html',
+        fine: 'You get this email because you sent an ownership offer on Trucker Path Business.' },
+      'owner-declined': { to: 'maria@sierrapass.com', hi: 'Maria', subject: 'Maria Lopez declined your ownership offer', preview: 'You still own Sierra Pass Travel Center.',
+        line: 'Maria Lopez declined your offer to make them the owner of Sierra Pass Travel Center. You still own it, and nothing changed.',
+        cta: 'View Team', ctaHref: 'p3-team.dc.html',
+        fine: 'You get this email because you sent an ownership offer on Trucker Path Business.' },
     };
     const E = emails[k] || emails["owner-request"];
     let fl = false; try { fl = new URLSearchParams(location.search).has('flow'); } catch (_) {}
@@ -111,7 +134,9 @@ class Component extends DCLogic {
         sessionStorage.setItem('tp-staff-city', request?.city || (name === 'Sierra Pass Travel Center' ? 'Lodi, CA' : ''));
       } catch (_) {}
     };
-    return Object.assign({}, E, { selectApprovedLocation, hasCta: !!E.cta, isRequest: k === 'owner-request' });
+    const ownership = ['owner-offer','owner-accepted','owner-declined'].includes(k);
+    return {...E, date: ownership ? 'Dec 16, 2026' : 'Dec 2, 2026', selectApprovedLocation,
+      hasCta: !!E.cta, isRequest: k === 'owner-request', isOffer: k === 'owner-offer'};
   }
 }
 </script>

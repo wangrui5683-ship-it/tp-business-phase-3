@@ -6,10 +6,24 @@
 <title>Team</title>
 <script src="_runtime/react.js"></script>
 <script src="_runtime/react-dom.js"></script>
-<script src="_runtime/support.js"></script>
+<script>
+
+  const formerOwner = new URLSearchParams(location.search).get('formerOwner');
+  if (formerOwner === 'all') location.replace('console-home-merge.dc.html?role=staff&formerOwner=all');
+  if (formerOwner === 'none') location.replace('p1-find-business.dc.html?acct=new');
+
+  Promise.allSettled(['AppSidebar', 'DropdownMenu', 'SiteHeader', 'Alert', 'Input', 'Select', 'Avatar', 'Checkbox', 'RadioGroupItem', 'StaffLocationPicker', 'StaffRequestPerson', 'StaffApplicantCard', 'p3-owner-review-popup'].map(name =>
+    fetch('./' + name + '.dc.html', {cache: 'reload'})
+  )).then(() => {
+    const runtime = document.createElement('script');
+    runtime.src = '_runtime/support.js';
+    document.head.appendChild(runtime);
+  });
+</script>
 <link rel="stylesheet" href="ds/tpb/tokens.css">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="p3-staff-access.css?revision=20261211-layer-gradient">
+<link rel="stylesheet" href="p3-staff-access.css?revision=20261217-review-spacing">
+<script src="p3-portal.js"></script>
 </head>
 <body style="margin: 0">
 <x-dc>
@@ -113,7 +127,7 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
   .tm-history{animation:tm-history-in .22s ease-out}
   @keyframes tm-history-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
 }
-.tm-dlg.tm-locations-dialog{width:548px;gap:0;padding:0;overflow:hidden;border-radius:var(--radius-xl)}
+.tm-dlg.tm-locations-dialog{width:548px;gap:0;padding:0;overflow:hidden;border-radius:var(--radius-2xl)}
 .tm-locations-head{display:flex;align-items:flex-start;gap:var(--spacing-3);padding:var(--spacing-6);border-bottom:1px solid var(--border);background:var(--background)}
 .tm-location-heading{flex:1;min-width:0;overflow-wrap:anywhere}
 .tm-locations-dialog .slp-list:has(.slp-managed){max-height:min(calc(var(--spacing) * 116),max(calc(var(--spacing) * 32),100dvh - 260px))}
@@ -134,6 +148,7 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
 .tm-invite-fields-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--spacing-4)}
 .tm-location-field{display:grid;gap:var(--spacing-2)}
 .tm-location-field p{margin:0}
+.tm-invite-module[aria-labelledby="tm-invite-locations-label"]{--slp-leading-gap:var(--spacing-3)}
 @media(max-width:480px){.tm-invite-fields-row{grid-template-columns:1fr}}
 .tm-assignment-body{--slp-leading-gap:var(--spacing-3);min-height:0;overflow-y:auto;padding:var(--spacing-6);display:grid;gap:var(--spacing-3)}
 .tm-assignment-footer{flex:none;padding:var(--spacing-4) var(--spacing-6);border-top:1px solid var(--border)}
@@ -142,10 +157,150 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
 .tm-locked{display:inline-flex;align-items:center;gap:var(--spacing-2);height:36px;padding:0 var(--spacing-4);border-radius:var(--radius-md);background:var(--disabled);color:var(--disabled-foreground);font-weight:600;cursor:not-allowed}
 .tm-dl{display:grid;grid-template-columns:140px 1fr;gap:var(--spacing-3) var(--spacing-4);margin:0}
 .tm-dl dt{color:var(--muted-foreground)}.tm-dl dd{margin:0}
+
+
+.tm-action-menu.is-wide{width:212px}
+
+.tm-offers{container-type:inline-size;min-width:0}
+.tm-offers h2{margin:0;padding-bottom:var(--spacing-3);font-weight:600}
+.tm-offer{
+  --offer-indent:calc(var(--spacing) * 6.5);
+  --alert-note-padding:0;--alert-note-gap:var(--spacing-3);--alert-note-weight:700;
+  --alert-note-icon:var(--muted-foreground);--alert-note-icon-offset:var(--spacing-1);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
+  gap:var(--spacing-4) var(--spacing-5);padding:var(--spacing-4) var(--spacing-5);
+  background:var(--canvas);border-radius:var(--radius-lg);overflow-wrap:anywhere;
+}
+.tm-offer[data-status="waiting"]{--alert-note-icon:var(--status-pending-foreground);--alert-note-status:var(--status-pending-foreground)}
+.tm-offer[data-status="accepted"]{--alert-note-status:var(--status-active-foreground)}
+.tm-offer[data-status="declined"]{--alert-note-status:var(--status-rejected-foreground)}
+.tm-offers:has(h2) .tm-offer{--canvas:var(--background);border-radius:0;border-top:1px solid var(--divider);padding-inline:0}
+.tm-offer-copy{min-width:0}
+.tm-offer-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--spacing-1) var(--spacing-2);padding-inline-start:var(--offer-indent);margin-top:calc(var(--spacing) * 1.5);color:var(--muted-foreground)}
+.tm-offer[data-status="waiting"] .tm-offer-meta>span::after{content:"·";margin-inline-start:var(--spacing-2)}
+.tm-offer-toggle{display:inline-flex;align-items:center;gap:var(--spacing-1);padding:0;border:0;background:transparent;font:inherit;color:var(--brand-deep);font-weight:500;cursor:pointer;white-space:nowrap}
+.tm-offer-toggle:hover{text-decoration:underline}
+.tm-offer-toggle:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:var(--radius-sm)}
+.tm-offer-actions{display:flex;align-items:center;gap:var(--spacing-2)}
+.tm-offer[data-status="waiting"] .tm-offer-actions{justify-self:end}
+.tm-offer:not([data-status="waiting"]) .tm-offer-actions{margin-top:calc(-1 * var(--spacing))}
+.tm-offer-details{grid-column:1 / -1;margin-inline-start:var(--offer-indent);grid-template-columns:max-content minmax(0,1fr);gap:var(--spacing-3) var(--spacing-5)}
+.tm-offer-details dd{min-width:0}
+.tm-offer-details ol{margin:0;padding-inline-start:var(--spacing-4);list-style:decimal outside}
+.tm-offer-details ol:has(>li:only-child){padding-inline-start:0;list-style:none}
+.tm-offer-details li::marker{color:var(--muted-foreground)}
+.tm-offer-details li+li{margin-top:var(--spacing-2)}
+@container(max-width:660px){
+  .tm-offer{column-gap:var(--spacing-2)}
+  .tm-offer[data-status="waiting"] .tm-offer-copy{grid-column:1 / -1}
+  .tm-offer[data-status="waiting"] .tm-offer-actions{grid-column:1 / -1}
+  .tm-offer-details{grid-template-columns:minmax(0,1fr);gap:var(--spacing-1)}
+  .tm-offer-details dd+dt{margin-top:var(--spacing-1)}
+  .tm-offer[data-status="waiting"] .tm-offer-meta>span::after{content:none}
+}
+html:has(.tm-transfer){overflow:hidden}
+.tm-scrim.tm-transfer-layer{justify-content:flex-end;align-items:stretch;padding:0;overflow:hidden}
+.tm-dlg.tm-transfer{width:min(100%,640px);max-height:none;border-radius:0}
+.tm-transfer .tm-invite-body{flex:1 1 auto;overscroll-behavior:contain;scroll-padding-block:var(--spacing-6)}
+@media(prefers-reduced-motion:no-preference){
+  .tm-transfer{animation:tm-history-in .22s ease-out}
+}
+.tm-transfer .tm-invite-module,.tm-transfer .tm-invite-fields{grid-template-columns:minmax(0,1fr);gap:var(--spacing-3)}
+.tm-transfer .tm-invite-module+.tm-invite-module{margin-top:var(--spacing-5);padding-top:var(--spacing-5)}
+.tm-transfer .tm-invite-head>div{min-width:0;overflow-wrap:anywhere}
+.tm-transfer .tm-invite-actions{padding-block:var(--spacing-4)}
+.tm-transfer .tm-transfer-setup .tm-invite-module{gap:var(--spacing-4)}
+.tm-transfer .tm-transfer-setup .tm-invite-module+.tm-invite-module{margin-top:var(--spacing-6);padding-top:var(--spacing-6)}
+.tm-transfer-setup .tm-invite-module-header{gap:var(--spacing-2)}
+.tm-transfer-person{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3);padding:var(--spacing-4);background:var(--canvas);border-radius:var(--radius-lg)}
+.tm-transfer-radios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-4)}
+.tm-transfer-radios [role=radio]>.tm-choice,.tm-choice>.sc-host,.tm-choice>.sc-host>div{height:100%}
+.tm-transfer-radios [role=radio]:focus-visible{border-radius:var(--radius-lg)}
+.tm-dlg h2[tabindex="-1"]:focus{outline:none}
+.tm-transfer h2+p,.tm-transfer .tm-hint,.tm-transfer .tm-invite-module-header p{text-wrap:pretty}
+.tm-transfer-count{display:flex;align-items:baseline;justify-content:space-between;gap:var(--spacing-2);flex-wrap:wrap}
+.tm-transfer-count span{font-weight:500;color:var(--brand-deep)}
+.tm-transfer-setup{--slp-leading-gap:var(--spacing-3)}
+.tm-owner .tm-main:has(.tm-offer){padding-bottom:var(--spacing-8)}
+
+.tm-dlg .slp-list:has(.slp-option){
+  --picker-rows:4;--picker-inset:var(--spacing-2);--picker-gap:0px;
+  --row-height:calc(2 * var(--text-sm) * var(--text-sm--line-height) + var(--picker-gap) + 2 * var(--picker-inset));
+  max-height:calc(var(--picker-rows) * (var(--row-height) + 1px) + 1px);
+  gap:0;align-content:start;overflow:auto;background:var(--background);
+  border:1px solid var(--border);border-radius:var(--radius-xl);
+}
+.tm-dlg .tm-transfer-setup .slp-list:has(.slp-option){--picker-inset:var(--spacing-4);--picker-gap:var(--spacing-1)}
+.tm-dlg .slp-option{border-radius:0;background:transparent;padding:var(--picker-inset) var(--spacing-3)}
+.tm-transfer-setup .slp-option{padding-inline:var(--spacing-4)}
+.tm-dlg .slp-option .slp-copy{gap:var(--picker-gap)}
+.tm-dlg .slp-option+.slp-option{border-top:1px solid var(--divider)}
+.tm-dlg .slp-option:enabled:hover{background:var(--canvas)}
+.tm-dlg .slp-option[aria-checked="true"]{background:var(--brand-muted)}
+.tm-dlg :is(.slp-list,.tm-transfer-locations)::-webkit-scrollbar{width:var(--spacing-1)}
+.tm-dlg :is(.slp-list,.tm-transfer-locations)::-webkit-scrollbar-track{background:var(--muted);border-radius:var(--radius-full)}
+.tm-dlg :is(.slp-list,.tm-transfer-locations)::-webkit-scrollbar-thumb{background:var(--placeholder-foreground);border-radius:var(--radius-full)}
+.tm-transfer .slp-option:disabled .slp-copy,.tm-transfer .slp-option:disabled .slp-address{color:var(--subtle-foreground)}
+.tm-transfer .slp-option:disabled .slp-check{opacity:.5}
+.tm-summary{grid-template-columns:max-content minmax(0,1fr);padding:var(--spacing-4);gap:calc(1.5 * var(--spacing)) var(--spacing-5);background:var(--canvas);border-radius:var(--radius-lg)}
+.tm-summary dd{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.tm-transfer-locations{--summary-rows:4;--summary-gap:calc(var(--spacing) * .5);
+  max-height:calc((1lh + var(--summary-gap)) * var(--summary-rows) - var(--summary-gap));overflow-y:auto;
+  margin:0;padding-inline-start:var(--spacing-6);list-style:decimal outside;font-variant-numeric:tabular-nums}
+.tm-transfer-locations li+li{margin-top:var(--summary-gap)}
+.tm-transfer-locations li::marker{color:var(--muted-foreground)}
+.tm-plan-rows{display:grid;border:1px solid var(--divider);border-radius:var(--radius-lg);overflow:hidden}
+.tm-plan-row{display:flex;align-items:baseline;justify-content:space-between;gap:var(--spacing-3);padding:var(--spacing-3) var(--spacing-4)}
+.tm-plan-row strong{font-weight:500}
+.tm-plan-row+.tm-plan-row{border-top:1px solid var(--divider)}
+.tm-plan-row span:last-child{color:var(--muted-foreground);text-align:right;font-variant-numeric:tabular-nums}
+.tm-plan-agree label{gap:var(--spacing-3) !important}
+.tm-hint{margin:0;color:var(--muted-foreground)}
+@media(max-height:1039px){
+  .tm-dlg .tm-transfer-setup .slp-list:has(.slp-option){--picker-rows:3;--picker-inset:var(--spacing-3)}
+  .tm-transfer .tm-invite-module+.tm-invite-module{margin-top:var(--spacing-4);padding-top:var(--spacing-4)}
+  .tm-plan-row{padding-block:var(--spacing-2)}
+  .tm-transfer-locations{--summary-rows:3}
+}
+@media(max-height:949px){
+  .tm-transfer .tm-invite-head,.tm-transfer .tm-invite-body{padding-block:var(--spacing-4)}
+  .tm-transfer .tm-invite-head .staff-dialog-close{margin-top:0}
+  .tm-transfer .tm-transfer-setup .tm-invite-module{gap:var(--spacing-3)}
+  .tm-transfer .tm-transfer-setup .tm-invite-module+.tm-invite-module{margin-top:var(--spacing-4);padding-top:var(--spacing-4)}
+  .tm-transfer-person{padding-block:var(--spacing-3)}
+}
+@media(max-height:859px){
+  .tm-dlg .tm-transfer-setup .slp-list:has(.slp-option){--picker-rows:2;--picker-inset:var(--spacing-2)}
+  .tm-invite-dialog:not(.tm-transfer) .slp-list:has(.slp-option){--picker-rows:3}
+  .tm-invite-dialog:not(.tm-transfer) .tm-invite-actions{padding-block:var(--spacing-4)}
+}
+@media(min-width:641px) and (max-height:889px){
+  .tm-transfer .tm-transfer-confirm .tm-invite-module+.tm-invite-module{margin-top:var(--spacing-3);padding-top:var(--spacing-3)}
+  .tm-transfer .tm-transfer-confirm .tm-invite-module{gap:var(--spacing-2)}
+  .tm-transfer .tm-transfer-confirm [aria-labelledby="tm-tc-pw"]{grid-template-columns:1.3fr 1fr;gap:var(--spacing-5);align-items:center}
+  .tm-transfer-confirm .tm-summary{padding-block:var(--spacing-3);row-gap:var(--spacing-1)}
+  .tm-transfer-confirm .tm-plan-row{padding-block:calc(var(--spacing) * 1.5)}
+}
+@media(max-width:640px),(max-height:759px){
+  .tm-dlg .slp-list:has(.slp-option),.tm-transfer-locations{max-height:none;overflow:clip}
+}
+@media(max-width:640px){
+  .tm-transfer .tm-invite-head,.tm-transfer .tm-invite-body,.tm-transfer .tm-invite-actions{padding:var(--spacing-4)}
+  .tm-transfer-radios,.tm-summary{grid-template-columns:minmax(0,1fr)}
+  .tm-summary{row-gap:var(--spacing-1)}
+  .tm-summary dd+dt{margin-top:var(--spacing-2)}
+  .tm-plan-row{flex-direction:column;gap:var(--spacing-1)}
+  .tm-plan-row span:last-child{text-align:left}
+}
+@media(max-height:540px){
+  .tm-dlg.tm-transfer{overflow:auto}
+  .tm-transfer .tm-invite-body{overflow:visible;flex:none;border-bottom:0}
+  .tm-transfer .tm-invite-actions{position:sticky;bottom:0;background:var(--background);border-top:1px solid var(--border)}
+}
 </style>
 </helmet>
 <div class="{{pageClass}}" style="display: flex; flex-wrap: wrap; min-height: 100vh; background: {{pageBackground}}; font-family: var(--font-sans); color: var(--foreground)">
-<dc-import name="AppSidebar" phase3="{{ true }}" active="none" hint-size="260px,900px"></dc-import>
+<dc-import name="AppSidebar" phase2="{{ true }}" active="none" hint-size="260px,900px"></dc-import>
 
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
 <dc-import name="SiteHeader" title="Team" staff="{{isStaff}}" hint-size="100%,56px"></dc-import>
@@ -154,7 +309,7 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
 
 <div class="tm-page-head">
 <div style="display: flex; flex-direction: column; gap: var(--spacing-1)">
-<h1 class="text-title" style="margin: 0; font-weight: 700; letter-spacing: -0.022em">Team</h1>
+<h1 class="text-title-lg" style="margin: 0; font-weight: 700; letter-spacing: -0.022em">Team</h1>
 <p class="text-sm" style="margin: 0; color: var(--muted-foreground)">{{intro}}</p>
 </div>
 <div class="tm-header-actions">
@@ -193,6 +348,47 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
 </section>
 </sc-if>
 
+
+<sc-if value="{{hasOffers}}">
+<section class="tm-offers" aria-label="Ownership transfers">
+<sc-if value="{{multipleOffers}}"><h2 class="text-base">Ownership transfers · {{offerCount}}</h2></sc-if>
+<sc-for list="{{ownershipOffers}}" as="o" hint-placeholder-count="0">
+<div class="tm-offer text-sm" data-status="{{o.status}}">
+<div class="tm-offer-copy">
+<dc-import name="Alert" variant="note" icon="{{o.icon}}" title="Ownership offer" note-status="{{o.stateLabel}}" message="{{o.summary}}" message-parts="{{o.parts}}" hint-size="100%,48px"></dc-import>
+<div class="tm-offer-meta">
+<sc-if value="{{o.caption}}"><span>{{o.caption}}</span></sc-if>
+<button class="tm-offer-toggle" type="button" aria-controls="{{o.controls}}" aria-expanded="{{o.expanded}}" onClick="{{o.toggleDetails}}">{{o.toggleLabel}}<dc-import name="Icon" icon="{{o.chevron}}" size="14" hint-size="14px,14px"></dc-import></button>
+</div>
+</div>
+<div class="tm-offer-actions">
+<sc-if value="{{o.waiting}}">
+<button type="button" class="tm-ghost tm-more" aria-label="{{o.moreLabel}}" aria-expanded="{{o.menuExpanded}}" onClick="{{o.toggleMenu}}"><span class="tm-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<sc-if value="{{o.menuOpen}}">
+<div class="tm-action-menu" style="left: {{menuX}}; top: {{menuY}}">
+<button type="button" class="tm-ghost danger" onClick="{{o.dismiss}}"><dc-import name="Icon" icon="x" size="16" hint-size="16px,16px"></dc-import>Cancel Offer</button>
+</div>
+</sc-if>
+<dc-import name="Button" variant="outline" icon="mail" label="Resend" href="#" on-press="{{o.resend}}" hint-size="96px,36px"></dc-import>
+</sc-if>
+<sc-if value="{{o.decided}}"><dc-import name="Button" variant="ghost" size="icon-sm" icon="x" label="Dismiss" href="#" on-press="{{o.dismiss}}" hint-size="32px,32px"></dc-import></sc-if>
+</div>
+<sc-if value="{{o.open}}">
+<dl class="tm-dl tm-offer-details" id="{{o.detailsId}}">
+<sc-if value="{{o.contact}}"><dt>Recipient</dt><dd>{{o.contact}}</dd></sc-if>
+<dt>Locations</dt><dd><ol><sc-for list="{{o.places}}" as="loc"><li>{{loc.name}} <span class="tm-sub">· {{loc.address}}</span></li></sc-for></ol></dd>
+<sc-if value="{{o.decided}}">
+<dt>Sent</dt><dd>{{o.sent}}</dd>
+<dt>Your access</dt><dd>{{o.access}}</dd>
+<sc-if value="{{o.billing}}"><dt>Billing</dt><dd>{{o.billing}}</dd></sc-if>
+</sc-if>
+</dl>
+</sc-if>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
 <sc-if value="{{isOwner}}" hint-placeholder-val="{{ true }}">
 <section class="tm-members" aria-label="Members">
 <div class="tm-toolbar text-sm">
@@ -211,16 +407,15 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
 <td class="tm-badge-cell"><dc-import name="Badge" variant="{{m.statusVariant}}" label="{{m.status}}" hint-size="80px,20px"></dc-import></td>
 <td class="tm-location-col"><div class="tm-location-value"><sc-if value="{{m.locationCount}}"><dc-import name="Button" variant="link" label="{{m.locationCount}}" href="#" on-press="{{m.openLocations}}" hint-size="24px,32px"></dc-import></sc-if><sc-if value="{{m.canAssign}}"><dc-import name="Button" variant="link" label="Assign" href="#" on-press="{{m.assignLocations}}" hint-size="54px,32px"></dc-import></sc-if><sc-if value="{{m.noCount}}"><span class="tm-missing">--</span></sc-if></div></td>
 <td>
-<sc-if value="{{m.you}}"><span class="tm-missing">--</span></sc-if>
-<sc-if value="{{m.canAct}}" hint-placeholder-val="{{ true }}">
 <button type="button" class="tm-ghost tm-more" data-menu-key="{{m.id}}" aria-label="{{m.moreLabel}}" aria-expanded="{{m.expanded}}" onClick="{{m.toggleMenu}}"><span class="tm-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <sc-if value="{{m.menuOpen}}" hint-placeholder-val="{{ false }}">
-<div class="tm-action-menu" style="left: {{menuX}}; top: {{menuY}}">
+<div class="tm-action-menu {{m.menuClass}}" style="left: {{menuX}}; top: {{menuY}}">
 <sc-if value="{{m.manage}}"><button type="button" class="tm-ghost" onClick="{{m.openLocations}}"><dc-import name="Icon" icon="map-pin" size="16"></dc-import>View Locations</button></sc-if>
+<sc-if value="{{m.canOwn}}" hint-placeholder-val="{{ false }}"><button type="button" class="tm-ghost" onClick="{{m.makeOwner}}"><dc-import name="Icon" icon="user-round" size="16" hint-size="16px,16px"></dc-import>Make Owner</button></sc-if>
+<sc-if value="{{m.you}}" hint-placeholder-val="{{ false }}"><button type="button" class="tm-ghost" onClick="{{m.transfer}}"><dc-import name="Icon" icon="user-round" size="16" hint-size="16px,16px"></dc-import>Transfer Ownership</button></sc-if>
 <sc-if value="{{m.singleInvite}}" hint-placeholder-val="{{ false }}"><button type="button" class="tm-ghost" onClick="{{m.resend}}"><dc-import name="Icon" icon="mail" size="16" hint-size="16px,16px"></dc-import>{{m.resendLabel}}</button></sc-if>
-<button type="button" class="tm-ghost danger" onClick="{{m.remove}}"><dc-import name="Icon" icon="{{m.removeIcon}}" size="16" stroke-width="1.8" hint-size="16px,16px"></dc-import>{{m.removeText}}</button>
+<sc-if value="{{m.canRemove}}" hint-placeholder-val="{{ true }}"><button type="button" class="tm-ghost danger" onClick="{{m.remove}}"><dc-import name="Icon" icon="{{m.removeIcon}}" size="16" stroke-width="1.8" hint-size="16px,16px"></dc-import>{{m.removeText}}</button></sc-if>
 </div>
-</sc-if>
 </sc-if>
 </td>
 </tr>
@@ -336,10 +531,10 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
 <div role="dialog" aria-modal="true" aria-labelledby="tm-inv-title" class="tm-dlg tm-invite-dialog" onClick="{{stop}}">
 <div class="tm-dlg-head tm-invite-head">
 <div style="flex: 1; display: flex; flex-direction: column; gap: var(--spacing-1)">
-<h2 id="tm-inv-title" class="text-xl" style="margin: 0; font-weight: 600">Invite staff</h2>
+<h2 tabindex="-1" id="tm-inv-title" class="text-xl" style="margin: 0; font-weight: 600">Invite staff</h2>
 <p class="text-sm tm-sub" style="margin: 0">Invite someone to your team. The invitation link works for 7 days.</p>
 </div>
-<dc-import name="StaffDialogClose" focus-on-mount="{{ true }}" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+<dc-import name="StaffDialogClose" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
 </div>
 <div class="tm-invite-body">
 <section class="tm-invite-module" aria-labelledby="tm-invite-details-title">
@@ -376,8 +571,8 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
 <div class="tm-scrim" onClick="{{closeDlg}}">
 <div role="dialog" aria-modal="true" aria-labelledby="tm-locations-title" class="tm-dlg tm-locations-dialog" onClick="{{stop}}">
 <div class="tm-locations-head">
-<div class="tm-location-heading"><h2 id="tm-locations-title" class="text-xl">{{locationMemberName}}’s locations</h2><p class="text-sm tm-sub">{{locationMemberEmail}}</p></div>
-<dc-import name="StaffDialogClose" focus-on-mount="{{ true }}" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+<div class="tm-location-heading"><h2 tabindex="-1" id="tm-locations-title" class="text-xl">{{locationMemberName}}’s locations</h2><p class="text-sm tm-sub">{{locationMemberEmail}}</p></div>
+<dc-import name="StaffDialogClose" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
 </div>
 <div class="tm-assignment-body">
 <sc-if value="{{hasLocations}}"><dc-import name="StaffLocationPicker" options="{{memberLocations}}" hint-size="100%,120px"></dc-import></sc-if>
@@ -399,8 +594,8 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
 <div class="tm-scrim" onClick="{{closeDlg}}">
 <div role="dialog" aria-modal="true" aria-labelledby="tm-assign-title" class="tm-dlg tm-locations-dialog" onClick="{{stop}}">
 <div class="tm-locations-head">
-<div class="tm-location-heading"><h2 id="tm-assign-title" class="text-xl">Assign locations</h2><p class="text-sm tm-sub">{{locationMemberName}} · {{locationMemberEmail}}</p></div>
-<dc-import name="StaffDialogClose" focus-on-mount="{{ true }}" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+<div class="tm-location-heading"><h2 tabindex="-1" id="tm-assign-title" class="text-xl">Assign locations</h2><p class="text-sm tm-sub">{{locationMemberName}} · {{locationMemberEmail}}</p></div>
+<dc-import name="StaffDialogClose" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
 </div>
 <div class="tm-assignment-body">
 <p class="text-sm tm-sub" style="margin:0">Select the locations this staff member can manage.</p>
@@ -421,10 +616,10 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
 <div role="dialog" aria-modal="true" aria-labelledby="tm-rm-title" class="tm-dlg" style="width: 440px" onClick="{{stop}}">
 <div class="tm-dlg-head">
 <div style="flex: 1; display: flex; flex-direction: column; gap: var(--spacing-1)">
-<h2 id="tm-rm-title" class="text-lg" style="margin: 0; font-weight: 600">{{rmTitle}}</h2>
+<h2 tabindex="-1" id="tm-rm-title" class="text-lg" style="margin: 0; font-weight: 600">{{rmTitle}}</h2>
 <p class="text-sm tm-sub" style="margin: 0">{{rmText}}</p>
 </div>
-<dc-import name="StaffDialogClose" focus-on-mount="{{ true }}" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+<dc-import name="StaffDialogClose" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
 </div>
 <div class="tm-dlg-act">
 <dc-import name="Button" variant="outline" label="{{rmBack}}" href="#" on-press="{{closeDlg}}" hint-size="80px,36px"></dc-import>
@@ -440,10 +635,10 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
 <div role="dialog" aria-modal="true" aria-labelledby="tm-lv-title" class="tm-dlg" style="width: 440px" onClick="{{stop}}">
 <div class="tm-dlg-head">
 <div style="flex: 1; display: flex; flex-direction: column; gap: var(--spacing-1)">
-<h2 id="tm-lv-title" class="text-lg" style="margin: 0; font-weight: 600">Leave Sierra Pass Travel Center?</h2>
+<h2 tabindex="-1" id="tm-lv-title" class="text-lg" style="margin: 0; font-weight: 600">Leave Sierra Pass Travel Center?</h2>
 <p class="text-sm tm-sub" style="margin: 0">You lose access right away. We let the owner know. To come back, you need to ask again.</p>
 </div>
-<dc-import name="StaffDialogClose" focus-on-mount="{{ true }}" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+<dc-import name="StaffDialogClose" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
 </div>
 <div class="tm-dlg-act">
 <dc-import name="Button" variant="outline" label="Cancel" href="#" on-press="{{closeDlg}}" hint-size="80px,36px"></dc-import>
@@ -453,18 +648,119 @@ html:has(.tm-review-layer,.tm-history-layer){overflow:hidden}
 </div>
 </sc-if>
 
+
+<sc-if value="{{transferOpen}}" hint-placeholder-val="{{ false }}">
+<div class="tm-scrim tm-transfer-layer" onClick="{{closeDlg}}">
+<div role="dialog" aria-modal="true" aria-labelledby="{{transferHeading}}" class="tm-dlg tm-invite-dialog tm-transfer" onClick="{{stop}}">
+<sc-if value="{{dlgTransfer}}">
+<div class="tm-dlg-head tm-invite-head">
+<div style="flex: 1; display: flex; flex-direction: column; gap: var(--spacing-2)">
+<h2 tabindex="-1" id="tm-tr-title" class="text-xl" style="margin: 0; font-weight: 600">Transfer ownership</h2>
+<p class="text-sm tm-sub" style="margin: 0">Hand locations to a team member, or to a new email of your own when you change the email you sign in with. Nothing changes until the new owner accepts.</p>
+</div>
+<dc-import name="StaffDialogClose" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+</div>
+<div class="tm-invite-body tm-transfer-setup">
+<section class="tm-invite-module" aria-labelledby="tm-tr-who">
+<div class="tm-invite-module-header"><h3 id="tm-tr-who" class="text-base">New owner</h3></div>
+<sc-if value="{{trFixed}}" hint-placeholder-val="{{ true }}">
+<div class="tm-transfer-person"><dc-import name="StaffRequestPerson" applicant="{{trPerson}}" member-avatar="{{ true }}" hint-size="100%,40px"></dc-import><dc-import name="Button" variant="link" label="Change" href="#" on-press="{{trChange}}" hint-size="60px,32px"></dc-import></div>
+</sc-if>
+<sc-if value="{{trFree}}" hint-placeholder-val="{{ false }}">
+<div class="tm-invite-fields">
+<dc-import name="Input" size="lg" label="Email" type="email" placeholder="name@company.com" value="{{trEmail}}" error="{{trEmailErr}}" state="{{trEmailState}}" on-change="{{setTrEmail}}" controlled-error="{{ true }}" on-blur="{{blurTrEmail}}" hint-size="100%,66px"></dc-import>
+<sc-if value="{{trHint}}"><p class="text-sm tm-hint">{{trHint}}</p></sc-if>
+</div>
+</sc-if>
+</section>
+<section class="tm-invite-module" aria-labelledby="tm-tr-locs">
+<div class="tm-invite-module-header">
+<div class="tm-transfer-count"><h3 id="tm-tr-locs" class="text-base">Locations to hand over</h3><span class="text-sm" aria-live="polite">{{trSelectionText}}</span></div>
+<p class="text-sm tm-sub">Staff at these locations keep their access. The new owner manages them on Team.</p>
+</div>
+<div class="tm-location-field"><dc-import name="StaffLocationPicker" options="{{trLocationOptions}}" on-change="{{setTrLocations}}" hint-size="100%,164px"></dc-import></div>
+<sc-if value="{{trSelectionText}}"><p class="text-xs tm-sub" style="margin:0">A location with a failed payment can’t be handed over until the payment is fixed in Billing.</p></sc-if>
+</section>
+<section class="tm-invite-module" aria-labelledby="tm-tr-me">
+<div class="tm-invite-module-header"><h3 id="tm-tr-me" class="text-base">After the transfer, you</h3></div>
+<div class="tm-transfer-radios" role="radiogroup" onKeyDown="{{radioKey}}" aria-labelledby="tm-tr-me">
+<div role="radio" tabindex="{{trStayTab}}" aria-checked="{{trStay}}" aria-label="Stay as staff" aria-description="You keep staff access to these locations: listing, parking, reviews and Insights.">
+<div class="tm-choice" aria-hidden="true"><dc-import name="RadioGroupItem" variant="card" checked="{{trStay}}" label="Stay as staff" description="You keep staff access to these locations: listing, parking, reviews and Insights." on-select="{{setStay}}" hint-size="100%,72px"></dc-import></div>
+</div>
+<div role="radio" tabindex="{{trLeaveTab}}" aria-checked="{{trLeave}}" aria-label="Leave these locations" aria-description="You lose access once the new owner accepts. Pick this when you move to a new sign-in email.">
+<div class="tm-choice" aria-hidden="true"><dc-import name="RadioGroupItem" variant="card" checked="{{trLeave}}" label="Leave these locations" description="You lose access once the new owner accepts. Pick this when you move to a new sign-in email." on-select="{{setLeave}}" hint-size="100%,72px"></dc-import></div>
+</div>
+</div>
+</section>
+</div>
+<div class="tm-dlg-act tm-invite-actions">
+<dc-import name="Button" variant="outline" label="Cancel" href="#" on-press="{{closeDlg}}" hint-size="80px,36px"></dc-import>
+<dc-import name="Button" label="Continue" state="{{trNextState}}" href="#" on-press="{{trNext}}" hint-size="100px,36px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{dlgTransferConfirm}}">
+<div class="tm-dlg-head tm-invite-head">
+<div style="flex: 1; display: flex; flex-direction: column; gap: var(--spacing-1)">
+<h2 tabindex="-1" id="tm-tc-title" class="text-lg" style="margin: 0; font-weight: 600">Confirm the transfer</h2>
+<p class="text-sm tm-sub" style="margin: 0">{{tcText}}</p>
+</div>
+<dc-import name="StaffDialogClose" on-close="{{closeDlg}}" hint-size="36px,36px"></dc-import>
+</div>
+<div class="tm-invite-body tm-transfer-confirm">
+<section class="tm-invite-module" aria-label="Summary">
+<dl class="tm-dl tm-summary text-sm">
+<dt>New owner</dt><dd>{{tcWho}}</dd>
+<dt>Locations</dt>
+<dd>
+<sc-if value="{{tcLong}}">
+<ol class="tm-transfer-locations">
+<sc-for list="{{tcAllLocs}}" as="loc"><li>{{loc.name}}</li></sc-for>
+</ol>
+</sc-if>
+<sc-if value="{{tcShort}}">{{tcLocs}}</sc-if>
+</dd>
+<dt>You</dt><dd>{{tcMe}}</dd>
+<dt>Offer works until</dt><dd>Dec 23, 2026 (7 days)</dd>
+</dl>
+</section>
+<sc-if value="{{tcHasPlans}}" hint-placeholder-val="{{ true }}">
+<section class="tm-invite-module" aria-labelledby="tm-tc-plans">
+<div class="tm-invite-module-header"><h3 id="tm-tc-plans" class="text-base">Plans on these locations</h3><p class="text-sm tm-sub">{{tcBillText}}</p></div>
+<div class="tm-plan-rows text-sm">
+<sc-for list="{{tcPlans}}" as="p" hint-placeholder-count="2"><div class="tm-plan-row"><span><strong>{{p.name}}</strong> · {{p.plan}}</span><span>{{p.bill}}</span></div></sc-for>
+</div>
+<sc-if value="{{tcNeedsAgree}}" hint-placeholder-val="{{ true }}">
+<div class="tm-plan-agree" role="checkbox" tabindex="0" aria-checked="{{trAgree}}" aria-label="{{tcAgreement}}" onKeyDown="{{agreeKey}}"><div aria-hidden="true"><dc-import name="Checkbox" variant="default" label="{{tcAgreement}}" checked="{{trAgree}}" on-change="{{toggleAgree}}" hint-size="100%,24px"></dc-import></div></div>
+</sc-if>
+</section>
+</sc-if>
+<section class="tm-invite-module" aria-labelledby="tm-tc-pw">
+<div class="tm-invite-module-header"><h3 id="tm-tc-pw" class="text-base">Confirm it’s you</h3><p class="text-sm tm-sub">The new owner gets plans, billing, promotions and the team for these locations.</p></div>
+<dc-import name="Input" size="lg" label="Password" type="password" placeholder="Enter your password" value="{{trPw}}" on-change="{{setTrPw}}" hint-size="100%,66px"></dc-import>
+</section>
+</div>
+<div class="tm-dlg-act tm-invite-actions">
+<dc-import name="Button" variant="outline" label="Back" href="#" on-press="{{trBack}}" hint-size="72px,36px"></dc-import>
+<dc-import name="Button" label="Send Offer" state="{{trSendState}}" href="#" on-press="{{sendOffer}}" hint-size="110px,36px"></dc-import>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{reviewOpen}}" hint-placeholder-val="{{ false }}">
 <div class="tm-review-layer"><dc-import name="p3-owner-review-popup" embedded="{{ true }}" request-index="{{reviewIndex}}" decisions="{{decisions}}" on-decision="{{onReviewDecision}}" flow="{{flow}}" on-close="{{closeReview}}" hint-size="100%,100%"></dc-import></div>
 </sc-if>
 <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="tm-toast-wrap" style="position:fixed;z-index:50;left:50%;bottom:var(--spacing-6);transform:translateX(-50%)"><dc-import name="Toast" variant="dark" message="{{toast}}" hint-size="240px,40px"></dc-import></div></sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["owner","staff"],"default":"owner"},"dialog":{"editor":"enum","options":["none","history","invite","remove","leave","locations","assign-locations","remove-location-access","cancel-location-invite"],"default":"none"},"$preview":{"width":1440,"height":960}}'>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["owner","staff"],"default":"owner"},"dialog":{"editor":"enum","options":["none","transfer","transfer-confirm","history","invite","remove","leave","locations","assign-locations","remove-location-access","cancel-location-invite"],"default":"none"},"$preview":{"width":1440,"height":960}}'>
 class Component extends DCLogic {
 
 
 
 
   componentDidMount() {
+    document.querySelector('.tm-scrim .tm-dlg h2[tabindex="-1"]')?.focus({preventScroll:true});
     document.getElementById('tm-history-title')?.focus({preventScroll:true});
     this._sync = () => this.setState({ tick: Date.now() });
     window.addEventListener('storage', this._sync);
@@ -476,9 +772,9 @@ class Component extends DCLogic {
       if (e.key === 'Tab') {
         const dialog = document.querySelector('.tm-scrim [role="dialog"]');
         if (!dialog) return;
-        const controls = [...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex="0"]')].filter(el => el.getClientRects().length && el.getAttribute('aria-disabled') !== 'true');
+        const controls = [...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),summary,[tabindex="0"]')].filter(el => el.getClientRects().length && el.getAttribute('aria-disabled') !== 'true');
         const first = controls[0], last = controls[controls.length - 1];
-        if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { e.preventDefault(); last?.focus(); }
+        if (e.shiftKey && (document.activeElement === first || document.activeElement.matches('h2[tabindex="-1"]') || !dialog.contains(document.activeElement))) { e.preventDefault(); last?.focus(); }
         else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) { e.preventDefault(); first?.focus(); }
         return;
       }
@@ -510,8 +806,11 @@ class Component extends DCLogic {
   }
   componentDidUpdate() {
     const dlg = this.state?.dlg;
+    if (dlg !== this._focusedDialog) {
+      document.querySelector('.tm-scrim .tm-dlg h2[tabindex="-1"]')?.focus({preventScroll:true});
+    }
     if (this._locationTrigger && this._focusedDialog !== dlg &&
-        !['history', 'invite', 'locations', 'assign-locations', 'remove-location-access', 'cancel-location-invite'].includes(dlg)) {
+        !['transfer', 'transfer-confirm', 'history', 'invite', 'locations', 'assign-locations', 'remove-location-access', 'cancel-location-invite'].includes(dlg)) {
       this._locationTrigger.focus({preventScroll:true});
       this._locationTrigger = null;
     }
@@ -528,12 +827,23 @@ class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
     const qs = (() => { try { return new URLSearchParams(location.search); } catch (_) { return new URLSearchParams(''); } })();
-    const staff = qs.get('role') === 'staff' || this.props.view === 'staff';
 
-    const flow = qs.has('flow') || (() => { try { return sessionStorage.getItem('p3flow-on') === '1'; } catch (_) { return false; } })();
+    const staff = (qs.get('role') === 'staff' && qs.get('formerOwner') !== 'partial') || this.props.view === 'staff';
+
+    const recipient = window.tpPortal.owner;
+    const partial = qs.get('formerOwner') === 'partial';
+    const atTransferredLocation = partial && qs.get('role') === 'staff';
+    const flow = !recipient && (qs.has('flow') || (() => { try { return sessionStorage.getItem('p3flow-on') === '1'; } catch (_) { return false; } })());
     let FL = null; if (flow) { try { FL = JSON.parse(localStorage.getItem('p3flow') || 'null') || { status: 'none' }; } catch (_) { FL = { status: 'none' }; } }
     let saved = null; if (flow) { try { saved = JSON.parse(localStorage.getItem('p3team') || 'null'); } catch (_) {} }
     const team = flow ? saved || {} : st;
+
+    const presetStatus = qs.get('offer');
+    const offers = team.offers ?? (['waiting','accepted','declined'].includes(presetStatus) ? [{
+      name:'James Carter', email:'james.carter@sierrapass.com', role:'Assistant manager',
+      locs:['lodi','vegas'], keepMe:'stay', status:presetStatus,
+    }] : []);
+    const moved = new Set(offers.filter(o => o.status === 'accepted').flatMap(o => o.locs));
     const added = team.added || [];
     const removed = team.removed || {};
     const left = !!team.left;
@@ -551,32 +861,24 @@ class Component extends DCLogic {
           locationNames: Object.fromEntries(Object.entries(locations).map(([id,loc]) => [id,loc.name])),
           locationCities: Object.fromEntries(Object.entries(locations).map(([id,loc]) => [id,loc.address.split(', ').slice(-2).join(', ').replace(/ \d{5}$/, '')])),
           added: next.added, removed: next.removed, left: next.left, baseChanges: next.baseChanges,
-          revokedLocations: next.revokedLocations, assignedLocations: next.assignedLocations,
+          revokedLocations: next.revokedLocations, assignedLocations: next.assignedLocations, offers: next.offers,
         }));
       } catch (_) {}
     };
     const editMember = (m, patch) => added.some(item => item.id === m.id)
       ? {added:added.map(item => item.id === m.id ? {...item,...patch} : item)}
       : {baseChanges:{...baseChanges,[m.id]:{...baseChanges[m.id],...patch}}};
-    const locations = {
-      lodi: {name: 'Sierra Pass Travel Center', address: '1250 S Cherokee Ln, Lodi, CA 95240'},
-      bakersfield: {name: 'Sierra Pass · Bakersfield', address: 'Bakersfield, CA'},
-      elpaso: {name: 'Sierra Pass · El Paso', address: '8401 Gateway Blvd E, El Paso, TX 79907'},
-      flagstaff: {name: 'Sierra Pass · Flagstaff', address: '2701 E Butler Ave, Flagstaff, AZ 86004'},
-      vegas: {name: 'Sierra Pass · Las Vegas', address: 'Las Vegas, NV'},
-      phoenix: {name: 'Sierra Pass · Phoenix', address: 'Phoenix, AZ'},
-      dallas: {name: 'Sierra Pass · Dallas', address: 'Dallas, TX'},
-      reno: {name: 'Sierra Pass · Reno', address: 'Reno, NV'},
-      fresno: {name: 'Fresno Truck Stop', address: 'Fresno, CA'},
-      kettleman: {name: 'Kettleman Plaza', address: 'Kettleman City, CA'},
-    };
-    let currentLocationId = 'lodi';
-    try {
-      const selected = sessionStorage.getItem('tp-current-location');
-      currentLocationId = Object.keys(locations).find(id => locations[id].name === selected) || 'lodi';
-    } catch (_) {}
+    const locations = window.tpPortal.locations;
+    const ownedEntries = Object.entries(locations).filter(([id]) => !moved.has(id) && (!recipient || recipient.ids.includes(id)));
+    const ownedIds = ownedEntries.map(([id]) => id);
+    let selected = window.tpPortal.name;
+    if (!partial && !recipient) {
+      try { selected = sessionStorage.getItem('tp-current-location'); } catch (_) {}
+    }
+    const currentLocationId = ownedIds.find(id => locations[id].name === selected);
+    const defaultInviteIds = atTransferredLocation ? [] : [currentLocationId || ownedIds[0]].filter(Boolean);
 
-    const available = (m,id) => Object.hasOwn(locations,id) && !revokedLocations[m.id]?.includes(id);
+    const available = (m,id) => ownedIds.includes(id) && !revokedLocations[m.id]?.includes(id);
     const activeIds = m => (assignedLocations[m.id] ?? (m.status === 'Active' ? m.locations || [] : [])).filter(id => available(m,id));
     const pendingIds = m => (m.pendingInvites ?? (m.status === 'Invite sent' ? m.locations || [] : []))
       .filter(id => available(m,id) && !activeIds(m).includes(id));
@@ -600,9 +902,16 @@ class Component extends DCLogic {
       { id: 'ana', locations: ['lodi'], name: 'Ana Torres', email: 'ana.torres@gmail.com', title: 'Office staff', status: 'Invite sent', added: 'Nov 30, 2026' },
       { id: 'riley', locations: ['vegas'], name: 'Riley Park', email: 'riley.park@example.com', title: 'Store manager', status: 'Invite sent', invitedAt:1, added: 'Nov 20, 2026' },
     ];
+    if (recipient) {
+      const previous = base[0];
+      base[0] = {...previous, name:recipient.name, email:recipient.email, added:'Dec 16, 2026'};
+      if (recipient.stay) base.splice(1, 0, {...previous, id:'former-owner', owner:false,
+        title:'', locations:recipient.ids, added:'Dec 16, 2026'});
+    }
 
     if (FL && FL.status === 'approved') base.splice(2, 0, { id: 'maria-l', locations:[Object.keys(locations).find(id => locations[id].name === FL.locationName) || 'lodi'], name: 'Maria Lopez', email: 'maria.lopez@sierrapass.com', title: FL.role || 'General manager', status: 'Active', added: 'Dec 2, 2026' });
-    const all = base.map(m => ({...m,...baseChanges[m.id]})).concat(added).filter((m) => !removed[m.id]);
+    const all = base.map(m => ({...m,...baseChanges[m.id]})).concat(added).filter(m => !removed[m.id] && (m.owner ||
+      ((!recipient || m.email !== recipient.email) && ((!recipient && !moved.size) || locationIds(m).length))));
     const q = st.q || '';
     const ql = q.trim().toLowerCase();
     const statusFilter = st.statusFilter || '';
@@ -614,6 +923,9 @@ class Component extends DCLogic {
     ];
     const decisions = st.decisions || {};
     const reqs = flow ? applicants.slice(0, FL?.status === 'pending' && !['owner','pending-owner'].includes(FL.accountRole) ? 1 : 0) : applicants.filter((r,i) => !decisions[i]);
+
+    const reqsHere = reqs.filter(r => r.email !== base[0].email &&
+      (recipient ? ownedEntries.some(([,loc]) => loc.name === r.location) : ![...moved].some(id => locations[id].name === r.location)));
 
 
     const flowRecord = r => ({
@@ -632,7 +944,8 @@ class Component extends DCLogic {
     const historyQuery = st.historyQuery ?? (qs.get('request') === 'reviewed' ? applicants[0].email : qs.get('historySearch') || '');
     const term = historyQuery.trim().toLowerCase();
     const historyTab = st.historyTab || 0;
-    const matched = history.filter(r => [r.name,r.email,r.location].join(' ').toLowerCase().includes(term));
+    const scopedHistory = recipient ? history.filter(r => ownedEntries.some(([,loc]) => r.location.startsWith(loc.name))) : history;
+    const matched = scopedHistory.filter(r => [r.name,r.email,r.location].join(' ').toLowerCase().includes(term));
     const approvedCount = matched.filter(r => r.status === 'approved').length;
     const historyRows = matched.filter(r => !historyTab || r.status === ['','approved','declined'][historyTab]).map(r => ({
       ...r, searchTerm:term, date:r.decided ? new Date(r.decided).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
@@ -663,7 +976,7 @@ class Component extends DCLogic {
     const invEmail = st.invEmail ?? (example?.[0] || '');
     const invName = st.invName ?? (example?.[1] || '');
     const email = invEmail.trim().toLowerCase();
-    const ownsLocation = ['tom.reyes@valleyfuel.com', 'maria@sierrapass.com', 'pending.owner@example.com'].includes(email);
+    const ownsLocation = ['tom.reyes@valleyfuel.com', base[0].email.toLowerCase(), 'pending.owner@example.com'].includes(email);
     const emailOk = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email);
     const dupe = all.find(m => m.email.toLowerCase() === email);
     const emailErr = !(st.emailTouched ?? !!example) ? '' : !emailOk ? 'Enter a valid email address.'
@@ -672,8 +985,8 @@ class Component extends DCLogic {
     const nameErr = st.nameTouched && !invName.trim() ? 'Enter their name.' : '';
 
     const initialSelection = (qs.get('selection') || '').split(',').filter(id => Object.hasOwn(locations,id));
-    const inviteIds = st.invLocationIds ?? (dlg === 'invite' ? (qs.has('selection') ? initialSelection : [currentLocationId]) : []);
-    const assignIds = (st.assignLocationIds ?? (dlg === 'assign-locations' ? initialSelection : [])).filter(id => locations[id] && !memberIds.includes(id));
+    const inviteIds = (st.invLocationIds ?? (dlg === 'invite' ? (qs.has('selection') ? initialSelection : defaultInviteIds) : [])).filter(id => ownedIds.includes(id));
+    const assignIds = (st.assignLocationIds ?? (dlg === 'assign-locations' ? initialSelection : [])).filter(id => ownedIds.includes(id) && !memberIds.includes(id));
     const selectedText = ids => ids.length + (ids.length === 1 ? ' location selected' : ' locations selected');
     const openAssignment = (member, event, returnToLocations = false) => {
       event?.preventDefault();
@@ -681,17 +994,17 @@ class Component extends DCLogic {
       this.setState({dlg: 'assign-locations', locationMemberId: member.id, assignLocationIds: [], assignReturn: returnToLocations, menuId: null});
     };
     const returnToLocations = st.assignReturn ?? (qs.get('dialog') === 'assign-locations');
-    const closeDlg = () => this.setState({menuId:null, dlg: locationAction || (dlg === 'assign-locations' && returnToLocations) ? 'locations' : 'none'});
+    const closeDlg = () => this.setState({menuId:null, trPw:'', trAgree:false, dlg: locationAction || (dlg === 'assign-locations' && returnToLocations) ? 'locations' : 'none'});
     this._closeDlg = closeDlg;
     const canSend = !staff && emailOk && !dupe && !ownsLocation && !!invName.trim() && inviteIds.length > 0;
-    const toggleMenu = (event,key,twoActions) => {
+    const toggleMenu = (event,key,actionCount,width = 176) => {
       if (st.menuId === key) { this.setState({menuId:null}); return; }
       const rect = event.currentTarget.getBoundingClientRect();
-      const height = twoActions ? 82 : 46;
+      const height = 10 + 36 * actionCount;
       const top = rect.bottom + 4;
       const dialog = event.currentTarget.closest('.tm-locations-dialog');
       const limit = dialog ? dialog.getBoundingClientRect().bottom - 8 : window.innerHeight;
-      this.setState({menuId:key,menuX:Math.max(4,rect.right - 176),menuY:top + height < limit ? top : Math.max(4,rect.top - height - 4)});
+      this.setState({menuId:key,menuX:Math.max(4,rect.right - width),menuY:top + height < limit ? top : Math.max(4,rect.top - height - 4)});
     };
     const resend = (m,id) => {
       if (!pendingIds(m).includes(id)) return;
@@ -716,7 +1029,148 @@ class Component extends DCLogic {
     };
     const [rmTitle,rmText,rmAction] = removeCopy();
     const staffCount = all.filter((m) => !m.owner).length;
+
+
+    const ME = base.find(m => m.owner).email;
+    const PLAN = {lodi:'Plus', bakersfield:'Payment failed', vegas:'Canceled', phoenix:'Plus', dallas:'Plus', kettleman:'Trial'};
+    const BILL = {Plus:'Renews Jan 15, 2027 · $49/mo', Trial:'Trial ends Dec 21, 2026, then $49/mo', Canceled:'Ends Jan 3, 2027 · no more charges'};
+    const planOf = id => PLAN[id] || 'Basic';
+    const busy = new Set(offers.filter(o => o.status === 'waiting').flatMap(o => o.locs));
+    const canPick = id => planOf(id) !== 'Payment failed' && !busy.has(id);
+    const toId = st.trTo !== undefined ? st.trTo : qs.get('to');
+    const toM = toId ? all.find(m => m.id === toId && !m.owner && memberStatus(m) === 'Active' && activeIds(m).length) || null : null;
+    const trEmail = toM?.email ?? st.trEmail ?? qs.get('email') ?? '';
+    const trEm = trEmail.trim().toLowerCase();
+    const trKnown = toM || all.find(m => !m.owner && memberStatus(m) === 'Active' && m.email.toLowerCase() === trEm) || null;
+    const trEmailOk = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(trEm);
+    const trEmailErr = toM || !(st.trTouched ?? !!qs.get('email')) ? '' : !trEmailOk ? 'Enter a valid email address.' : trEm === ME ? 'This is the email you sign in with. Enter the new owner’s email.' : '';
+    const trPick = st.trPick ?? (toM ? activeIds(toM).filter(canPick) : ownedIds.filter(canPick));
+    const trPicked = ownedIds.filter(id => trPick.includes(id) && canPick(id));
+    const trKeep = st.trKeep ?? 'stay';
+    const trWho = trKnown ? trKnown.name : trEmail.trim();
+    const trPaid = trPicked.filter(id => ['Plus','Trial'].includes(planOf(id)));
+    const trPlans = trPicked.filter(id => ['Plus','Trial','Canceled'].includes(planOf(id)));
+    const trAgree = !!st.trAgree, trPw = st.trPw ?? '';
+    const trCanNext = trPicked.length > 0 && (!!toM || (trEmailOk && trEm !== ME));
+    const nameList = ids => { const n = ids.map(id => locations[id].name); return n.length <= 2 ? n.join(' and ') : n.slice(0, 2).join(', ') + ' and ' + (n.length - 2) + ' more'; };
+    const nLoc = k => k + (k === 1 ? ' location' : ' locations');
+    const trCanSend = trCanNext && (!trPaid.length || trAgree) && !!trPw.trim();
+    const openTransfer = id => {
+      this._locationTrigger = document.querySelector('.tm-tbl .tm-more[aria-expanded="true"]');
+      this.setState({dlg:'transfer', trTo:id, trEmail:'', trPick:undefined, trKeep:'stay', trTouched:false,
+        trAgree:false, trPw:'', menuId:null});
+    };
+    const visibleOffers = staff ? [] : offers.filter(o => !o.seen);
+    const ownershipOffers = visibleOffers.map((o, index) => {
+      const waiting = o.status === 'waiting', accepted = o.status === 'accepted';
+      const stay = o.keepMe === 'stay';
+      const who = o.name || o.email || 'The recipient';
+      const count = nLoc(o.locs.length);
+      const paid = o.locs.filter(id => ['Plus','Trial'].includes(planOf(id)));
+      const key = 'offer-' + index;
+      const open = st.openOffer === key;
+      const stateLabel = waiting ? 'Waiting' : accepted ? 'Accepted' : 'Declined';
+      const parts = [
+        {text:who, emphasis:true},
+        {text:' · '},
+        {text:count + ': ' + nameList(o.locs), emphasis:true},
+      ];
+      const sent = o.sent || 'Dec 16, 2026';
+      const access = waiting
+        ? (stay ? 'You stay as staff' : 'You leave these locations')
+        : accepted
+          ? (stay ? 'You’re staff there now; find them under Staff access in your location menu.' : 'You no longer have access to them.')
+          : 'You still own these locations. Nothing changed.';
+      const renewal = 'Paid plans stay billed to your card until you turn off renewal in Billing.';
+      const billing = accepted && paid.length
+        ? renewal + ' Applies to ' + paid.map(id => locations[id].name).join(', ') + '.'
+        : '';
+      return {
+        stateLabel, status:o.status, waiting, decided:!waiting, icon:waiting ? 'clock' : accepted ? 'circle-check' : 'circle-alert',
+        parts, summary:parts.map(part => part.text).join(''),
+        caption:waiting ? 'Sent ' + sent + ' · Works until ' + (o.expires || 'Dec 23, 2026') + ' · ' + access : access + (accepted ? ' ' + renewal : ''),
+        contact:[o.email, o.role, waiting && !o.name && o.email ? 'Not on your team yet' : ''].filter(Boolean).join(' · '),
+        places:o.locs.map(id => locations[id]), sent, access, billing,
+        open, expanded:String(open), detailsId:key + '-details', controls:open ? key + '-details' : undefined,
+        toggleLabel:open ? 'Hide Details' : 'View Details', chevron:open ? 'chevron-up' : 'chevron-down',
+        toggleDetails: () => this.setState({openOffer:open ? null : key, menuId:null}),
+        menuOpen:st.menuId === key, menuExpanded:String(st.menuId === key),
+        moreLabel:'More actions for ' + who, toggleMenu:event => toggleMenu(event,key,1),
+        resend: event => { event.preventDefault(); say('Offer sent again to ' + (o.email || who)); },
+        dismiss: event => {
+          event.preventDefault();
+
+          keep({openOffer:null, menuId:null, offers:accepted
+            ? offers.map(item => item === o ? {...item,seen:true} : item)
+            : offers.filter(item => item !== o)});
+          if (waiting) say('Ownership offer canceled');
+        },
+      };
+    });
     return {
+      ownershipOffers, hasOffers:ownershipOffers.length > 0, multipleOffers:ownershipOffers.length > 1, offerCount:ownershipOffers.length,
+      transferOpen: !staff && ['transfer','transfer-confirm'].includes(dlg),
+      transferHeading: dlg === 'transfer-confirm' && trCanNext ? 'tm-tc-title' : 'tm-tr-title',
+      dlgTransfer: dlg === 'transfer' || !trCanNext, dlgTransferConfirm: dlg === 'transfer-confirm' && trCanNext,
+      trFixed: !!toM, trFree: !toM, trPerson: toM ? {name: toM.name, email: toM.email, role: toM.title} : {},
+      trChange: event => {
+        event.preventDefault();
+        this.setState({trTo:null, trEmail:'', trTouched:false, trPick:trPicked}, () => {
+          document.querySelector('.tm-transfer input[type=email]')?.focus();
+        });
+      },
+      trEmail, setTrEmail: v => this.setState({trEmail:v}), blurTrEmail: () => this.setState({trTouched:true}),
+      trEmailErr, trEmailState: trEmailErr ? 'error' : 'default',
+      trHint: !toM && trEmailOk && trEm !== ME ? (trKnown ? trKnown.name + ' is on your team (' + trKnown.title + ').' : 'Not on your team yet. They accept by signing in with this email, or by creating an account with it.') : '',
+      trLocationOptions: ownedEntries.map(([id, loc]) => {
+        const failed = planOf(id) === 'Payment failed', inOffer = busy.has(id);
+        return {id, ...loc, reserved:true, disabled:!canPick(id), checked:canPick(id) && trPick.includes(id),
+          status: inOffer ? 'In an offer' : planOf(id), variant: failed ? 'rejected' : inOffer ? 'pending' : ['Basic','Canceled'].includes(planOf(id)) ? 'neutral' : planOf(id) === 'Trial' ? 'info' : 'active'};
+      }),
+      setTrLocations: (id, checked) => this.setState({trPick: checked ? [...trPicked, id] : trPicked.filter(x => x !== id)}),
+      trSelectionText: trPicked.length ? selectedText(trPicked) : '',
+      trStayTab: trKeep === 'stay' ? 0 : -1, trLeaveTab: trKeep === 'leave' ? 0 : -1,
+      trStay: trKeep === 'stay', trLeave: trKeep === 'leave',
+      setStay: () => this.setState({trKeep:'stay'}), setLeave: () => this.setState({trKeep:'leave'}),
+      radioKey: e => {
+        if (e.key === ' ') { e.preventDefault(); return; }
+        if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return;
+        e.preventDefault();
+        const radios = e.currentTarget.querySelectorAll(':scope > [role=radio]');
+        radios[trKeep === 'stay' ? 1 : 0]?.focus();
+        this.setState({trKeep:trKeep === 'stay' ? 'leave' : 'stay'});
+      },
+      agreeKey: e => {
+        if (e.key !== ' ') return;
+        e.preventDefault();
+        e.currentTarget.querySelector('label')?.click();
+      },
+      tcLong: trPicked.length > 2, tcShort: trPicked.length <= 2,
+      tcAllLocs: trPicked.map(id => locations[id]),
+      trNextState: trCanNext ? 'default' : 'disabled',
+      trNext: event => { event?.preventDefault(); if (!trCanNext) { this.setState({trTouched:true}); return; } this.setState({dlg:'transfer-confirm'}); },
+      tcText: trWho + ' becomes the owner of ' + nLoc(trPicked.length) + ' after they accept. Until then, nothing changes.',
+      tcWho: trKnown ? trKnown.name + ' · ' + (toM ? toM.email : trEmail.trim()) : trEmail.trim(),
+      tcLocs: nameList(trPicked), tcMe: trKeep === 'stay' ? 'Stay as staff at these locations' : 'Leave these locations',
+      tcHasPlans: trPlans.length > 0,
+      tcPlans: trPlans.map(id => ({name: locations[id].name, plan: planOf(id), bill: BILL[planOf(id)]})),
+      tcBillText: trPaid.length
+        ? 'Plans keep running and stay billed to your Visa •••• 4242 on the same dates. Turn off renewal in Billing whenever you want them to stop; each plan ends at the end of its period. Only the new owner can start a new plan.'
+        : 'This plan is already canceled. It keeps its features until it ends, with no more charges.',
+      tcAgreement: 'I agree to keep paying for these plans until I turn off renewal.',
+      tcNeedsAgree: trPaid.length > 0, trAgree, toggleAgree: () => this.setState({trAgree:!trAgree}),
+      trPw, setTrPw: v => this.setState({trPw:v}),
+      trSendState: trCanSend ? 'default' : 'disabled',
+      trBack: event => { event.preventDefault(); this.setState({dlg:'transfer', trPw:'', trAgree:false}); },
+      sendOffer: event => {
+        event.preventDefault();
+        if (staff || !trCanSend) return;
+        const offer = {name:trKnown?.name || '', email:toM ? toM.email : trEmail.trim(), role:trKnown?.title || '',
+          locs:trPicked, keepMe:trKeep, status:'waiting'};
+        keep({offers:[offer, ...offers], openOffer:null, menuId:null, dlg:'none', trPw:'', trAgree:false});
+        say('Ownership offer sent to ' + offer.email);
+        requestAnimationFrame(() => document.querySelector('.tm-offer')?.scrollIntoView({block:'nearest'}));
+      },
       pageClass: staff ? 'tm-staff' : 'tm-owner', pageBackground: staff ? 'var(--canvas)' : 'var(--background)',
       isOwner: !staff, isStaff: staff,
       showHistory, dlgHistory: showHistory && !staff && dlg === 'history',
@@ -729,11 +1183,11 @@ class Component extends DCLogic {
       },
       historyQuery, historyTab, historyRows,
       historyTabs: 'All:'+matched.length+', Approved:'+approvedCount+', Declined:'+(matched.length-approvedCount),
-      historyEmpty: !historyRows.length, hasHistory: !!history.length,
-      reviewArt: history.length ? 'none' : 'inline', searchArt: history.length ? 'inline' : 'none',
-      emptyTitle: !history.length ? 'No requests reviewed yet' : !matched.length ? 'No matching requests'
+      historyEmpty: !historyRows.length, hasHistory: !!scopedHistory.length,
+      reviewArt: scopedHistory.length ? 'none' : 'inline', searchArt: scopedHistory.length ? 'inline' : 'none',
+      emptyTitle: !scopedHistory.length ? 'No requests reviewed yet' : !matched.length ? 'No matching requests'
         : historyTab === 1 ? 'No approved requests' : 'No declined requests',
-      emptyHint: !history.length ? 'Staff requests you approve or decline will appear here.'
+      emptyHint: !scopedHistory.length ? 'Staff requests you approve or decline will appear here.'
         : !matched.length ? 'Try a different name, email, or location.' : 'Try another status or view all matching requests.',
       resetText: matched.length ? 'View All' : 'Clear Search',
       resetHistory: event => {
@@ -752,10 +1206,12 @@ class Component extends DCLogic {
       goneTitle: left ? 'You left Sierra Pass Travel Center' : 'The owner removed your access',
       goneText: left ? 'You no longer have access. To work on it again, ask the owner from the location’s page.' : 'You no longer have staff access to Sierra Pass Travel Center. We emailed you about it.',
       staffTitle: (FL && FL.role) || 'General manager',
-      intro: staff ? 'Your access to Sierra Pass Travel Center.' : 'People who can manage your locations. Staff can’t change plans, billing, promotions, selling or the team.',
-      hasRequests: !staff && reqs.length > 0 && (flow || qs.get('requests') !== 'none'),
-      reqCount: reqs.length,
-      requests: reqs.map((r, i) => ({ ...r,
+      intro: staff ? 'Your access to Sierra Pass Travel Center.' : atTransferredLocation
+        ? 'Manage staff for the locations you still own. At the selected location, you’re a staff member.'
+        : 'People who can manage your locations. Staff can’t change plans, billing, promotions, selling or the team.',
+      hasRequests: !staff && reqsHere.length > 0 && (flow || qs.get('requests') !== 'none'),
+      reqCount: reqsHere.length,
+      requests: reqsHere.map((r, i) => ({ ...r,
         review: event => {
           event.preventDefault();
           this._reviewTrigger = event.currentTarget;
@@ -790,6 +1246,7 @@ class Component extends DCLogic {
         const status = memberStatus(m);
         const invited = status !== 'Active';
         const singleInvite = invited && count === 1;
+        const canOwn = !m.owner && !invited && activeIds(m).length > 0;
         const title = m.owner ? '' : m.title?.trim();
         return {
         id:m.id, name: m.name, email: m.email, initials: ini(m.name), tone: m.owner ? 'brand' : 'muted', you: !!m.owner,
@@ -802,27 +1259,29 @@ class Component extends DCLogic {
           this.setState({dlg: 'locations', locationMemberId: m.id, locationId: null, menuId: null});
         },
         title, noTitle: !title,
-        status, statusVariant:variant(status), canAct:!m.owner, showAvatar:!invited, invited,
-        manage: !singleInvite, singleInvite, resendLabel: status === 'Invite Expired' ? 'Reinvite' : 'Resend Invite',
+        status, statusVariant:variant(status), showAvatar:!invited, invited,
+        manage: !m.owner && !singleInvite, singleInvite, canRemove: !m.owner, canOwn,
+        transfer: () => openTransfer(null), makeOwner: () => openTransfer(m.id),
+        menuClass: m.owner ? 'is-wide' : '', resendLabel: status === 'Invite Expired' ? 'Reinvite' : 'Resend Invite',
         removeIcon: invited ? 'x' : 'trash-2',
         removeText: invited ? count > 1 ? 'Cancel All Invites' : 'Cancel Invite' : 'Remove Staff',
         moreLabel: 'More actions for ' + m.name,
         menuOpen: st.menuId === m.id, expanded: String(st.menuId === m.id),
-        toggleMenu: e => toggleMenu(e,m.id,true),
+        toggleMenu: e => toggleMenu(e,m.id,m.owner ? 1 : canOwn ? 3 : 2,m.owner ? 212 : 176),
         resend: () => resend(m,pendingIds(m)[0]),
         remove: () => this.setState({dlg:'remove',rm:m.id,menuId:null}),
         };
       }),
-      openInvite: event => { event?.preventDefault(); this._locationTrigger = event?.currentTarget; this.setState({ dlg: 'invite', invEmail: '', invName: '', invTitle: 'Store manager', invLocationIds: [currentLocationId], emailTouched:false, nameTouched:false, menuId:null }); },
+      openInvite: event => { event?.preventDefault(); this._locationTrigger = event?.currentTarget; this.setState({ dlg: 'invite', invEmail: '', invName: '', invTitle: 'Store manager', invLocationIds: defaultInviteIds, emailTouched:false, nameTouched:false, menuId:null }); },
       openLeave: () => this.setState({ dlg: 'leave' }),
       dlgInvite: !staff && dlg === 'invite', dlgRemove: locationAction || (!staff && dlg === 'remove' && !!target), dlgLeave: dlg === 'leave',
       closeDlg,
       dlgLocations: !staff && dlg === 'locations' && !!locationMember,
       dlgAssignLocations: !staff && dlg === 'assign-locations' && locationMember?.status === 'Active',
-      inviteLocationOptions: Object.entries(locations).map(([id, loc]) => ({id, ...loc, checked: inviteIds.includes(id)})),
+      inviteLocationOptions: ownedEntries.map(([id, loc]) => ({id, ...loc, checked: inviteIds.includes(id)})),
       setInviteLocations: (id, checked) => this.setState({invLocationIds: checked ? [...inviteIds, id] : inviteIds.filter(item => item !== id)}),
       inviteButtonState: canSend ? 'default' : 'disabled',
-      assignmentLocationOptions: Object.entries(locations).sort(([a],[b]) => Number(memberIds.includes(b)) - Number(memberIds.includes(a))).map(([id, loc]) => {
+      assignmentLocationOptions: [...ownedEntries].sort(([a],[b]) => Number(memberIds.includes(b)) - Number(memberIds.includes(a))).map(([id, loc]) => {
         const reserved = !!locationMember && pendingIds(locationMember).includes(id);
         const status = reserved ? locationStatus(locationMember,id) : '';
         return {id,...loc,reserved,status,variant:variant(status),checked:!reserved && (memberIds.includes(id) || assignIds.includes(id)), disabled:memberIds.includes(id)};
@@ -830,7 +1289,7 @@ class Component extends DCLogic {
       setAssignmentLocations: (id, checked) => this.setState({assignLocationIds: checked ? [...assignIds, id] : assignIds.filter(item => item !== id)}),
       assignmentSelectionText: assignIds.length ? selectedText(assignIds) : '',
       assignButtonState: assignIds.length ? 'default' : 'disabled',
-      hasAssignableLocations: locationMember?.status === 'Active' && memberIds.length < Object.keys(locations).length,
+      hasAssignableLocations: locationMember?.status === 'Active' && memberIds.length < ownedEntries.length,
       assignMoreLocations: event => openAssignment(locationMember, event, true),
       saveAssignment: () => {
         if (staff || locationMember?.status !== 'Active' || !assignIds.length) return;
@@ -843,7 +1302,7 @@ class Component extends DCLogic {
         const status = locationStatus(locationMember,id);
         const menuKey = 'loc-' + id;
         return {...locations[id],status,variant:variant(status),menuKey,expanded:String(menuKey === st.menuId),
-          moreLabel:'More actions for ' + locations[id].name, toggleMenu:event => toggleMenu(event,menuKey,status !== 'Active')};
+          moreLabel:'More actions for ' + locations[id].name, toggleMenu:event => toggleMenu(event,menuKey,status !== 'Active' ? 2 : 1)};
       }),
       locationMenu: menuLoc && {
         invited, resendLabel: expired(locationMember,menuLoc) ? 'Reinvite' : 'Resend Invite',

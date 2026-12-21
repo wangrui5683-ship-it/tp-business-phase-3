@@ -1,0 +1,677 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<body><x-dc>
+<helmet><style>
+.b-root{
+  --tone:var(--brand-deep);--wash:var(--brand-muted);--accent:var(--brand);
+  --edge:color-mix(in srgb,var(--accent) 22%,transparent);
+  --soft:color-mix(in srgb,var(--wash) 55%,var(--card));
+  --pad:var(--spacing-8); --ink:var(--brand-ink);
+  container:prices / inline-size; color:var(--foreground);
+}
+.b-tone-2{--tone:var(--brand-ink);--wash:var(--hero-blue-icon-bg);--accent:var(--brand-ink)}
+.b-tone-0{--tone:var(--muted-foreground);--wash:var(--muted);--accent:var(--muted-foreground)}
+.b-root *{box-sizing:border-box}
+.b-root :is(h1,h2,p){margin:0}
+.b-root button{appearance:none;border:0;background:none;padding:0;color:inherit;cursor:pointer;font:inherit}
+.b-root :is(button,a):focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.b-wrap{max-width:1256px;margin:auto;padding:var(--spacing-9) var(--spacing-7) var(--spacing-16)}
+.b-head,.b-compare-top,.b-choice,.b-plan-title,.b-cost,.b-feature,.b-link,.b-toggle,.b-business,.b-legend,.b-query,.b-line,.b-clean{display:flex;align-items:center}
+.b-head,.b-compare-top{justify-content:space-between;gap:var(--spacing-3)}
+.b-head h1{font-size:var(--text-3xl);line-height:var(--text-3xl--line-height);letter-spacing:-.035em}
+.b-head p{margin-top:var(--spacing-1);color:var(--muted-foreground)}
+.b-root .b-link,.b-root .b-toggle{gap:var(--spacing-2);color:var(--brand-hover);font-weight:600;font-size:var(--text-sm);min-height:36px}
+.b-link:hover,.b-toggle:hover{text-decoration:underline}
+
+.b-showcase{--highlight:var(--brand-hover);--tint:var(--brand-muted);--pick:var(--brand);margin-top:var(--spacing-5)}
+.b-tone-2 .b-showcase{--highlight:var(--info);--pick:var(--info);--tint:var(--hero-blue-icon-bg)}
+.b-tone-0 .b-showcase{--highlight:var(--strong-foreground);--pick:var(--brand-ink);--tint:var(--muted)}
+.b-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-4);scroll-margin-top:var(--spacing-4)}
+.b-dual .b-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.b-root .b-choice{
+ position:relative;isolation:isolate;text-align:left;overflow:hidden;
+ padding:var(--spacing-5) var(--spacing-6);min-height:144px;
+ color:var(--foreground);background:var(--card);border-radius:var(--radius-18);
+ box-shadow:var(--shadow-status-card);transition:transform .22s ease,box-shadow .24s ease
+}
+.b-tier-0{--landscape:0%}
+.b-tier-1{--landscape:50%}
+.b-tier-2{--landscape:100%}
+.b-art{position:absolute;inset:0;z-index:-1;background:url(assets/promote/plan-landscapes.png) 81% var(--landscape)/max(100%,410px) 301% no-repeat;transform-origin:70% 60%;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.b-art:after{content:'';position:absolute;inset:0;background:linear-gradient(95deg,var(--hero-ghost-border),var(--hero-ghost-from) 34%,transparent 71%)}
+.b-root .b-choice:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--hero-icon-shadow);pointer-events:none}
+.b-root .b-choice[aria-pressed=true]{box-shadow:0 0 0 2px var(--pick),var(--shadow-lift)}
+.b-mark{display:grid;place-items:center;position:absolute;top:var(--spacing-4);right:var(--spacing-4);width:24px;height:24px;background:var(--hero-ghost-from);border-radius:var(--radius-full);color:transparent;box-shadow:inset 0 0 0 1.5px var(--card),var(--shadow-xs);backdrop-filter:blur(8px);transition:color .2s,background-color .2s}
+.b-choice[aria-pressed=true] .b-mark{color:var(--brand-foreground);background:var(--pick);box-shadow:0 0 0 2px var(--card),var(--shadow-sm)}
+@media (hover:hover) and (pointer:fine){
+ .b-root .b-choice:hover{transform:translateY(-3px)}
+ .b-root .b-choice:not([aria-pressed=true]):hover{box-shadow:var(--shadow-md)}
+ .b-choice:hover .b-art{transform:scale(1.055)}
+ .b-choice:not([aria-pressed=true]):hover .b-mark{background:var(--hero-ghost-border)}
+}
+.b-root .b-choice:active{transform:scale(.985)}
+.b-choice-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start}
+.b-plan-title{gap:var(--spacing-2);font-size:var(--text-2xl);line-height:1.15;font-weight:650;letter-spacing:-.035em}
+.b-tag{display:block;font-size:var(--text-caption);line-height:20px;color:var(--strong-foreground);font-weight:550;padding:0 var(--spacing-2);background:var(--hero-ghost-border);border-radius:var(--radius-full);white-space:nowrap;letter-spacing:0}
+.b-trial{color:var(--brand-deep)}
+.b-promise{font-size:var(--text-sm);line-height:1.4;letter-spacing:-.01em;color:var(--strong-foreground);margin-top:var(--spacing-1)}
+.b-cost{font-size:var(--text-label);align-items:baseline;gap:var(--spacing-1);white-space:nowrap;color:var(--strong-foreground);margin-top:var(--spacing-5)}
+.b-cost b{font:600 var(--text-xl)/1.2 var(--font-num);letter-spacing:-.025em;color:var(--foreground)}
+.b-hero{margin-top:var(--spacing-5);display:grid;grid-template-columns:41% 59%;align-items:stretch;background:var(--card);box-shadow:var(--shadow-sm),var(--shadow-status-card);border-radius:var(--radius-3xl);overflow:hidden;padding:var(--spacing-4)}
+.b-pitch{display:flex;flex-direction:column;padding:var(--spacing-4) var(--spacing-9) var(--spacing-4) var(--spacing-6);justify-content:center;min-width:0}
+.b-pitch h2{font-size:var(--text-3xl);font-weight:650;letter-spacing:-.04em;line-height:1.18;text-wrap:balance}
+.b-pitch h2 em{font-style:normal;color:var(--highlight)}
+.b-features{display:grid;margin:var(--spacing-5) 0;margin-inline:calc(-1 * var(--spacing-4));gap:var(--spacing-1)}
+.b-root .b-feature{position:relative;gap:var(--spacing-3);line-height:1.35;padding:var(--spacing-3) var(--spacing-4);text-align:left;border-radius:var(--radius-xl);transition:background-color .2s}
+.b-root .b-feature:hover{background:var(--canvas)}
+.b-root .b-feature[aria-pressed=true]{background:var(--tint)}
+.b-text{display:flex;flex-direction:column;gap:var(--spacing-1);flex:1;min-width:0}
+.b-text strong{font-size:var(--text-base);font-weight:600;letter-spacing:-.02em}
+.b-text>span{font-size:var(--text-label);color:var(--muted-foreground)}
+.b-ic,.b-chev,.b-yes,.b-gps{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.b-ic{color:var(--muted-foreground);transition:color .2s}
+.b-chev{color:var(--subtle-foreground);transition:transform .2s,color .2s}
+.b-feature[aria-pressed=true] :is(.b-ic,.b-chev,strong),.b-feature:hover :is(.b-ic,.b-chev,strong){color:var(--highlight)}
+.b-feature:hover .b-chev{transform:translateX(3px)}
+.b-action{width:fit-content;max-width:100%}
+.b-action a,.b-action button{justify-content:center;white-space:nowrap;padding-inline:var(--spacing-6)!important;border-radius:var(--radius-full)!important;transition:transform .15s,background-color .2s}
+.b-action :is(a,button):hover{transform:translateY(-1px)}
+.b-action :is(a,button):active{transform:translateY(1px)}
+.b-order p{margin-top:var(--spacing-3);color:var(--muted-foreground);text-wrap:pretty;line-height:1.5}
+.b-demo{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(146deg,var(--canvas),color-mix(in srgb,var(--tint) 84%,var(--hero-ghost-bar)));border-radius:var(--radius-2xl);color:var(--foreground);padding:var(--spacing-4) var(--spacing-7);container:examples / inline-size}
+.b-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;gap:var(--spacing-6);width:100%;max-width:584px}
+.b-phone{min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--spacing-4)}
+.b-legend{font-size:var(--text-sm);font-weight:600;line-height:20px;letter-spacing:-.015em;color:var(--muted-foreground)}
+.b-focus .b-legend{color:var(--highlight)}
+.b-screen{position:relative;width:100%;height:315px;border-radius:var(--radius-2xl);background:var(--card);overflow:hidden;box-shadow:var(--shadow-sm),var(--shadow-status-card);container:screen / inline-size;color:var(--hero-card-value)}
+.b-phone:not(.b-focus) .b-screen{filter:saturate(.45)}
+.b-caption{margin-top:var(--spacing-3)!important;color:var(--muted-foreground);text-align:center;font-size:var(--text-xs);line-height:1.4;text-wrap:balance}
+:is(.b-scene-map,.b-range) .b-examples{max-width:none;background:var(--card);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-sm),var(--shadow-lg);gap:2px}
+:is(.b-scene-map,.b-range) .b-screen{border-radius:0;box-shadow:none;height:351px}
+:is(.b-scene-map,.b-range) .b-legend{position:absolute;z-index:3;left:50%;top:var(--spacing-4);transform:translateX(-50%);background:var(--card);white-space:nowrap;padding:var(--spacing-1) var(--spacing-3);border-radius:var(--radius-full);box-shadow:var(--shadow-sm);font-size:var(--text-xs)}
+:is(.b-scene-map,.b-range) .b-focus .b-legend{background:var(--highlight);color:var(--brand-foreground)}
+:is(.b-scene-map,.b-range) .b-phone:not(.b-focus) .b-screen{filter:saturate(.4)}
+:is(.b-scene-map,.b-range) .b-demo{padding:var(--spacing-5) var(--spacing-5) var(--spacing-3)}
+:is(.b-scene-map,.b-range) .b-map:before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,var(--hero-card-from),transparent 42%)}
+
+.b-radius{--unit:min(27cqw,70px);position:absolute;inset:0;background:url(assets/promote/street-map.svg) center/cover;display:grid;place-items:center}
+.b-reach{position:relative;display:grid;place-items:center;width:calc(2 * var(--unit));aspect-ratio:1}
+.b-reach:before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--muted-foreground);background:color-mix(in srgb,var(--muted-foreground) 12%,transparent)}
+.b-rank-1 .b-reach:before{inset:-25%;border-color:var(--brand);background:color-mix(in srgb,var(--brand) 15%,transparent)}
+.b-reach:after{content:'';position:absolute;left:50%;width:50%;top:50%;border-top:1px dashed var(--strong-foreground)}
+.b-rank-1 .b-reach:after{width:75%;border-color:var(--brand-deep)}
+.b-reach .b-poi.b-pin{width:clamp(26px,15cqw,40px);top:50%}
+.b-driver{position:absolute;right:100%;top:calc(50% + var(--unit) * .75);translate:50% -50%;width:clamp(16px,9cqw,24px);height:clamp(16px,9cqw,24px);display:grid;place-items:center;border:2px solid var(--card);background:var(--info);color:var(--brand-foreground);border-radius:50%;box-shadow:var(--shadow-toggle);z-index:2}
+.b-driver svg{width:76%;height:76%;fill:currentColor}
+.b-ratio{position:absolute;left:50%;translate:-50%;bottom:var(--spacing-5);font-size:var(--text-label);letter-spacing:-.01em;line-height:1.3;background:var(--card);padding:var(--spacing-1) var(--spacing-3);border-radius:var(--radius-full);box-shadow:var(--shadow-sm);white-space:nowrap}
+.b-rank-1 .b-ratio{color:var(--brand-deep)}
+@media (prefers-reduced-motion:no-preference){
+ .b-rank-1 .b-reach:before{animation:b-grow .65s cubic-bezier(.25,.7,.35,1)}
+ .b-rank-1 .b-reach:after{animation:b-extend .65s cubic-bezier(.25,.7,.35,1);transform-origin:left center}
+ @keyframes b-grow{from{scale:.666667}to{scale:1}}
+ @keyframes b-extend{from{scale:.666667 1}to{scale:1}}
+}
+.b-map,.b-result,.b-listing{position:absolute;inset:0;animation:b-show .32s ease-out}
+@keyframes b-show{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+.b-map{background:url(assets/promote/street-map.svg) center/cover}
+.b-poi{position:absolute;transform:translate(-50%,-100%);width:30px;aspect-ratio:34/45;background:url(assets/82d1213cff13bab80a22060b35b23f0b.svg) center/contain no-repeat;z-index:1}
+.b-one{top:86%;left:18%}
+.b-two{top:78%;left:84%;background-image:url(assets/9093b82669e2526dd7be96b38688fe5c.svg)}
+.b-three{top:66%;left:calc(50% - 14px);z-index:2}
+.b-four{top:65%;left:calc(50% + 14px);background-image:url(assets/9093b82669e2526dd7be96b38688fe5c.svg);z-index:2}
+.b-five{top:44%;left:12%;width:24px}
+.b-pin{left:50%;top:64%;background-image:url(assets/f883370a394fee1c13c378e392c74b95.svg)}
+.b-pin>span{position:absolute;width:46%;aspect-ratio:1;right:-10%;top:0;background:url(assets/4e58e9eea4325c1b6caa170a5ccbac4d.svg) center/contain no-repeat}
+.b-rank-1 .b-pin,.b-rank-2 .b-pin{width:46px;z-index:3;filter:drop-shadow(0 4px 5px var(--hero-card-shadow))}
+.b-rank-2 .b-pin{width:54px}
+.b-rank-1 .b-three,.b-rank-2 .b-three{left:calc(50% - 24px)}
+.b-rank-1 .b-four,.b-rank-2 .b-four{left:calc(50% + 24px)}
+:is(.b-scene-map,.b-range) .b-rank-1:has(+ .b-rank-2) .b-four{width:46px;left:calc(50% + 15px);z-index:4}
+.b-callout{position:absolute;bottom:calc(36% + 70px);left:50%;width:max-content;max-width:91%;background:white;transform:translateX(-50%);border-radius:var(--radius-10);padding:var(--spacing-3);box-shadow:var(--shadow-map-card);z-index:5}
+.b-callout:after{content:"";position:absolute;width:12px;height:12px;left:50%;bottom:-5px;transform:translateX(-50%) rotate(45deg);background:white;border-radius:0 0 var(--radius-xs) 0}
+.b-rank-0 .b-callout{bottom:calc(36% + 52px)}
+.b-rank-2 .b-callout{bottom:calc(36% + 80px)}
+.b-dot-gps{position:absolute;left:35%;top:84%;width:16px;height:16px;border:2px solid white;background:var(--chart-3);box-shadow:0 0 0 6px color-mix(in srgb,var(--chart-3) 22%,transparent);border-radius:50%}
+.b-gps{position:absolute;bottom:var(--spacing-3);right:var(--spacing-3);width:32px;height:32px;border-radius:50%;box-shadow:var(--shadow-sm);background:white;color:var(--info)}
+.b-business{gap:var(--spacing-2)}
+.b-wrench{background:url(assets/892cba2076b8d28ed30fa65dcaa78ce8.svg) center/contain no-repeat;flex:none;width:24px;height:24px}
+.b-copy{display:flex;flex-direction:column;gap:var(--spacing-1);align-items:flex-start;min-width:0}
+.b-verified{display:inline-flex;align-items:center;gap:var(--spacing-1);font-size:var(--text-2xs);font-weight:600;line-height:17px;color:var(--info);background:var(--info-muted);border-radius:var(--radius-sm);padding:0 var(--spacing-1)}
+.b-verified:before{content:'✓';line-height:12px;font-size:var(--text-2xs);width:12px;color:white;background:var(--info);text-align:center;clip-path:polygon(50% 0,98% 17%,94% 64%,80% 83%,50% 100%,20% 83%,6% 64%,2% 17%)}
+.b-copy strong{font-size:var(--text-sm);line-height:1.23;letter-spacing:-.02em}
+.b-copy small,.b-ad span{font-size:var(--text-caption);color:var(--muted-foreground)}
+.b-copy small b,.b-rating i{color:var(--brand-hover);font-weight:600;font-style:normal}
+.b-result{display:flex;flex-direction:column;counter-reset:position;padding:var(--spacing-4);background:var(--card)}
+.b-query{gap:var(--spacing-2);font-size:var(--text-xs);color:var(--muted-foreground);min-height:34px;border-radius:var(--radius-full);background:var(--muted);padding:var(--spacing-2) var(--spacing-3);margin-bottom:var(--spacing-2)}
+.b-place{flex:1;display:flex;align-items:center;gap:var(--spacing-3);padding:var(--spacing-2) var(--spacing-3);position:relative;counter-increment:position;color:var(--muted-foreground)}
+.b-place:before{content:counter(position,decimal-leading-zero);color:var(--subtle-foreground);font:500 var(--text-sm)/1 var(--font-num);font-variant-numeric:tabular-nums}
+.b-place:not(.b-shop)+.b-place:not(.b-shop){border-top:1px solid var(--divider)}
+.b-place .b-business{min-width:0}
+.b-shop{background:var(--tint);color:var(--highlight);border-radius:var(--radius-10)}
+.b-shop:before{color:inherit;font-weight:700}
+.b-phone:not(.b-focus) .b-shop{color:var(--strong-foreground);background:var(--muted)}
+.b-phone:not(.b-focus) .b-place:not(.b-shop) .b-verified{filter:grayscale(1)}
+.b-focus .b-shop{box-shadow:inset 0 0 0 1px var(--edge)}
+.b-focus .b-shop strong{font-weight:700}
+.b-focus .b-place:not(.b-shop) .b-verified{filter:saturate(.35)}
+.b-listing{padding:var(--spacing-4);display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-2)}
+.b-listing>strong{font-size:var(--text-base);letter-spacing:-.025em;line-height:1.15}
+.b-rating{font-size:var(--text-xs);color:var(--rating);line-height:1}
+.b-rating span{color:var(--muted-foreground)}
+.b-rating i{margin-left:var(--spacing-2)}
+.b-line,.b-clean,.b-video{display:flex;align-items:center;gap:var(--spacing-2);width:100%;font-size:var(--text-xs);color:var(--hero-blue);padding:var(--spacing-1) 0}
+.b-adimg{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--spacing-1);flex-shrink:0;width:100%;height:62px;padding:var(--spacing-3);border-radius:var(--radius-lg);background:var(--brand-ink);color:var(--brand-foreground);overflow:hidden;line-height:1.2}
+.b-adimg:before{content:'';position:absolute;inset:0 0 0 54%;background:linear-gradient(90deg,var(--brand-ink),transparent 58%),url(assets/7629aa0dae71e4a542e599828d3a0217.webp) right center/280% auto no-repeat;z-index:-1}
+.b-adimg b{font-size:var(--text-md);letter-spacing:-.025em}
+.b-adimg small{display:flex;align-items:center;gap:var(--spacing-1);font-size:var(--text-caption)}
+.b-ad,.b-clean,.b-video{margin-top:auto;width:100%;padding:var(--spacing-2);border-radius:var(--radius-md);background:var(--muted)}
+.b-ad{display:flex;flex-direction:column;gap:var(--spacing-1);font-size:var(--text-xs)}
+.b-ad small{color:var(--subtle-foreground)}
+.b-clean{padding:var(--spacing-4) var(--spacing-2);font-weight:600;justify-content:center;color:var(--brand-deep);background:var(--brand-muted)}
+.b-video{justify-content:center;height:108px;background:var(--brand-ink);color:var(--card)}
+.b-compare{scroll-margin-top:var(--spacing-5);margin-top:var(--spacing-9)}
+.b-compare h2{font-size:var(--text-2xl);letter-spacing:-.03em}
+.b-table{margin-top:var(--spacing-4);border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--shadow-sm)}
+.b-table table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:var(--text-sm)}
+.b-table tr>*{border-bottom:1px solid var(--divider);padding:var(--spacing-3);text-align:center;height:48px}
+.b-table tr>*:first-child{width:34%;text-align:left;padding-left:var(--spacing-6);font-weight:500}
+.b-table .b-active{background:var(--soft);color:var(--tone);font-weight:600}
+.b-table thead th{position:sticky;top:0;z-index:2;background:var(--card);font-weight:650;font-size:var(--text-base);height:78px}
+.b-table thead th:first-child{border-top-left-radius:var(--radius-xl);font-weight:600}
+.b-table thead th:last-child{border-top-right-radius:var(--radius-xl)}
+.b-table thead th.b-active{background:var(--wash);box-shadow:inset 0 3px 0 var(--accent)}
+.b-table thead button{width:100%;font-weight:600}
+.b-table thead button:hover{color:var(--brand-hover)}
+.b-table thead small{font:500 var(--text-label)/1.5 var(--font-num);display:block;color:var(--muted-foreground)}
+.b-table tbody .b-group th{background:var(--canvas);font-size:var(--text-label);color:var(--muted-foreground);font-weight:600}
+.b-table tfoot tr>*{border-bottom:0;height:78px}
+.b-table tfoot td:last-child{border-bottom-right-radius:var(--radius-xl)}
+.b-table .b-buy,.b-toggle{font-weight:600;font-size:var(--text-sm)}
+.b-buy{display:inline-block;color:var(--brand-hover);padding:var(--spacing-2) var(--spacing-3);border-radius:var(--radius-md)}
+.b-buy:hover{background:var(--brand-muted)}
+.b-table .b-primary{color:var(--card);background:var(--brand);box-shadow:var(--shadow-button)}
+.b-table .b-primary:hover{background:var(--brand-hover)}
+.b-current,.b-footer{color:var(--muted-foreground)}
+.b-root .b-footer{margin-top:var(--spacing-4)}
+.b-yes{width:21px;height:21px;border-radius:50%;background:var(--status-active);color:var(--brand-deep)}
+.b-no{color:var(--disabled-foreground)}
+.b-short{display:none}
+.b-soon{display:block;margin-top:var(--spacing-1);font-size:var(--text-xs);font-weight:500;color:var(--muted-foreground)}
+.b-hours{width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--spacing-1);font-size:var(--text-xs);font-weight:500;border-block:1px solid var(--divider);padding-block:var(--spacing-3);margin-bottom:var(--spacing-1)}
+.b-hours b{color:var(--muted-foreground);font-weight:500}
+@container prices (width < 71rem){
+ .b-wrap{--pad:var(--spacing-6);padding:var(--spacing-6) var(--spacing-5) var(--spacing-9)}
+}
+@container prices (width < 61rem){
+ .b-root .b-buy{padding-inline:var(--spacing-2);font-size:var(--text-label)}
+ .b-table tr>*:first-child{padding-left:var(--spacing-4)}
+}
+@container prices (width < 54rem){
+ .b-short{display:inline}.b-long{display:none}
+ .b-table tr>*{padding:var(--spacing-2);font-size:var(--text-label)}
+ .b-table thead th{font-size:var(--text-sm)}
+ .b-table tfoot td{height:62px}
+}
+@container prices (width < 38rem){
+ .b-wrap{padding-inline:var(--spacing-4);padding-top:var(--spacing-5)}
+ .b-head{align-items:flex-start;gap:var(--spacing-1)}
+ .b-head h1{font-size:var(--text-2xl);line-height:1.2}
+ .b-head p{font-size:var(--text-xs);margin-top:var(--spacing-2)}
+ .b-root .b-link,.b-root .b-toggle{flex:none;font-size:var(--text-xs);min-height:28px;gap:var(--spacing-1)}
+ .b-compare h2{font-size:var(--text-lg)}
+ .b-compare-top{gap:var(--spacing-1)}
+ .b-table tr>*:first-child{padding-left:var(--spacing-2);width:32%;overflow-wrap:anywhere}
+ .b-table tr>*{height:46px;padding:var(--spacing-2) 2px;font-size:var(--text-xs);overflow-wrap:anywhere}
+ .b-table thead th{font-size:var(--text-xs);height:60px}
+ .b-table thead small,.b-soon{font-size:var(--text-caption)}
+ .b-table tfoot tr>*{height:60px}
+ .b-table .b-buy,.b-current{font-size:var(--text-caption)}
+ .b-table .b-buy{padding:var(--spacing-2) var(--spacing-1)}
+ .b-root .b-footer{font-size:var(--text-xs)}
+}
+@container prices (width < 22rem){
+ .b-wrap{padding-inline:var(--spacing-3)}
+ .b-head h1,.b-compare h2{font-size:var(--text-base)}
+ .b-head .b-link,.b-compare-top .b-toggle,.b-table thead th{font-size:var(--text-caption)}
+}
+@container screen (width < 15rem){
+ .b-adimg{height:52px}
+ .b-listing{padding:var(--spacing-2);gap:6px}
+ .b-result{padding:6px}
+ .b-copy strong{font-size:var(--text-label)}
+ .b-place{padding:var(--spacing-2)}
+ .b-wrench{width:20px;height:20px}
+ .b-callout{padding:var(--spacing-2)}
+ .b-listing>strong{font-size:var(--text-sm)}
+}
+@container screen (width < 12rem){
+ .b-line,.b-clean,.b-query,.b-ad,.b-hours{font-size:var(--text-caption);gap:var(--spacing-1)}
+ .b-listing>strong{font-size:var(--text-label)}
+ .b-copy strong{font-size:var(--text-xs)}
+ .b-query{padding:var(--spacing-1)}
+ .b-place{padding:var(--spacing-1)}
+ .b-line svg{display:none}
+ .b-adimg{height:44px}
+ .b-rank-2 .b-callout{bottom:calc(36% + 68px)}
+ .b-map .b-wrench{display:none}
+ .b-verified{padding:0 2px}
+ .b-callout{max-width:94%}
+ .b-copy{gap:2px}
+ .b-gps{width:24px;height:24px}
+ .b-ad{padding:6px}
+ .b-rating{font-size:var(--text-caption)}
+ .b-clean{padding:var(--spacing-2)}
+}
+@media (prefers-reduced-motion:reduce){.b-root *{transition:none!important;animation:none!important}}
+.b-root .b-next{display:flex;align-items:center;justify-content:center;width:100%;height:42px;background:var(--card);box-shadow:var(--shadow-button-outline);font-size:var(--text-sm);gap:var(--spacing-2);font-weight:500;border-radius:var(--radius-md)}
+.b-root .b-next:hover{background:var(--canvas)}
+.b-root .b-next svg{display:block}
+.b-scene-listing .b-wash .b-line:has(svg){color:var(--brand-hover)}
+.b-scene-video .b-wash .b-video{order:-1;background:linear-gradient(110deg,var(--brand-ink),var(--hero-teal));margin:0 auto var(--spacing-2)}
+.b-locked,.b-stats{border-radius:var(--radius-lg);padding:var(--spacing-3);display:flex;width:100%;flex-direction:column;gap:var(--spacing-2);color:var(--muted-foreground);background:var(--canvas);font-size:var(--text-xs);line-height:1.5}
+.b-locked{align-items:center;justify-content:center;flex:1;text-align:center}
+.b-stats{background:var(--brand-muted)}
+.b-stats b{font-size:var(--text-xl);line-height:1;color:var(--brand-deep)}
+.b-bars{display:flex;height:60px;align-items:flex-end;gap:5%}
+.b-bars i{flex:1;border-radius:var(--radius-xs);background:var(--brand);height:30%}
+.b-bars i:nth-child(2){height:45%}.b-bars i:nth-child(3){height:35%}.b-bars i:nth-child(4){height:68%}.b-bars i:nth-child(5){height:63%}.b-bars i:nth-child(6){height:82%}.b-bars i:nth-child(7){height:99%}
+@container screen (width < 12rem){.b-report{gap:4px}.b-stats{padding:var(--spacing-2);gap:var(--spacing-1)}}
+@container prices (width < 71rem){
+ .b-choices{gap:var(--spacing-3)}
+ .b-root .b-choice{padding-inline:var(--spacing-5);min-height:136px}
+ .b-pitch{padding:var(--spacing-3) var(--spacing-7) var(--spacing-3) var(--spacing-3)}
+ .b-features{margin-inline:calc(-1 * var(--spacing-3))}
+ .b-root .b-feature{padding-inline:var(--spacing-3);gap:var(--spacing-3)}
+ .b-pitch h2{font-size:var(--text-2xl)}
+ .b-text strong{font-size:var(--text-md)}
+ .b-demo,:is(.b-scene-map,.b-range) .b-demo{padding-inline:var(--spacing-4)}
+ .b-examples{gap:var(--spacing-4)}
+}
+@container prices (width < 64rem){
+ .b-root .b-choice{padding:var(--spacing-4);min-height:126px}
+ .b-art{background-size:max(100%,354px) 303%}
+ .b-plan-title{font-size:var(--text-xl)}
+ .b-promise{font-size:var(--text-label)}
+ .b-cost{margin-top:var(--spacing-4);font-size:var(--text-xs)}
+ .b-cost b{font-size:var(--text-lg)}
+ .b-mark{top:var(--spacing-3);right:var(--spacing-3);width:20px;height:20px}
+ .b-pitch{padding-right:var(--spacing-6)}
+ .b-root .b-feature{gap:var(--spacing-2)}
+ .b-text strong{font-size:var(--text-sm)}
+ .b-text>span{font-size:var(--text-xs)}
+ .b-demo,:is(.b-scene-map,.b-range) .b-demo{padding-inline:var(--spacing-3)}
+ .b-examples{gap:var(--spacing-3)}
+}
+@container prices (width < 54rem){
+ .b-hero{grid-template-columns:1fr;gap:var(--spacing-5)}
+ .b-pitch{padding:var(--spacing-2) var(--spacing-2) 0}
+ .b-features{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-2);margin:var(--spacing-4) 0;margin-inline:calc(-1 * var(--spacing-2))}
+ .b-root .b-feature{padding:var(--spacing-3);align-items:flex-start;flex-direction:column}
+ .b-chev{display:none}
+ .b-order{display:flex;gap:var(--spacing-4);align-items:center}
+ .b-order p{margin:0}
+ .b-action{flex:none}
+ .b-demo,:is(.b-scene-map,.b-range) .b-demo{padding-inline:var(--spacing-5)}
+ .b-examples{gap:var(--spacing-4)}
+ :is(.b-scene-map,.b-range) .b-examples{max-width:584px}
+ .b-tag{padding-inline:var(--spacing-1)}
+ .b-plan-title{font-size:var(--text-lg);gap:var(--spacing-1)}
+ .b-promise{font-size:var(--text-xs)}
+ .b-root .b-choice{padding-inline:var(--spacing-3)}
+ .b-art{background-size:max(100%,318px) 303%;background-position-x:80%}
+ .b-art:after{background:linear-gradient(100deg,var(--hero-ghost-border) 6%,var(--hero-ghost-from) 50%,transparent 90%)}
+}
+@container prices (width < 44rem){
+ .b-root .b-choice{padding:var(--spacing-3) var(--spacing-2);min-height:144px;text-align:center;align-items:flex-start;justify-content:center;border-radius:var(--radius-xl)}
+ .b-mark{opacity:0;width:16px;height:16px;top:auto;right:auto;left:var(--spacing-2);bottom:var(--spacing-2)}
+ .b-mark svg{width:12px}
+ .b-choice[aria-pressed=true] .b-mark{opacity:1}
+ .b-choice-copy{align-items:center}
+ .b-plan-title{flex-direction:column;line-height:1.2}
+ .b-cost{margin-top:var(--spacing-1)}
+ .b-tag{position:absolute;top:65px;line-height:18px;padding-inline:var(--spacing-1\.5)}
+ .b-promise,.b-tax{display:none}
+ .b-art{inset:auto 0 0 0;height:80px;background-position-x:90%;background-size:max(100%,240px) 305%}
+ .b-art:after{background:linear-gradient(var(--card),var(--hero-ghost-border) 18%,transparent 60%)}
+ .b-choices{gap:var(--spacing-2)}
+}
+@container prices (width < 38rem){
+ .b-showcase{margin-top:var(--spacing-4)}
+ .b-hero{margin-top:var(--spacing-4);padding:var(--spacing-3);gap:var(--spacing-4);border-radius:var(--radius-2xl)}
+ .b-pitch{padding-inline:var(--spacing-2)}
+ .b-pitch h2{font-size:var(--text-xl)}
+ .b-features{grid-template-columns:1fr;gap:0;margin-block:var(--spacing-2) var(--spacing-3)}
+ .b-root .b-feature{padding:var(--spacing-2);align-items:center;flex-direction:row;gap:var(--spacing-3)}
+ .b-text{gap:var(--spacing-0\.5)}
+ .b-chev{display:inline-flex}
+ .b-order{display:block}
+ .b-order p{margin-top:var(--spacing-2);text-align:center}
+ .b-action,.b-action a{width:100%}
+ .b-demo,:is(.b-scene-map,.b-range) .b-demo{padding:var(--spacing-3) var(--spacing-2)}
+ .b-phone{gap:var(--spacing-2)}
+ .b-examples{gap:var(--spacing-2)}
+ .b-screen{border-radius:var(--radius-10)}
+ .b-legend{font-size:var(--text-xs)}
+ .b-caption{font-size:var(--text-caption);margin-top:var(--spacing-3)!important}
+ :is(.b-scene-map,.b-range) .b-screen{height:343px}
+ :is(.b-scene-map,.b-range) .b-legend{padding:var(--spacing-0\.5) var(--spacing-2);top:var(--spacing-2);font-size:var(--text-caption)}
+}
+@container prices (width < 26rem){
+ .b-plan-title{font-size:var(--text-base)}
+ .b-cost b{font-size:var(--text-base)}
+ .b-cost{font-size:var(--text-caption)}
+ .b-tag{top:60px}
+ .b-caption{min-height:2.8em}
+}
+@container screen (width < 15rem){
+ .b-place{gap:var(--spacing-2)}
+ .b-adimg{padding:var(--spacing-2)}
+ .b-adimg b{font-size:var(--text-label)}
+ .b-adimg:before{left:50%;background-size:auto,cover}
+}
+@container screen (width < 12rem){
+ .b-adimg:before{inset:0;background-size:auto,135% auto;background-position:center,right center;background-image:linear-gradient(90deg,var(--brand-ink) 48%,transparent 85%),url(assets/7629aa0dae71e4a542e599828d3a0217.webp)}
+ .b-adimg b{font-size:var(--text-xs)}
+ .b-adimg{gap:var(--spacing-0\.5);padding-inline:var(--spacing-1)}
+ .b-place{gap:var(--spacing-1)}
+ .b-place:before{font-size:var(--text-xs);content:counter(position)}
+}
+@container screen (width < 9rem){
+ .b-listing{padding:var(--spacing-1)}
+ .b-query svg,.b-clean svg{display:none}
+ .b-adimg:before{background-size:auto,155% auto}
+ .b-place .b-copy strong{font-size:var(--text-caption)}
+ .b-place:before{font-size:var(--text-caption)}
+ .b-clean{text-align:center}
+}
+@media (prefers-reduced-motion:no-preference){
+ .b-focus:not(.b-rank-0) .b-pin{animation:rise-pin .5s cubic-bezier(.2,.7,.3,1) both;transform-origin:center bottom}
+ .b-focus .b-shop,.b-focus .b-adimg,.b-focus .b-clean{animation:surface .42s cubic-bezier(.25,.75,.35,1) both}
+ @keyframes rise-pin{0%{scale:.75;translate:0 6px}60%{scale:1.09;translate:0 -3px}100%{scale:1;translate:0 0}}
+ @keyframes surface{from{opacity:.35;translate:0 12px}to{opacity:1;translate:0 0}}
+}
+@media (prefers-reduced-motion:reduce){.b-root .b-choice,.b-choice .b-art,.b-feature .b-chev,.b-action :is(a,button){transform:none!important}}
+
+</style></helmet>
+<main class="{{theme}}">
+<div class="b-wrap">
+<header class="b-head">
+  <div><h1>Choose your plan</h1><p class="text-sm">{{locationName}}</p></div>
+  <button class="b-link text-sm" type="button" onClick="{{jump}}">Compare Plans <dc-import name="Icon" icon="chevron-down" size="16" hint-size="16px,16px"></dc-import></button>
+</header>
+<div class="b-showcase">
+<div class="b-choices" role="group" aria-label="Select a plan to preview">
+  <sc-for list="{{plans}}" as="p">
+  <button type="button" class="{{p.css}}" aria-pressed="{{p.active}}" onClick="{{p.select}}">
+    <span class="b-art" aria-hidden="true"></span>
+    <span class="b-mark" aria-hidden="true"><dc-import name="Icon" icon="check" size="15" stroke-width="{{3}}" hint-size="15px,15px"></dc-import></span>
+    <span class="b-choice-copy">
+      <span class="b-plan-title">{{p.name}}<sc-if value="{{p.badge}}"><span class="{{p.badgeCss}}">{{p.badge}}</span></sc-if></span>
+      <span class="b-promise">{{p.promise}}</span>
+      <span class="b-cost"><b>{{p.price}}</b><sc-if value="{{p.monthly}}"><span> / mo<span class="b-tax"> + tax</span></span></sc-if></span>
+    </span>
+  </button>
+  </sc-for>
+</div>
+<section class="b-hero" aria-label="Plan benefits">
+ <div class="b-pitch">
+  <div class="b-pitch-head" aria-live="polite"><h2>{{heading}} <em>{{planName}}</em></h2></div>
+  <div class="b-features" role="group" aria-label="Choose a benefit to preview">
+   <sc-for list="{{benefits}}" as="b">
+   <button type="button" aria-pressed="{{b.on}}" class="b-feature" onClick="{{b.pick}}">
+    <span class="b-ic"><dc-import name="Icon" icon="{{b.icon}}" size="21" hint-size="21px,21px"></dc-import></span>
+    <span class="b-text"><strong>{{b.title}}</strong><span>{{b.detail}}</span></span>
+    <span class="b-chev"><dc-import name="Icon" icon="chevron-right" size="16" hint-size="16px,16px"></dc-import></span>
+   </button>
+   </sc-for>
+  </div>
+  <div class="b-order">
+    <div class="b-action">
+    <sc-if value="{{previewNext}}"><button type="button" class="b-next" onClick="{{pickNext}}">{{cta}} <dc-import name="Icon" icon="arrow-right" size="16" hint-size="16px,16px"></dc-import></button></sc-if>
+    <sc-if value="{{buyNow}}"><dc-import name="Button" variant="{{ctaStyle}}" size="lg" label="{{cta}}" trailing-icon="{{ctaIcon}}" href="{{ctaHref}}" full-width="{{true}}" hint-size="100%,44px"></dc-import></sc-if></div>
+    <p class="text-xs">{{note}}</p>
+  </div>
+ </div>
+ <div class="b-demo" role="figure" aria-live="polite" aria-label="{{previewTitle}}">
+   <div class="b-examples">
+   <sc-for list="{{scenes}}" as="s">
+    <div class="{{s.className}}">
+     <div class="b-legend">{{s.label}}</div>
+     <div class="b-screen" aria-hidden="true">
+      <sc-if value="{{showMap}}">
+        <div class="b-map">
+         <span class="b-poi b-one"></span><span class="b-poi b-two"></span><span class="b-poi b-three"></span>
+         <span class="b-poi b-four"></span><span class="b-poi b-five"></span>
+         <span class="b-poi b-pin"><sc-if value="{{s.paid}}"><span></span></sc-if></span>
+         <div class="b-callout">
+          <div class="b-business"><div class="b-wrench"></div><div class="b-copy">
+           <sc-if value="{{s.paid}}"><span class="b-verified">Verified</span></sc-if>
+           <strong>{{shop}}</strong><small><b>Open</b> · 4.8 mi</small></div></div>
+         </div>
+         <div class="b-dot-gps"></div><div class="b-gps"><dc-import name="Icon" icon="navigation" size="16" hint-size="16px,16px"></dc-import></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{showRange}}">
+        <div class="b-radius">
+         <div class="b-reach">
+          <span class="b-poi b-pin"><sc-if value="{{s.paid}}"><span></span></sc-if></span>
+          <span class="b-driver"><dc-import name="Icon" icon="navigation" size="16" hint-size="16px,16px"></dc-import></span>
+         </div>
+         <strong class="b-ratio">{{s.range}}</strong>
+        </div>
+      </sc-if>
+      <sc-if value="{{showSearch}}">
+       <div class="b-result">
+        <div class="b-query"><dc-import name="Icon" icon="search" size="14" hint-size="14px,14px"></dc-import>Truck repair near me</div>
+        <sc-for list="{{s.list}}" as="place">
+         <div class="{{place.cls}}">
+          <div class="b-business"><div class="b-copy">
+          <sc-if value="{{place.paid}}"><span class="b-verified">Verified</span></sc-if>
+          <strong>{{place.name}}</strong><small><b>Open</b> · {{place.miles}} mi</small></div></div>
+         </div>
+        </sc-for>
+       </div>
+      </sc-if>
+      <sc-if value="{{showListing}}">
+       <div class="b-listing">
+        <sc-if value="{{s.paid}}"><span class="b-verified">Verified</span></sc-if>
+        <strong>{{shop}}</strong>
+        <div class="b-rating">★ <b>4.3</b> <span>(86)</span> <i>Open</i></div>
+        <sc-if value="{{s.isBasic}}"><div class="b-hours">Business hours <b>7 AM – 10 PM</b></div></sc-if>
+        <sc-if value="{{s.paid}}"><div class="b-adimg"><b>Truck repair</b><small>Call now <dc-import name="Icon" icon="arrow-up-right" size="12" hint-size="12px,12px"></dc-import></small></div></sc-if>
+        <div class="b-line"><dc-import name="Icon" icon="phone" size="14" hint-size="14px,14px"></dc-import>(888) 555-0147</div>
+        <sc-if value="{{s.paid}}"><div class="b-line"><dc-import name="Icon" icon="globe" size="14" hint-size="14px,14px"></dc-import>sierrapass.com</div></sc-if>
+        <sc-if value="{{s.ads}}"><div class="b-ad"><small>Sponsored</small><b>Valley Truck Repair</b><span>24/7 roadside service</span></div></sc-if>
+        <sc-if value="{{s.top}}"><div class="b-clean"><dc-import name="Icon" icon="shield-check" size="16" hint-size="16px,16px"></dc-import>No competitor ads</div></sc-if>
+       </div>
+      </sc-if>
+      <sc-if value="{{washReports}}">
+       <div class="b-listing b-report">
+        <strong>{{shop}}</strong><div class="b-line">Last 7 days</div>
+        <sc-if value="{{s.paid}}"><div class="b-stats">Location views<b>1,248</b><div class="b-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><strong>Local insights</strong><div class="b-line">Compare nearby locations</div></sc-if>
+        <sc-if value="{{s.isBasic}}"><div class="b-locked"><dc-import name="Icon" icon="lock" size="20" hint-size="20px,20px"></dc-import>Reports and local insights require Plus.</div></sc-if>
+       </div>
+      </sc-if>
+      <sc-if value="{{washInfo}}">
+       <div class="b-listing b-wash">
+        <strong>{{shop}}</strong><div class="b-rating">★ <b>4.3</b> <span>(86)</span> <i>Open</i></div>
+        <div class="b-line"><dc-import name="Icon" icon="phone" size="14" hint-size="14px,14px"></dc-import>(888) 555-0147</div>
+        <sc-if value="{{s.paid}}"><div class="b-line"><dc-import name="Icon" icon="globe" size="14" hint-size="14px,14px"></dc-import>sierrapass.com</div><div class="b-video"><dc-import name="Icon" icon="video" size="24" hint-size="24px,24px"></dc-import>Store video</div></sc-if>
+        <sc-if value="{{s.isBasic}}"><div class="b-line">Truck wash</div><div class="b-line">Open until 10 PM</div></sc-if>
+       </div>
+      </sc-if>
+     </div>
+    </div>
+   </sc-for>
+   </div>
+   <p class="b-caption">{{caption}}</p>
+ </div>
+</section>
+</div>
+
+<section class="b-compare" id="compare-features">
+ <div class="b-compare-top"><h2>Compare plans</h2>
+ <sc-if value="{{offer}}"><button type="button" class="b-toggle" aria-expanded="{{expanded}}" aria-controls="b-benefits" onClick="{{toggle}}">{{toggleLabel}}<dc-import name="Icon" icon="{{toggleIcon}}" size="16" hint-size="16px,16px"></dc-import></button></sc-if>
+ </div>
+ <div class="b-table">
+ <table id="b-benefits">
+  <thead><tr><th scope="col">{{featuresLabel}}</th>
+   <sc-for list="{{plans}}" as="p"><th scope="col" class="{{p.column}}"><button type="button" onClick="{{p.chooseTop}}">{{p.name}}<small>{{p.monthlyPrice}}</small></button></th></sc-for>
+  </tr></thead>
+  <tbody>
+  <sc-for list="{{rows}}" as="r">
+    <sc-if value="{{r.header}}"><tr class="b-group"><th colspan="{{count}}" scope="rowgroup">{{r.title}}</th></tr></sc-if>
+    <sc-if value="{{r.item}}"><tr><th scope="row">{{r.title}}</th>
+    <sc-for list="{{r.items}}" as="v"><td class="{{v.cls}}">
+     <sc-if value="{{v.yes}}"><span class="b-yes" role="img" aria-label="Included"><dc-import name="Icon" icon="check" size="15" stroke-width="{{2.5}}" hint-size="15px,15px"></dc-import></span></sc-if>
+     <sc-if value="{{v.no}}"><span class="b-no" aria-label="Not included">—</span></sc-if>
+     <sc-if value="{{v.text}}">{{v.text}}</sc-if>
+     <sc-if value="{{v.future}}"><small class="b-soon">{{v.future}}</small></sc-if>
+    </td></sc-for></tr></sc-if>
+  </sc-for>
+  </tbody>
+  <tfoot><tr><th scope="row">Monthly plan</th><sc-for list="{{plans}}" as="p"><td class="{{p.column}}"><sc-if value="{{p.buy}}"><a href="{{p.href}}" class="{{p.ctaClass}}"><span class="b-long">{{p.shortCTA}}</span><span class="b-short">{{p.mobileCTA}}</span></a></sc-if><sc-if value="{{p.owned}}"><span class="b-current">Current plan</span></sc-if></td></sc-for></tr></tfoot>
+ </table>
+ </div>
+ <p class="b-footer text-label">{{fine}}</p>
+</section>
+</div>
+</main></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = window.Promote, l=P.loc;
+    const offer = P.premiumEligible(l);
+    const current = l.status==='basic'?0:l.status==='premium'?2:1;
+    const trial = current===0 && P.mode==='trial';
+    const state = this.state||{};
+    const names = ['Basic','Plus','Premium'].slice(0,offer?3:2);
+    const tier = state.tier ?? (P.focusPremium?2:Math.min(current+1,names.length-1));
+    const expanded=!!state.expanded;
+    const paid = tier>0, top=tier===2;
+    const plusHref=P.url('plus',l.id,trial?'trial':'')+'&from=compare';
+    const premiumHref=P.url('checkout')+'&from=compare'+(trial?'&offer=trial':'');
+    const action=i=>i===2?'Upgrade to Premium':trial?'Start 7-Day Free Trial':'Upgrade to Plus';
+    const href=i=>i===2?premiumHref:plusHref;
+    const scroll=el=>el?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+
+    const select=i=>this.setState({tier:i});
+    const promises=offer?['Get listed on the map','Reach more drivers','Top search priority']:['List your location','Showcase your services'];
+    const plans=names.map((name,i)=>{
+      const owned=i===current, selected=i===tier, buy=i>current;
+      const badge=owned?(l.status==='trial'?'Current trial':'Current plan'):i===1&&trial?'7 days free':'';
+      const price=['$0','$49','$199'][i];
+      return {name,promise:promises[i],price,monthly:i>0,monthlyPrice:i?price+'/mo':'Free',badge,badgeCss:owned?'b-tag':'b-tag b-trial',
+        buy,owned,href:buy?href(i):undefined,selected,active:String(selected),css:'b-choice b-tier-'+i,
+        column:selected?'b-active':'',ctaClass:selected?'b-buy b-primary':'b-buy',shortCTA:i===1&&trial?'Try Plus Free':action(i), mobileCTA:i===1&&trial?'Try Plus':'Get '+name,
+        select:()=>select(i),chooseTop:()=>{select(i);scroll(document.querySelector('.b-choices'))}};
+    });
+    const data=[
+      [
+        ['map','map-pin','Standard map pin','Your pin can sit behind other nearby locations.'],
+        ['search','search','Local search results','Drivers nearby can find your business.'],
+        ['listing','store','Essential details','Show your address, hours and phone number.']
+      ],
+      [
+        ['map','map-pin','Stand out on the map','Show your pin above Basic locations.'],
+        ['search','search','50% wider search radius','Reach drivers farther away than with Basic.'],
+        ['listing','store','Show your verified badge','Add a banner, video and more contacts.']
+      ],
+      [
+        ['search','search','Highest search priority','Get priority over Plus in repair searches.'],
+        ['map','map-pin','Highest map priority','Show your pin above Plus and Basic.'],
+        ['listing','shield-check','No competitor ads','Keep other shops’ ads off your listing.']
+      ]
+    ];
+    const wash=paid?[
+      ['listing','globe','Link your website','Help drivers check your services before a stop.'],
+      ['video','video','Add a store video','Give drivers a look at your truck wash.'],
+      ['insights','chart-column','See how you’re doing','Get performance reports and local insights.']
+    ]:[
+      ['listing','store','Essential details','Show your address, hours and phone number.'],
+      ['video','globe','Basic listing','Your website and store video are not shown.'],
+      ['insights','chart-column','Basic reporting','Local market insights are available with Plus.']
+    ];
+    const features=offer?data[tier]:wash;
+    const scene=state.scene || (trial&&tier===1&&offer?'listing':features[0][0]);
+    const benefits=features.map(([key,icon,title,detail])=>({
+      title,detail,icon,on:String(scene===key),pick:()=>this.setState({scene:key})
+    }));
+    const heading=offer?['Stay listed with','Get noticed with','Rank higher with'][tier]:paid?'Show more with':'Stay listed with';
+    const shop=l.name;
+    const other=tier===current?(tier===0?1:tier-1):current;
+    const first=Math.min(other,tier), last=Math.max(other,tier);
+    const showRange=offer && last===1 && scene==='search';
+    const scenes=[first,last].map(rank=>{
+      const isBasic=rank===0, paid=!isBasic;
+      const target={name:shop,cls:'b-place b-shop',miles:'4.8',paid};
+      const list=[
+        {name:'Valley Truck Repair',cls:'b-place',miles:'3.2',paid:true},
+        {name:'Route 6 Truck Service',cls:'b-place',miles:'2.1',paid:false}
+      ];
+      list.splice(2-rank,0,target);
+      return {range:isBasic?'1× radius':'1.5× radius',label:rank===current?names[rank]+' today':'With '+names[rank],paid,isBasic,ads:rank!==2,top:rank===2,list,
+        className:'b-phone b-rank-'+rank+(rank===tier?' b-focus':'')};
+    });
+    const caption=showRange?'The driver in blue is in range with Plus and out of range with Basic.':offer?(scene==='listing'?'Example listing in the Trucker Path app.':'Illustration only. Position depends on distance and search terms.'):scene==='insights'?'Example reports for this truck wash location.':'Example listing in the Trucker Path app.';
+    let note='Billed monthly per location, plus tax. Cancel anytime.';
+    if (tier===1 && trial) note='$0 today. Then $49/month plus tax unless you cancel.';
+    if (top && current===1) note=({
+      trial:'Your Plus trial ends when payment succeeds. You won’t be charged for Plus.',
+      pastdue:'Once payment succeeds, your unpaid Plus invoice is voided and retries stop.'
+    })[l.status] || 'Your $'+(49+l.plusTax).toFixed(2)+' Plus payment, including tax, will be refunded separately after you upgrade.';
+    if(tier<=current) note=tier===current?'This is your current plan for this location.':'These features are included in your '+names[current]+' plan.';
+    let cta=action(tier),ctaHref=href(tier),ctaStyle='default',previewNext=false;
+    if(tier<=current) {
+      const next=Math.min(current+1,names.length-1);
+      previewNext=next>current;
+      cta=previewNext?'Preview '+names[next]:'Back to Plan';
+      ctaHref=previewNext?undefined:P.url('plan');
+      ctaStyle='outline';
+    }
+
+
+    const placement=[
+      ['Search priority','Standard','Higher','Highest'],
+      ['Map pin priority','Standard','Above Basic','Highest'],
+      ['Hide competitor ads',0,0,1]
+    ];
+    const common=[['Verified badge',0,1,1],['Store video',0,1,1],['Performance report',0,1,1]];
+    const listing=[
+      ['Listed on the map and in search',1,1,1],
+      ['Business description',0,1,1],['Extra contacts',0,1,1],['Languages spoken',0,1,1],
+      ['Payment methods accepted',0,1,1],['Website on your listing',0,1,1],
+      ['Promo banner with a button',0,'Small','Large*']
+    ];
+    const placementMore=[['Search radius','1×','1.5×','3×*'],['Priority in “Truckers also like”',0,1,1]];
+    const market=['Local market insights',0,1,1];
+    const limited=current===1 && top;
+    const groups=offer?[
+      ['',limited?placement:placement.concat(common)],
+      ['Discovery',placementMore],
+      ['Listing',limited?[common[0],common[1],...listing]:listing],
+      ['Insights',limited?[common[2],market]:[market]],
+      ['Ads',[['Ad credit',0,0,'$150*'],['Bidding ads',0,0,'Self-serve CPM*']]],
+      ['Planned for Premium · Not available yet',[['Headline',0,0,'Planned'],['Selling points',0,0,'Planned'],['Extra services',0,0,'Planned']]]
+    ]:[['',[listing[0],listing[5],common[1],common[2],market]]];
+    const rows=[];
+    for(const [title,lines] of groups) {
+      if(title && !expanded) continue;
+      if(title) rows.push({header:true,title});
+      for(const [title,...vals] of lines) {
+        const items=vals.slice(0,names.length).map((v,i)=>({yes:v===1,no:v===0,text:typeof v==='string'?v.replace('*',''):'',future:typeof v==='string'&&v.endsWith('*')?'Coming soon':'',cls:i===tier?'b-active':''}));
+        rows.push({item:true,title,items});
+      }
+    }
+    return {offer,previewNext,buyNow:!previewNext,pickNext:()=>select(current+1),plans,benefits,scenes,shop,heading,caption,cta,ctaHref,ctaStyle,ctaIcon:'arrow-right',note,rows,count:plans.length+1,
+      washInfo:!offer&&scene!=='insights',washReports:!offer&&scene==='insights',showMap:offer&&scene==='map',showListing:offer&&scene==='listing',showRange,showSearch:offer&&!showRange&&scene==='search',
+      theme:'b-root b-tone-'+tier+(offer?'':' b-dual')+' b-scene-'+scene+(showRange?' b-range':''), locationName:l.name+(l.name.endsWith(l.city.split(',')[0])?', '+l.city.slice(-2):' · '+l.city),
+      previewTitle:scenes[0].label+' compared with '+scenes[1].label+' · '+(showRange?'1× and 1.5× search radius':scene),
+      planName:names[tier],
+      jump:()=>scroll(document.getElementById('compare-features')),
+      expanded:String(expanded),toggle:()=>this.setState({expanded:!expanded}),
+      featuresLabel:expanded?'All features':limited?'What Premium adds':offer?'Key differences':'Features',toggleIcon:expanded?'chevron-up':'chevron-down',toggleLabel:expanded?'Show Key Differences':'Show All Features',
+      fine:'Prices are per location, plus applicable tax. Paid plans renew monthly until canceled.'+(offer?' Premium is available for verified truck repair locations.':'')};
+  }
+}
+
+</script></body></html>

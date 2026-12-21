@@ -9,6 +9,7 @@
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <link rel="stylesheet" href="ds/tpb/tokens.css">
+<script src="p3-portal.js"></script>
 </head>
 <body>
 <x-dc>
@@ -298,7 +299,7 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 
 <main class="lp-main" style="box-sizing: border-box; width: 100%; max-width: 1660px; margin: 0 auto; padding: var(--spacing-8) var(--spacing-7) var(--spacing-7)">
 <div style="padding-bottom: var(--spacing-5); margin-bottom: var(--spacing-6); border-bottom: 1px solid var(--border)">
-<dc-import name="PageHeader" title="2150 E Kettleman Ln, Lodi, CA 95240" title-link="Edit" title-href="console-listing-location.dc.html" description="This is what drivers see on your Trucker Path listing." action="button" action-label="Save" on-action="{{save}}" hint-size="100%,64px"></dc-import>
+<dc-import name="PageHeader" title="{{listingAddress}}" title-link="Edit" title-href="{{editAddressHref}}" description="This is what drivers see on your Trucker Path listing." action="button" action-label="Save" on-action="{{save}}" hint-size="100%,64px"></dc-import>
 </div>
 
 
@@ -312,8 +313,8 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <div class="lp-frame">
 <div class="lp-cap" aria-hidden="true"><span></span></div>
 <nav aria-label="Listing sections" class="lp-nav" style="align-self: start; position: sticky; top: calc(56px + var(--spacing-4))">
-<div class="lp-vtabs"><dc-import name="Tabs" variant="vertical" done="0,4" solid="{{ true }}" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" icons="tp-store, tp-listing, tp-time, tp-image, tp-parking" hrefs="console-listing-info.dc.html, console-listing-location.dc.html, console-listing-hours.dc.html, console-listing-photos.dc.html, console-listing-parking.dc.html" active="{{ 0 }}" hint-size="200px,208px" style="width: 100%"></dc-import></div>
-<div class="lp-htabs" style="display: none"><dc-import name="Tabs" variant="underline" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" icons="tp-store, tp-listing, tp-time, tp-image, tp-parking" hrefs="console-listing-info.dc.html, console-listing-location.dc.html, console-listing-hours.dc.html, console-listing-photos.dc.html, console-listing-parking.dc.html" active="{{ 0 }}" hint-size="100%,40px"></dc-import></div>
+<div class="lp-vtabs"><dc-import name="Tabs" variant="vertical" done="0,4" solid="{{ true }}" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" icons="tp-store, tp-listing, tp-time, tp-image, tp-parking" hrefs="{{listingHrefs}}" active="{{ 0 }}" hint-size="200px,208px" style="width: 100%"></dc-import></div>
+<div class="lp-htabs" style="display: none"><dc-import name="Tabs" variant="underline" items="Business Info, Location &amp; Entrance, Hours &amp; Amenities, Photos &amp; Videos, Parking Status" icons="tp-store, tp-listing, tp-time, tp-image, tp-parking" hrefs="{{listingHrefs}}" active="{{ 0 }}" hint-size="100%,40px"></dc-import></div>
 </nav>
 
 <div class="lp-form" style="display: flex; flex-direction: column; margin-left: calc(var(--spacing) * 10); overflow: hidden; border-radius: var(--radius-lg) 0 0 var(--radius-lg); background: var(--card); box-shadow: var(--shadow-sm)">
@@ -324,7 +325,7 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <section style="padding: var(--spacing-5) var(--spacing-6) calc(var(--spacing) * 6.5); border-bottom: 1px solid var(--divider)">
 <div style="display: flex; flex-direction: column; gap: var(--spacing-1); margin-bottom: calc(var(--spacing) * 3.5)"><h2 class="text-base" style="margin: 0; font-weight: 600">Basics</h2></div>
 <div class="lp-cols-2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--spacing) * 3.5)">
-<div style="grid-column: 1 / -1"><dc-import name="Input" size="lg" label="Business name" value="Sierra Pass Travel Center" on-change="{{set.name}}" on-focus="{{fo.name}}" on-blur="{{bl}}" max-length="{{ 50 }}" counter="{{ true }}" placeholder="" type="text" required="{{ true }}" hint-size="100%,58px"></dc-import></div>
+<div style="grid-column: 1 / -1"><dc-import name="Input" size="lg" label="Business name" value="{{listingName}}" on-change="{{set.name}}" on-focus="{{fo.name}}" on-blur="{{bl}}" max-length="{{ 50 }}" counter="{{ true }}" placeholder="" type="text" required="{{ true }}" hint-size="100%,58px"></dc-import></div>
 <dc-import name="Select" size="lg" label="Category" value="Truck repair" options="Truck stop, Fuel, Truck repair, Tire service, Truck wash" state="disabled" required="{{ false }}" tip="{{categoryTip}}" hint-size="100%,58px"></dc-import>
 <dc-import name="Input" size="lg" label="Store phone" value="(209) 555-0142" on-change="{{set.phone}}" on-focus="{{fo.phone}}" on-blur="{{bl}}" format="phone" placeholder="(000) 000-0000" type="tel" required="{{ true }}" hint-size="100%,58px"></dc-import>
 <div style="grid-column: 1 / -1"><dc-import name="Input" size="lg" label="Website" value="" on-change="{{set.website}}" on-focus="{{fo.website}}" on-blur="{{bl}}" max-length="{{ 200 }}" placeholder="https://" type="text" required="{{ false }}" hint-size="100%,58px"></dc-import></div>
@@ -369,6 +370,8 @@ a{color:var(--brand);text-decoration:none}a:hover{color:var(--brand-hover)}
 <script type="text/x-dc" data-dc-script data-props='{"plan":{"editor":"enum","options":["free","starter","pastdue"],"default":"free"},"leave":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1660}}'>
 class Component extends DCLogic {
   renderVals() {
+    const portal = window.tpPortal;
+    const listingAddress = portal?.address || '2150 E Kettleman Ln, Lodi, CA 95240';
 
 
     const planP = this.props.plan ?? 'free';
@@ -384,7 +387,7 @@ class Component extends DCLogic {
 
     const LANG = ['English', 'Spanish', 'Punjabi', 'Russian', 'Ukrainian', 'Polish', 'Arabic', 'French', 'Hindi', 'Urdu', 'Portuguese', 'Chinese', 'Vietnamese', 'Korean', 'Tagalog', 'Somali', 'Amharic', 'Romanian', 'Serbian', 'Turkish', 'Gujarati', 'Haitian Creole', 'German', 'Italian', 'Other'];
     const PAY = ['Cash', 'Credit cards', 'Debit cards', 'Fleet cards', 'Checks', 'Mobile payment'];
-    const f = Object.assign({ name: 'Sierra Pass Travel Center', phone: '(209) 555-0142', website: '', second: '', night: '', email: '', showEmail: false, about: '', langOther: '', payOther: '', on: {} }, st.f || {});
+    const f = Object.assign({ name: portal?.name || 'Sierra Pass Travel Center', phone: '(209) 555-0142', website: '', second: '', night: '', email: '', showEmail: false, about: '', langOther: '', payOther: '', on: {} }, st.f || {});
 
     const SEC = { name: 'header', phone: 'contact', website: 'contact', second: 'contact', email: 'contact', showEmail: 'contact', night: 'hours', about: 'about' };
 
@@ -407,6 +410,8 @@ class Component extends DCLogic {
     const pickedPay = PAY.filter((l, k) => f.on['c' + (9 + k)]);
     const pv = { phone: f.phone, name: f.name, website: f.website, email: f.email, showEmail: f.showEmail, night: f.night, about: f.about, languages: pickedLang.join(', '), payment: pickedPay.join(', ') };
     return {
+      listingHrefs: portal?.listingTabs || 'console-listing-info.dc.html, console-listing-location.dc.html, console-listing-hours.dc.html, console-listing-photos.dc.html, console-listing-parking.dc.html',
+      listingName: f.name, listingAddress, editAddressHref: portal?.link('console-listing-location.dc.html') || 'console-listing-location.dc.html',
       set, tg, pv, fo, bl, focus: st.focus || '', hl: st.hl || '', aboutCount: f.about.length + ' / 500',
       categoryTip,
       save: () => say('Listing saved'), toast: st.toast || '', hasToast: !!st.toast,
@@ -424,7 +429,7 @@ class Component extends DCLogic {
 
       websiteTag: '',
       free: !starter, // 2026-11-20: Starter uses the same new Listing layout as Free (the lp-free class now means "new layout", not the plan)
-      planCls: 'lp-free', navCls: 'lp-segnav', segHrefs: starter ? 'console-listing-info-starter.dc.html, console-listing-location-starter.dc.html, console-listing-hours-starter.dc.html, console-listing-photos.dc.html, console-listing-parking-starter.dc.html' : 'console-listing-info.dc.html, console-listing-location.dc.html, console-listing-hours.dc.html, console-listing-photos-free.dc.html, console-listing-parking.dc.html',
+      planCls: 'lp-free', navCls: 'lp-segnav', segHrefs: portal?.active ? portal.listingTabs : starter ? 'console-listing-info-starter.dc.html, console-listing-location-starter.dc.html, console-listing-hours-starter.dc.html, console-listing-photos.dc.html, console-listing-parking-starter.dc.html' : 'console-listing-info.dc.html, console-listing-location.dc.html, console-listing-hours.dc.html, console-listing-photos-free.dc.html, console-listing-parking.dc.html',
       fieldState: canEdit ? 'default' : 'disabled',
       switchState: canEdit ? 'off' : 'disabled',
       lockStyle: canEdit ? '' : 'opacity: 0.55; pointer-events: none',

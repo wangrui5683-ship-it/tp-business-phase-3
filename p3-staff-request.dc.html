@@ -55,6 +55,11 @@ class Component extends DCLogic {
       phoneState: tried && !phoneOk ? 'error' : 'default',
       note: st.note ?? 'I run the day shift and keep the parking status up to date.', setNote: (v) => this.setState({ note: v }),
       send: () => { if (path !== 'staff' || !phoneOk || !(st.role ?? 'General manager')) { this.setState({ tried: true }); return; }
+        const request = {
+          status:'pending', accountRole:acct, locationName:name, address,
+          city:address.split(', ').slice(-2).join(', ').replace(/\s+\d{5}(-\d{4})?$/, ''),
+          role:st.role ?? 'General manager', phone, note:application.note, sent:Date.now()
+        };
 
         if (params.has('flow')) {
           try {
@@ -64,17 +69,19 @@ class Component extends DCLogic {
               const {locationName, city, role, phone, note, status, decided} = previous;
               history.unshift({locationName, city, role, phone, note, status, decided});
             }
-            const request = {
-              status:'pending', accountRole:acct, locationName:name, address, history,
-              city:address.split(', ').slice(-2).join(', ').replace(/\s+\d{5}(-\d{4})?$/, ''),
-              role:st.role ?? 'General manager', phone, note:application.note, sent:Date.now()
-            };
+            request.history = history;
             localStorage.setItem('p3flow', JSON.stringify(request));
             window.dispatchEvent(new Event('p3flow'));
           } catch (_) {}
           window.location.href = 'p3-staff-request-status.dc.html?flow&' + details;
           return;
         }
+
+        const submission = crypto.randomUUID?.() || Date.now().toString(36);
+        try {
+          sessionStorage.setItem('tp-request-' + submission, JSON.stringify(request));
+          details.set('submission', submission);
+        } catch (_) {}
         window.location.href = 'p3-staff-request-status.dc.html?status=pending&' + details; },
     };
     return { application };

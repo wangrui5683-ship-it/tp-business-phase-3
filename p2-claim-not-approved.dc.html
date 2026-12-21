@@ -19,7 +19,7 @@ a{color:var(--brand)}a:hover{color:var(--brand-hover)}
 </style>
 </helmet>
 <div style="container: page / inline-size; display: flex; flex-wrap: wrap; min-height: 100vh; background: var(--canvas); font-family: var(--font-sans); letter-spacing: normal; color: var(--foreground)">
-<dc-import name="AppSidebar" phase2="{{ true }}" mode="claim" active="claim" hint-size="260px,900px"></dc-import>
+<dc-import name="AppSidebar" phase2="{{ true }}" mode="claim" active="claim" location-context="{{locationContext}}" hint-size="260px,900px"></dc-import>
 
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
 <dc-import name="SiteHeader" title="Claim status" tools="{{ false }}" hint-size="100%,56px"></dc-import>
@@ -61,9 +61,9 @@ a{color:var(--brand)}a:hover{color:var(--brand-hover)}
 <dc-import name="Button" variant="outline" icon="pencil" label="Edit Details" text-size="label" href="p1-find-business.dc.html" hint-size="120px,36px"></dc-import>
 </div>
 <dl style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3) var(--spacing-6); margin: 0">
-<div><dt class="text-xs" style="margin: 0 0 calc(var(--spacing) * 0.75); line-height: 20px; color: var(--subtle-foreground)">Business name</dt><dd class="text-sm" style="margin: 0; font-weight: 500; line-height: 20px">Sierra Pass Travel Center</dd></div>
+<div><dt class="text-xs" style="margin: 0 0 calc(var(--spacing) * 0.75); line-height: 20px; color: var(--subtle-foreground)">Business name</dt><dd class="text-sm" style="margin: 0; font-weight: 500; line-height: 20px">{{claimName}}</dd></div>
 <div><dt class="text-xs" style="margin: 0 0 calc(var(--spacing) * 0.75); line-height: 20px; color: var(--subtle-foreground)">Category</dt><dd class="text-sm" style="margin: 0; font-weight: 500; line-height: 20px">Truck stop</dd></div>
-<div><dt class="text-xs" style="margin: 0 0 calc(var(--spacing) * 0.75); line-height: 20px; color: var(--subtle-foreground)">Address</dt><dd class="text-sm" style="margin: 0; font-weight: 500; line-height: 20px">2150 E Kettleman Ln, Lodi, CA 95240</dd></div>
+<div><dt class="text-xs" style="margin: 0 0 calc(var(--spacing) * 0.75); line-height: 20px; color: var(--subtle-foreground)">Address</dt><dd class="text-sm" style="margin: 0; font-weight: 500; line-height: 20px">{{claimAddress}}</dd></div>
 <div><dt class="text-xs" style="margin: 0 0 calc(var(--spacing) * 0.75); line-height: 20px; color: var(--subtle-foreground)">Website</dt><dd class="text-sm" style="margin: 0; font-weight: 500; line-height: 20px; color: var(--muted-foreground)">Not provided</dd></div>
 <div><dt class="text-xs" style="margin: 0 0 calc(var(--spacing) * 0.75); line-height: 20px; color: var(--subtle-foreground)">Store phone</dt><dd class="text-sm" style="margin: 0; font-weight: 500; line-height: 20px; color: var(--muted-foreground)">Not provided</dd></div>
 </dl>
@@ -99,7 +99,7 @@ a{color:var(--brand)}a:hover{color:var(--brand-hover)}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"locationContext":{"editor":null},"$preview":{"width":1920,"height":1300}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { toast: '' }; }
   componentWillUnmount() { clearTimeout(this.tt); }
@@ -108,7 +108,11 @@ class Component extends DCLogic {
 
     const st = this.state || {};
     const say = (m) => { clearTimeout(this.tt); this.setState({ toast: m }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); };
+    const locationContext = this.props.locationContext;
     return {
+      locationContext,
+      claimName: locationContext?.current || 'Sierra Pass Travel Center',
+      claimAddress: locationContext?.items.find(item => item.name === locationContext.current)?.city || '2150 E Kettleman Ln, Lodi, CA 95240',
       toast: st.toast, hasToast: !!st.toast,
       copyId: () => { try { navigator.clipboard && navigator.clipboard.writeText('CLM-58213').catch(() => {}); } catch (e) {} say('Claim ID copied.'); },
     };

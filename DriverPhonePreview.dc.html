@@ -73,7 +73,7 @@
 <div class="app-section-divider" aria-hidden="true"></div>
 <div data-sec="general" style="display: flex; flex-direction: column; gap: 12px; padding: 24px 16px 0"><p style="margin: 0; font-size: 20px; font-weight: 700; line-height: 24px; color: #141a42">General Info</p><sc-if value="{{showAbout}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; line-height: 20px; color: {{aboutColor}}" data-hk="about">{{aboutShown}}</p></sc-if><span style="display: flex; gap: 6px; align-items: center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.0195 17.8125L9.21875 15.4688H3.75C3.29427 15.4688 2.91992 15.3223 2.62695 15.0293C2.33398 14.7363 2.1875 14.362 2.1875 13.9062V3.75C2.1875 3.29427 2.33398 2.91992 2.62695 2.62695C2.91992 2.33398 3.29427 2.1875 3.75 2.1875H8.4375L9.12109 4.51953H16.25C16.7057 4.51953 17.0801 4.66531 17.373 4.95684C17.666 5.24824 17.8125 5.6207 17.8125 6.07422V16.25C17.8125 16.7057 17.6664 17.0801 17.3742 17.373C17.0819 17.666 16.7085 17.8125 16.2539 17.8125H10.0195Z" fill="#6E7286"></path></svg><span style="font-size: 13px; font-weight: 510; color: #6e7286; text-decoration: underline">Ver traducción</span></span></div>
 <div style="padding: 16px 16px 0"><div style="position: relative; height: 160px; border-radius: 12px; overflow: hidden; display: grid; place-items: center"><img src="./assets/926e3e2ed5bcc0fb66be25eb745724eb.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="./assets/8f0803232759fc41cc391ed8e8d7f302.svg" alt="" style="position: relative; width: 34px"></div></div>
-<div data-sec="address" style="padding-top: 16px"><div style="display: flex; gap: 16px; padding: 16px 16px 16px 0; margin-left: 16px; border-bottom: 0.5px solid #e1e3e8"><span style="flex: 1 1 auto; font-size: 16px; font-weight: 510; line-height: 22px; color: #141a42; white-space: nowrap">Address</span><span style="font-size: 16px; line-height: 22px; color: #6e7286; text-align: right; color: {{addrColor}}" data-hk="address">{{addrShown}}</span></div><div style="display: flex; gap: 16px; padding: 16px 16px 16px 0; margin-left: 16px; border-bottom: 0.5px solid #e1e3e8"><span style="flex: 1 1 auto; font-size: 16px; font-weight: 510; line-height: 22px; color: #141a42; white-space: nowrap">Highway</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 22px; color: #6e7286; text-align: right" data-hk="hwy">{{hwy}}</span></div><div style="display: flex; gap: 16px; padding: 16px 16px 16px 0; margin-left: 16px; border-bottom: 0"><span style="flex: 1 1 auto; font-size: 16px; font-weight: 510; line-height: 22px; color: #141a42; white-space: nowrap">Lat/Lng</span><span style="font-size: 16px; line-height: 22px; color: #6e7286; text-align: right">38.115622, -121.267520</span></div></div>
+<div data-sec="address" style="padding-top: 16px"><div style="display: flex; gap: 16px; padding: 16px 16px 16px 0; margin-left: 16px; border-bottom: 0.5px solid #e1e3e8"><span style="flex: 1 1 auto; font-size: 16px; font-weight: 510; line-height: 22px; color: #141a42; white-space: nowrap">Address</span><span style="font-size: 16px; line-height: 22px; color: #6e7286; text-align: right; color: {{addrColor}}" data-hk="address">{{addrShown}}</span></div><div style="display: flex; gap: 16px; padding: 16px 16px 16px 0; margin-left: 16px; border-bottom: 0.5px solid #e1e3e8"><span style="flex: 1 1 auto; font-size: 16px; font-weight: 510; line-height: 22px; color: #141a42; white-space: nowrap">Highway</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 22px; color: #6e7286; text-align: right" data-hk="hwy">{{hwy}}</span></div><div style="display: flex; gap: 16px; padding: 16px 16px 16px 0; margin-left: 16px; border-bottom: 0"><span style="flex: 1 1 auto; font-size: 16px; font-weight: 510; line-height: 22px; color: #141a42; white-space: nowrap">Lat/Lng</span><span style="font-size: 16px; line-height: 22px; color: #6e7286; text-align: right">{{coordinates}}</span></div></div>
 
 <div class="app-section-divider" aria-hidden="true"></div>
 <div data-sec="photos" style="display: flex; flex-direction: column; gap: 16px; padding: 24px 16px"><div style="display: flex; justify-content: space-between; align-items: center"><p style="margin: 0; font-size: 20px; font-weight: 700; line-height: 24px">Photos &amp; Videos</p><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 20L22 12L14 4" stroke="#D5D7DD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
@@ -128,7 +128,8 @@ class Component extends DCLogic {
     const announcement = this.props.announcement ?? '';
 
 
-    const rawName = this.props.bizName !== undefined && this.props.bizName !== null ? String(this.props.bizName) : (this.props.name || 'Sierra Pass Travel Center');
+    const portal = window.tpPortal?.active ? window.tpPortal : null;
+    const rawName = this.props.bizName !== undefined && this.props.bizName !== null ? String(this.props.bizName) : (portal?.name || this.props.name || 'Sierra Pass Travel Center');
     const name = rawName.trim() ? rawName : 'Business name';
 
 
@@ -141,6 +142,7 @@ class Component extends DCLogic {
       park: { word: pk[0], bg: pk[1] },
       reportsApp: [{ word: pk[0], bg: pk[1], time: '4 min ago' }, { word: 'MANY', bg: PK.many[1], time: '1h ago' }, { word: 'MANY', bg: PK.many[1], time: '1d ago' }],
       setScroll: (el) => { this._sc = el; },
+      coordinates: portal ? '—' : '38.115622, -121.267520',
       name, nameShown: name, nameColor: rawName.trim() ? 'inherit' : '#a3a7b5', hlKey,
       aria: 'Driver app preview of ' + name,
       parkWord: park[0],
@@ -160,13 +162,13 @@ class Component extends DCLogic {
         const pick = (k, d) => (has(k) ? String(P[k]) : d);
         const list = (k, d) => (has(k) ? (Array.isArray(P[k]) ? P[k] : String(P[k]).split(',')) : d.split(',')).map((x) => String(x).trim()).filter(Boolean);
         const open = pick('openTime', '6:00 AM'), close = pick('closeTime', '10:00 PM');
-        const addr = pick('address', '2150 E Kettleman Ln, Lodi, CA 95240');
+        const addr = pick('address', portal?.address || '2150 E Kettleman Ln, Lodi, CA 95240');
         const parts = addr.split(',').map((x) => x.trim());
-        const city = parts.length >= 3 ? parts[parts.length - 2] + ', ' + parts[parts.length - 1].split(' ')[0] : 'Lodi, CA';
+        const city = parts.length >= 3 ? parts[parts.length - 2] + ', ' + parts[parts.length - 1].split(' ')[0] : portal?.city || 'Lodi, CA';
 
 
         const cut = (s, n) => (s.length > n ? s.slice(0, n).trimEnd() + '…' : s);
-        const hw = cut(pick('highway', 'CA-99').trim(), 10), ex = cut(pick('exitNo', '267').trim(), 5);
+        const hw = cut(pick('highway', portal ? '' : 'CA-99').trim(), 10), ex = cut(pick('exitNo', portal ? '' : '267').trim(), 5);
         const hwy = hw && ex ? hw + ', Exit ' + ex : (hw || (ex ? 'Exit ' + ex : '—'));
         const about = pick('about', 'Family-owned stop since 1998. Clean showers, a CAT scale and a 24-hour shop on site. Se habla español.');
         const langs = list('languages', 'English, Spanish'), pays = list('payment', 'Cash, Credit cards, Fleet cards');

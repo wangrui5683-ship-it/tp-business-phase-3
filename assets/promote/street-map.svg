@@ -1,0 +1,34 @@
+<svg viewBox="0 0 320 360" width="320" height="360" xmlns="http://www.w3.org/2000/svg" fill="none">
+ <defs>
+  <pattern id="blocks" width="55" height="38" patternUnits="userSpaceOnUse">
+   <rect width="55" height="38" fill="#e7efec"/>
+   <path d="M1 0v38M0 1h55M0 19h55" stroke="#fff" stroke-width="2.6"/>
+   <path d="M6 8h11m6 0h10m6 0h10M8 27h22m7 0h10" stroke="#dfe8e4" stroke-width="6"/>
+  </pattern>
+  <pattern id="city" width="112" height="90" patternUnits="userSpaceOnUse">
+   <rect width="112" height="90" fill="url(#blocks)"/>
+   <path d="M0 0h112v90H0Z" stroke="white" stroke-width="6"/>
+   <path d="M36 40h18v16H36z" fill="#c9ebd2"/>
+  </pattern>
+  <path id="hwy" d="M-4 390Q30 317 97 266T185 177Q203 141 202 117T227 49L284 -26"/>
+  <path id="main" d="M-12 196Q66 197 118 212T227 240L348 247"/>
+ </defs>
+ <rect width="320" height="360" fill="#dbf1db"/>
+ <g transform="rotate(16 150 178)">
+  <path d="M-80 -30H288V97H352V402H56V319H-93Z" fill="url(#city)"/>
+  <path d="M-50 94H342M-40 186H246M-40 241H369M-50 320H376M138 -10V407M271 -20V390M58 249V-47M91 152V355" stroke="#fff" stroke-width="5"/>
+  <path d="M-50 94H324M138 -10V407M271 -20V390" stroke="#f7edc9" stroke-width="3"/>
+  <path fill="#bde8c9" d="M60 96h76v52H60zM-40 3h91v42H-40zM140 294h53v23h-53zM275 245h26v58h-26zM-8 274h82v42H-8zM210 26h58v46h-58z"/>
+ </g>
+ <path fill="#a9daf7" d="M-5 63C43 100 -10 158 61 177S113 225 174 256 250 278 263 299 278 342 346 323V371H333C251 365 268 325 238 305S183 289 144 261 81 209 52 204 -10 155 -19 139Z"/>
+ <path d="M-13 164C30 201 54 174 89 213M271 297Q288 323 316 313" stroke="#c2e7cb" stroke-width="9"/>
+ <use href="#main" stroke="#d3d8cf" stroke-width="10"/><use href="#main" stroke="white" stroke-width="8"/>
+ <path d="M129 215C150 210 169 228 182 220S168 198 161 209 152 251 134 239 129 217 155 222L174 228" stroke="#fff" stroke-width="5"/>
+ <use href="#hwy" stroke="white" stroke-width="12"/><use href="#hwy" stroke="#f5c667" stroke-width="8"/><use href="#hwy" stroke="#fff0bc" stroke-width="1.6"/>
+ <g fill="#758584" font-family="Arial,sans-serif" font-size="8.5">
+  <text x="8" y="233" transform="rotate(15 8 233)">Market St</text><text x="220" y="216" transform="rotate(16 220 216)">Industrial Rd</text>
+  <text x="175" y="320" transform="rotate(16 175 320)">Central Ave</text>
+  <text x="78" y="152" transform="rotate(-74 78 152)">Oak St</text>
+ </g>
+ <g transform="translate(88 276)"><rect width="22" height="14" rx="4" fill="#fff" stroke="#b4bebb"/><text x="11" y="10" font-size="9" font-weight="bold" fill="#627476" font-family="Arial,sans-serif" text-anchor="middle">99</text></g>
+</svg>
